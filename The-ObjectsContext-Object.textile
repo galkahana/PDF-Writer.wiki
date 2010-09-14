@@ -75,7 +75,17 @@ The two overloads of *StartNewIndirectObject* starts the writing of an object by
 
 h1. Streams objects writing
 
+The following methods are used for writing PDF Stream objects
+@void SetCompressStreams(bool inCompressStreams)@
 @PDFStream* StartPDFStream(DictionaryContext* inStreamDictionary=NULL)@
 @PDFStream* StartUnfilteredPDFStream(DictionaryContext* inStreamDictionary=NULL)@
 @void EndPDFStream(PDFStream* inStream)@
-@void SetCompressStreams(bool inCompressStreams)@
+
+*SetCompressStreams* allows you to determine whether streams are to be compressed by the library or not. by default (as set by the PDFWriter configuration object) all streams are to be compressed with Flate (zlib) compression. if set to "false", compression will be avoided.
+
+*StartPDFStream* starts a PDF stream object represented by a "PDFStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFStream.h object. The PDFStream object has a few methods of interest. the one most important ones are GetWriteStream() and FinalizeStreamWrite(). The former returns the stream object to which you can write buffers, and the latter Finalizes a stream write, and calculates its length. 
+You would normally just use *GetWriteStream* from the "PDFStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFStream.h object, and for actually finalizing it use the ObjectsContext *EndPDFStream* method. This method will write the end stream required content such as the ending keyword and the extent (length) object.
+
+Use *StartUnfilteredPDFStream* if you want to write a particular stream without compressing it. This is useful when you are writing an already compressed stream and don't need flate compression. in this case make sure to add the decompression filter to the stream dictionary.
+
+Note that both *StartPDFStream* and *StartUnfilteredPDFStream* receive an optional DictionaryContext object. This dictionary marks the stream dictionary, when the user wishes to add more keys than just the basic stream keys. this is useful when writing complex objects which are more than just Streams, like Image XObjects or Form XObjects.

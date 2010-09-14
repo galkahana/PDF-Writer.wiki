@@ -1,6 +1,8 @@
 The PDFWriter library supports embedding TIFF and JPG Images.
 The method of using the embedding capability is by generating either an Image or Form XObject with the PDFWriter object, and later place it in a content stream, either of a page or a Form XObject, by using the content stream Do command. It is also possible to first use the image, and only later embed its content with [[Forward Declaration]] capability.
 
+h1. Usage Example
+
 The following is a typical usage of the image embedding infrastracture (status checks removed for faster reading):
 <code>
 PDFWriter pdfWriter;
@@ -44,3 +46,7 @@ pdfWriter.WritePageAndRelease(page);
 // end the PDF file. finalize the PDF and close the file for writing	
 pdfWriter.EndPDF();
 </code>
+
+h1. Further Reading
+
+in [[TIFF Images Support]] and [[JPG Images Support]] you can find details on how to create the relevant XObject for the image.

@@ -1,0 +1,5 @@
+The board (me) had decided to NOT implement linearization of PDF (fast web view) in the library.
+Linearized PDF structure comes in direct clash with the aim of the library to provide speed through one-off stream write.
+
+read about it and decided against it.
+sorry.

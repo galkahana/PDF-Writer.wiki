@@ -1,0 +1,26 @@
+For the sake of performance testing, either of the library functionality or your own code you can use the performance counters implementation of the library.
+
+Two classes implement performance counters functionality: "Timer":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/Timer.h and "TimersRegistry":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/TimersRegistry.h.
+
+The  "Timer":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/Timer.h class implements the ability to time a certain duration. The class has 3 important member functions:
+# @StartMeasure@ - starts the timer.
+# @StopMeasureAndAccumulate@ - stops the timer and accumulate the duration from the "StartMeasure" call
+# @GetTotalMiliSeconds@ - returns the total measure of all *StartMeasure*...*StopMeasure* pairs.
+
+Using the timer class is easy:
+
+bc. Timer timer;
+timer.StartMeasure();
+// Sleep(5);
+timer.StopMeasureAndAccumulate();
+TRACE_LOG("Number of seconds passed = %ld",(long)timer.GetTotalMiliSeconds());
+
+The above code starts the timer, waits for 5 seconds, and then stops its measurement, later it traces the total waited time to the log.
+
+The "TimersRegistry":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/TimersRegistry.h class implements an easy method of Timing various code locations. Its interface is similar to the Timer class, however it also adds a string parameter to each call. This allows you to name various timers and control them through that name. The implementation of the class holds a collection of timers, each identified by a string.
+The *TimersRegistry* class also has 3 other methods:
+# @ReleaseAll@ - releases all timers currently in the registry.
+# @TraceAll@ - traces all timers to the log.
+# @TraceAndReleaseAll@ - both traces the timers to the log and releases them.
+
+For a complete example of using the *TimersRegistry* class see "TimerTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/TimerTest.cpp.

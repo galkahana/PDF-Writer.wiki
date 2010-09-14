@@ -12,5 +12,5 @@ The last point needs further explanantion. The library is first and foremost try
 
 The project is currently using a Visual Studio 2008 solution.
 The solution includes two projects:
-1. PDFWriter - The library. [[PDFWriter]]
-2. PDFWriterTestPlayground - Test playground for various classes. i'm doing my unitesting here. created a simple testing mecahnism which may be interesting on it's own. but in any case, it's a good source for usage samples [[PDFWriterTestPlayground]].
+1. PDFWriter - The library. [[PDFWriter Project]]
+2. PDFWriterTestPlayground - Test playground for various classes. i'm doing my unitesting here. created a simple testing mecahnism which may be interesting on it's own. but in any case, it's a good source for usage samples [[PDFWriterTestPlayground Project]].

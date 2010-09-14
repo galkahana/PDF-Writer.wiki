@@ -1,0 +1,29 @@
+The library provides error information through a Log file. If logging is enabled, the library will write error information with a time signature to the file.The location of the log file, as well as whether logging actually takes place, can be controlled by the library user.
+This can be done through the *LogConfiguration* parameter of the *InitializePDFWriter* method of the "PDFWriter":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFWriter.h class.
+For example:
+
+bc. PDFWriter pdfWriter;
+pdfWriter.InitializePDFWriter(L"c:\\test.pdf",LogConfiguration(true,L"c:\\log.txt"));
+
+Calling InitializePDFWriter this way will turn on logging (through the true value), and any log messages would be written in c:\log.txt.
+The LogConfiguration structure has two fields:
+* @ShouldLog@ - boolean value determining whether logging will take place or not.
+* @LogFileLocation@ - string value determining the path of the log file
+
+Note that all library implementation is thread safe, but the logging mechanism, which is a unprotected singleton. i'm afraid that till that time this will be mended, turning off logging (which is this way by default) is the right policy in a multi thread environment.
+
+h1. Implementation
+
+The logging capabilities of the library are implemented through the "Trace":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/Trace.h and "Log":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/Log.h classes.
+
+The Log class writes a string to a file, with a preceding time stamp.
+The Trace class holds a Log object as a member. It controls writing to a log and has two public methods for Tracing formatted strings.
+
+The library uses a singleton of the Trace class to trace errors. the "Trace":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/Trace.h header file defines macros. you can also use the Trace methods when using the library to log. 
+For example:
+
+bc. #include "trace.h"
+// later...
+TRACE_LOG1("My page index is %d",1);
+
+The above code will write the string "My page index is 1" to the log.

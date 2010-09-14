@@ -1,0 +1,28 @@
+All usages of the PDF library begin with initializing the main library object - PDFWriter - with a file path. All usages end with finalizing that file and closing it. Between opening and closing of the PDF file pages are added, content is drawn, object defined etc.
+
+You start using the library by creating an instance of the PDFWriter object:
+@PDFWriter pdfWriter;@
+
+Then you open a PDF file for writing. for example, to write the PDF file to c:\myFile.pdf use the following code:
+@pdfWriter.InitializePDFWriter("c:\\myFile.pdf");@
+Note that the *InitializePDFWriter* method has optional parameters for determining PDF creation parameters and logging. These are explained in other sections.
+
+Now start writing to the PDF (the header). For example, To start a PDF of level 1.3 use the following:
+@pdfWriter.StartPDF(ePDFVersion13);@
+*StartPDF* receives a parameter that determines the PDF file version, the one written at the header. with the current library setting the version does nothing other than writing it at the top of the file.
+
+Now go ahead and add content to the PDF. finally finish the PDF writing with the following code:
+@pdfWriter.EndPDF();@
+The *EndPDF* command finalizes the PDF and closes the file. Finalization step writes the pages tree, catalog object, info dictionary, Xref table and Trailer.
+Now the PDF file is ready.
+
+Let's see all this code together:
+
+bc. PDFWriter pdfWriter;
+pdfWriter.InitializePDFWriter("c:\\myFile.pdf");
+pdfWriter.StartPDF(ePDFVersion13);
+// ...add content to PDF file...
+pdfWriter.EndPDF();
+
+
+Note - all methods return EStatusCode which is either eSuccess or eFailure. if they return objects a NULL return value would normally mean that an error occurred. You should check status to make sure all goes well. here the checking code was omitted for the sake of brevity.

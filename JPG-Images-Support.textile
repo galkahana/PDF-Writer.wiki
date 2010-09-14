@@ -1,0 +1,13 @@
+JPG Images support is provided via the PDF DCT Decode filter.
+This means that the implementation is quick, and running time is quick. It also means whatever implementation requirements that the DCT filter has, apply here as well.
+
+To use the JPG Image support call the following method:
+@PDFWriter::CreateImageXObjectFromJPGFile(const wstring& inJPGFilePath)@
+
+This method writes the JPG Image as an xobject image to the PDF stream. it returns a reference object you can use for adding an image reference (and usage) to a content stream, and content resources. The reference object hold both the image Object ID and JPG header information on physical measurements of the JPG image.
+
+Note that when using the Do Command (of the content stream) to draw the image there is no *native* scale. so the image will be drawn to a 1X1 box. to set it to the right dimensions use whatever algorithm your application uses for determine which header information to use with the JPG header information given by the returned reference object.
+
+Make sure to use this method before writing your content stream, or pause writing to it before creating the image object. otherwise the object will be written in the context of the content stream and the PDF will be invalid. 
+
+(See JPGImageTest.cpp for a usage sample)

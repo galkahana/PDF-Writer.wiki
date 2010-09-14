@@ -1,4 +1,4 @@
-PDFWriter project is a library for creating PDF files.
+PDFWriter project is a library for creating PDF files. The library provides services for building a PDF file in a stream-like manner, writing objects directly to the output file as they are added. This model allows the library to maintain a relatively small memory signature.
 
 the Project has some 3 main levels:
 

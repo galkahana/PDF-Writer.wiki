@@ -1,0 +1,11 @@
+PDFWriter project is a library for creating PDF files.
+
+the Project has some 3 main levels:
+
+# <b>PDFWriter class</b> - The main class for accessing the library. you will use it for starting up and ending the PDF writing, as well as write to the PDF stream. other objects either are items that get written to the stream, or lower level classes.
+
+# <b>Document context level</b> - Loosely based on the PDDoc level of the Adobe PDF library, the document context level takes care of high level objects such as Pages, Resources dictionaries and content streams. the main class for controlling this level is DocumentContext. other classes of interest are PDFPage and PageContentContext, which serve for creating pages and pages graphics (respectively).
+
+# <b>Object context level</b> - Loosely based on the Cos level of the Adobe PDF library, the object context allows you to work with the basic objects of PDF such as text strings, streams, rectangles, Dates and even lower level primitives such as string, integer, dictionary. Main class of interest here is ObjectsContext which writes formatted PDF objects to the stream.
+
+other classes, of course, exist for utilities, such as log/trace, some template patterns for recurring behaviors etc.

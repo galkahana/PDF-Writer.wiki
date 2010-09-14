@@ -1,4 +1,4 @@
-The follow lists documented features:
+The main library features are listed here:
 # *PDF File Creation* - the basic steps for creating a PDF file are described here [[First Steps In Creating a PDF file]].
 # *Adding Pages* - it is possible to add pages, set their dimensions etc. Pages creation is described here [[Creating PDF Pages]].
 # *Pages Content* - just creating pages is not enough. you can add content to the pages using PDF operators. details, here [[Adding Content to PDF Pages]].

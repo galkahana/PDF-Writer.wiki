@@ -1,0 +1,79 @@
+The PDFWriter object is the entry point to the PDF Library. Users create a PDFWriter object instance and through it perform either higher level commands, or access the lower level objects for complementary functionality.
+The PDFWriter object header file can be accessed "here":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFWriter.h
+
+h1. Basic Usage
+
+Using the PDFWriter object is simple. A template to creating a PDF file can be seen in the following code:
+<code>
+PDFWriter pdfWriter;
+	
+// Open file for PDF writing
+pdfWriter.InitializePDFWriter(L"C:\\Basic.PDF");
+
+// Start PDF. Write PDF headers
+pdfWriter.StartPDF(ePDFVersion13);
+
+// Write pages and contents
+
+// Finalize PDF. write final objects and close file for writing
+pdfWriter.EndPDF();
+</code>
+
+The code first creates a PDFWriter object instance. Then it initializes the writer with the target PDF file with the InitializePDFWriter command. Then starts writing the PDF with the header. At this point the user may add pages and graphics and whatever the PDF content should be. Then with EndPDF command finalizes the PDF and it is now ready.
+
+h1. PDFWriter methods
+
+The PDFWriter objects has various high level methods to write the PDF. It also provides access to the lower levels of the PDF writing model, to allow for extensibility and advanced functionality. The following provide a short summary of the commands of PDFWriter
+
+h2. Page Content Context methods
+
+To create a PDF page, create and instance of the PDFPage object with a simple @new PDFPage()@ call. The page can content can now be set. To manipulate page content on the page use the relevant PDFWriter methods:
+
+# @PageContentContext* StartPageContentContext(PDFPage* inPage)@
+StartPageContentContext creates a content context for a page. This will finally manifest itself as either one or more content streams for the page. as input it receives a page, and returns a PageContentContext object which can now be used for writing content commands. 
+# @EStatusCode PausePageContentContext(PageContentContext* inPageContext)@
+PausePageContentContext is to be used whenever a certain page content is to be temporarily paused for the benefit of writing a different object. This is very useful when a user who writes a page wants to temporarily pause the stream in order to write either a Form or Image XObject, or a font definition, to be used in that page. Simply pause the content using @PausePageContentContext@ and after you finished writing the intermediate object continue writing to the stream using the context commands. using any of the context commands will restart the context writing.
+# @EStatusCode EndPageContentContext(PageContentContext* inPageContext)@
+EndPageContentContext is to be used when the page content is done. it finalizes the writing context and releases all relevant objects. After calling that command the writing of the page object itself can commence.
+
+h2. Page Writing Methods
+
+after the content writing is finished you can write the page. use one of the following:
+
+# @EStatusCode WritePage(PDFPage* inPage)@
+Write a page object. the page object is not released by the command, and may now be reused.
+# @EStatusCode WritePageAndRelease(PDFPage* inPage)@
+Write a page object and release it. pointer may no longer be used.
+
+h2. Form XObject Writing Methods
+
+PDFWriter allows the creation of form XObjects. Form XObject function much like pages, having their own content context.
+
+To create a form XObject use 
+@PDFFormXObject* StartFormXObject(const PDFRectangle& inBoundingBox,const double* inMatrix = NULL)@
+The return form XObject may be used for one of the following functionalities:
+* accessing the form content stream, which usage is much like a page content stream, accept that it cannot be paused. 
+* accessing the XObject ID required in order to add XObjects referencing in pages.
+* accessing the form resources dictionary, that is used for adding object references required by the content stream.
+
+this method has a override allowing the user to input an ObjectIDType. This allows the user to set a pre-created object ID for the form. This practice is normally used in scenarios of forward referencing.
+
+To finalize and write a form XObject use:
+@EStatusCode EndFormXObjectAndRelease(PDFFormXObject* inFormXObject)@
+This method writes the form XObject and releases it.
+
+h2. Image creating methods
+
+Image usage is handled via the @CreateImageXObjectFromJPGFile@, @CreateFormXObjectFromJPGFile@ and @CreateFormXObjectFromTIFFFile@ commands. They are explained in details in [[Images Support]].
+
+h2. Extensibility, Lower level objects
+
+To allow the user to use advanced features of the library or to extend the library capabilities the PDFWriter has methods for acessing lower level objects.
+
+The following methods provides access to lower level objects:
+# @DocumentContext& GetDocumentContext()@ 
+GetDocumentContext retrieves the DocumentContext object used by PDFWriter. The DocumentContext object is responsible for writing complex objects such as pages, images and form. it is described in details in [[The DocumentContext Object]]
+# @ObjectsContext& GetObjectsContext()@
+GetObjectsContext retrieves the ObjectsContext object used by PDFWriter. The ObjectsContext object is responsible for writing all lower level objects, including primitives, streams. It also holds the @IndirectObjectsReferenceRegistry@ which is in charge of allocating IDs for new objects. The ObjectsContext object is very useful for anyone extending the library that wishes to add new object types, not supported by higher levels, or extend existing ones. you can find more details on the ObjectsContext in [[The ObjectsContext Object]]
+# @OutputFile& GetOutputFile()@
+if you need direct access to the output file usse the GetOutputFile command. it will provide the handle to the output file.

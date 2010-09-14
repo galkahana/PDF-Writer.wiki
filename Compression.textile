@@ -20,7 +20,7 @@ The above code will shut down compression, note how *PDFCreationSettings* is cre
 
 h1. Extending compression
 
-It is possible to replace the compression mechanism. To do that you have to create an object that implements "IByteWriter":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IByteWriter.h interface, which is the base for all Output streams. read about output stream in [[io]].
+It is possible to replace the compression mechanism. To do that you have to create an object that implements "IByteWriter":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IByteWriter.h interface, which is the base for all Output streams. read about output stream in [[IO]].
 The new implementation, which you will provide, will be a stream object that is able to write compressed buffers to another stream. This way, the library will be able to provide the object the file stream to write to, and the implemented stream will only have to cover the compression itself.
 
 Apart from implementing "IByteWriter":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IByteWriter.h, you will also have to create an extender object for the "ObjectsContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/ObjectsContext.h.

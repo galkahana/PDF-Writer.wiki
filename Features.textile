@@ -1,2 +1,3 @@
 The follow lists documented features:
 # JPG Images - support of JPG Image is through the native DCT decoder.  see [[JPG Images Support]]
+# TIFF Image - support of TIFF Images. see [[TIFF Images Support]]

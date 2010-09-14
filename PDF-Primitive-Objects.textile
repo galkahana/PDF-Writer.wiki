@@ -1,0 +1,8 @@
+PDF defines a few primitive objects. Apart from the trivial number objects, there are several strings and constructs. The library defines classes for these primitive objects. These are important if you are planning to extend the library, as well as in some usages in the library itself.
+
+The following lists the primitive objects classes:
+
+# @ObjectIDType@ is a typedef of an integer number, signifying a PDF Object ID.  you can find its definition in "ObjectsBasicTypes":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/ObjectsBasicTypes.h.
+# @PDFRectangle@ is a simple structure signifying a rectangle. its definition is in "PDFRectangle":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFRectangle.h.
+# @PDFDate@ matches a PDF date object. This is implemented as a string formatted in a special way, to hold date information. you can find its definition in "PDFDate":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFDate.h. note that this class has a method that sets it with the current time - use *SetToCurrentTime*.
+# @PDFTextString@ represents a PDF text string, which is either formatted in PDFDocEncoded or UTF-16BE. The class implementation receives unicode text as input, and internally formats it as required, so that when written it will appear according to these PDF definitions. you can find it here "PDFTextString":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFTextString.h.

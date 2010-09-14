@@ -1,0 +1,11 @@
+The PDFWriter library enables you to quickly generate PDF files in a simple one-off method.
+
+The principles of the project are:
+# To create a library that would allow generating PDF files.
+# One-off file creation, to allow streaming and to maintain low memory consumption even for very large files.
+# To be fast and memory-efficient.
+# To be higlhly extensible, to account for features that will not be implemented.
+# To support large files (to serve VDP, for example)
+# To first build a simple rendering context.
+
+The last point needs further explanantion. The library is first and foremost trying to make it possible for a driver writer that used to write for JPG, Postscript and others to also write PDF output. Therefore it is assumed that the client will know how to do "complex" and generic things such as to encode and compose text, while not know how to represent fonts in PDF. they will know how to describe content, but not how to write PDF dictionaries and streams.

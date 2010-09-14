@@ -1,0 +1,60 @@
+Unless you are extending the library or writing free text, you will not normally stumble upon IO classes of the library. 
+if you do, this passage contains useful information on how IO is done with the library.
+
+All IO is split between input streams and output streams. Note that currently all streams are either input or output, not both.
+
+h1. Input Streams
+
+All input streams implement the "IByteReader":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IByteReader.h interface.
+The IByteReader interface has 3 methods:
+
+# @virtual LongBufferSizeType Read(Byte* inBuffer,LongBufferSizeType inBufferSize)@
+Read from the stream to a buffer of a designated length.
+# @virtual bool NotEnded()@
+Returns true if a stream has not been consumed completely.
+# @virtual void Skip(LongBufferSizeType inSkipSize)@
+Skip a certain amount of bytes.
+
+There are currently 3 implementations of IByteReader:
+# "InputFileStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputFileStream.h reads input from a file.
+# "InputStringBufferStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputStringBufferStream.h reads input from a string.
+# "InputBufferedStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputStringBufferStream.h reads input from another stream (passed to the constructor as a pointer) using buffers. It is normally good to use this stream on a file stream.
+
+Apart from the stream there is also a class for an input file named "InputFile":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputFile.h. This class is simply a combination of a buffered input file stream and a file path.
+
+h1. Output Streams
+
+All output streams implement the "IByteWriter":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IByteWriter.h interface.
+The IByteWriter interface has a single method:
+@virtual LongBufferSizeType Write(const Byte* inBuffer,LongBufferSizeType inSize)@
+This method write a buffer of the input size to the stream.
+Some streams may implement an extension of the IByteWriter interface by implementing "IByteWriterWithPosition":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IByteWriterWithPosition.h
+which adds another method:
+@virtual LongFilePositionType GetCurrentPosition()@
+This method retrieves the current position in the stream.
+
+There are currently 5 implementations of IByteWriter:
+# "OutputFileStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/OutputFileStream.h
+Outputs to a file stream
+# "OutputStringBufferStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/OutputStringBufferStream.h
+Outputs to a string
+# "OutputFlateDecodeStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/OutputFlateDecodeStream.h
+Decodes all buffer with flate decoding and write them to an underlying stream
+# "OutputFlateEncodeStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/OutputFlateEncodeStream.h
+Encodes all buffer with flate Encoding and write them to an underlying stream
+# "OutputBufferedStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/OutputBufferedStream.h
+Writes buffered output to an underlying stream.
+
+The class "OutputFile":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/OutputFile.h is simply a buffered output stream and a file path joined together.
+
+h1. Streams usage
+
+Streams are used a lot throughout the library. Due to their implementation of the decorator paradigm it is easy to have them contain one another, making such things as writing encoded output to a file or a string a very easy task. Thanks to the buffered streams you don't have to worry a lot about IO costs.
+
+A user may want to extend streams, where the most common usage is to extend the [[Compression]] capabilities of the library.
+Note the class "OutputStreamTraits":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/OutputStreamTraits.h. This class is meant to develop as a generic helper class for output streams. right now it just has a single method that allows copying an input stream to the contained output stream.
+
+There are some samples existing in the testing area, for streams usage:
+# "BufferedOutputStreamTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/BufferedOutputStreamTest.cpp is a short code showing how to use buffered output to an output file stream.
+# "FlateEncryptionTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/FlateEncryptionTest.cpp is showing a string which is first encoded to flate, and then decoded, using the flate streams.
+# "OutputFileStreamTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/OutputFileStreamTest.cpp is showing how to write to an output file. 

@@ -92,4 +92,15 @@ Note that both *StartPDFStream* and *StartUnfilteredPDFStream* receive an option
 
 h1. Extensibility
 
-void SetObjectsContextExtender(IObjectsContextExtender* inExtender);
+@void SetObjectsContextExtender(IObjectsContextExtender* inExtender)@
+
+ObjectsContext offers some method of extensibility for stream handling. Extensibility in ObjectsContext is aimed for extending the compression features as provided by the library.
+To extend ObjectsContext use the *SetObjectsContextExtender* method. This method sets ObjectsContex with an extender object implementing the "IObjectsContextExtender":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IObjectsContextExtender.h interface (you can also extend the ObjectsContextExtenderAdapter adapter class to implement only part of the methods).
+
+The IObjectContextExtender interface includes 3 methods:
+# @virtual bool OverridesStreamCompression()@
+use this method to signal ObjectsContext that compression should be taken care of by the extender class. if returns true then every time compression is required the other extender methods will be used to provide an alternative stream, which should implement the required compression.
+# @virtual IByteWriter* GetCompressionWriteStream(IByteWriterWithPosition* inOutputStream)@
+*GetCompressionWriteStream* is called when a PDFStream Object is created, in case compression was required, and *OverridesStreamCompression* returns true. Input is the stream to write to. the expected output is the stream to use instead for writing. the stream implementation should include the required compression.
+# @virtual void FinalizeCompressedStreamWrite(IByteWriter* inCompressedStream)@
+*FinalizeCompressedStreamWrite* is called when the PDFStream is finalized.  it recieves as input the compressed stream that was returned from GetCompressionWriteStream. The implementation should finalize the compression stream write. Any remaning footer buffers should be written now. This would allow the PDFStream to calculate the extent on the actual write stream (given as input for GetCompressionWriteStream).

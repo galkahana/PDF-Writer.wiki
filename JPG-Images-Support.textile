@@ -8,7 +8,7 @@ To use the JPG Image support call either one of the following methods:
 
 This method writes the JPG Image as an xobject image to the PDF stream. it returns a reference object you can use for adding an image reference (and usage) to a content stream, and content resources. The reference object hold both the image Object ID and JPG header information on physical measurements of the JPG image.
 
-right Note that when using the Do Command (of the content stream) to draw the image there is no *native* scale. so the image will be drawn to a 1X1 box. to set it to the right dimensions use whatever algorithm your application uses for determine which header information to use with the JPG header information given by the returned reference object. Note that a lot of applications have different decisions on what is the physical size of an image...especially if no such information exists (a caveat in the creation of digital cameras).
+Note that when using the Do Command (of the content stream) to draw the image there is no *native* scale. so the image will be drawn to a 1X1 box. to set it to the right dimensions use whatever algorithm your application uses for determine which header information to use with the JPG header information given by the returned reference object. Note that a lot of applications have different decisions on what is the physical size of an image...especially if no such information exists (a caveat in the creation of digital cameras).
 
 Make sure to use this method before writing your content stream, or pause writing to it before creating the image object. otherwise the object will be written in the context of the content stream and the PDF will be invalid. 
 

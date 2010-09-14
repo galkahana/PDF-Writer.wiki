@@ -1,0 +1,81 @@
+The ObjectsContext object (and layer) is responsible for writing simple PDF objects. Objects such as strings, dates, numbers, dictionaries and streams. As such it is a very important object to become familiar with, for someone who wishes to extend the PDF library. with it you can create new objects, start a dictionary or stream and allocate object IDs for later referencing. A true delight. (i know, i'm using it a lot. obviously).
+you can find its header file "here":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/ObjectsContext.h
+
+So here are some of its methods.
+
+h1. Free context writing
+
+if you really want to go out of the management of the library and write just free code into the PDF file use these methods:
+
+@IByteWriterWithPosition* StartFreeContext()@
+@void EndFreeContext()@
+
+*StartFreeContext* will provide you a stream pointer that you can use for writing buffers directly to the stream.
+use *EndFreeContext* to mark for the library that you are finished with writing free buffers, and things can go back to normal. yeah, as might be implied using any library command while writing to the free context is __not__ recommended.
+
+h1. Object registry
+
+The "IndirectObjectsReferenceRegistry":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IndirectObjectsReferenceRegistry.h object can be retrieved via the @GetInDirectObjectsRegistry@ method of the ObjectsContext. The object manages the usage of PDF Indirect object IDs in the PDF file. it is the object that if finally used for creating the Xref table. It is very useful if you want to allocate a free object ID to be used in the create of a new object, when extending the library (supported objects do such allocation automatically and don't require the user to allocate the ID for them).
+To allocate a new Id use the AllocateNewObjectID method of the IndirectObjectsReferenceRegistry object.
+
+h1. Objects writing
+
+simple objects may be written using the ObjectsContext commands. all such commands take as a second parameter a __token separator__. the Token separator determines how the next object will be separated from this one. options are - space, next line or none. The following lists the relevant commands:
+
+# @void WriteName(const string& inName,ETokenSeparator inSeparate = eTokenSeparatorSpace)@
+Write a name to the file. the first parameter is the name to write. the method will prefix the name with a forward slash (/) symbol.
+# @void WriteInteger(long long inIntegerToken,ETokenSeparator inSeparate = eTokenSeparatorSpace)@
+Write an integer to the file.
+# @void WriteLiteralString(const string& inString,ETokenSeparator inSeparate = eTokenSeparatorSpace)@
+Writes a string to the file. will surround the string with parenthesis. 
+# @void WriteHexString(const string& inString,ETokenSeparator inSeparate = eTokenSeparatorSpace)@
+Write a hex string to the file. will surround the string with angel brackets.
+# @void WriteIndirectObjectReference(ObjectIDType inIndirectObjectID,ETokenSeparator inSeparate = eTokenSeparatorSpace)@
+Write an object reference to the file, e.g. "1 0 R", for object ID 1. ObjectIDType is a type used for 
+object IDs. you can normally retrieve an object ID from relevant objects in the library. you can also allocate new object IDs using the *IndirectObjectsReferenceRegistry* object (see above).
+# @void WriteDouble(double inDoubleToken,ETokenSeparator inSeparate = eTokenSeparatorSpace)@
+Write a double number to the file.
+# @void WriteBoolean(bool inBooleanToken,ETokenSeparator inSeparate = eTokenSeparatorSpace)@
+Write a boolean object to the file. true values will be written as "true", false values will be written as "false".
+# @void WriteKeyword(const string& inKeyword)@
+Write a keyword. A keyword is a PDF command. normally it is the last one in the line, and hence the method will automatically move to the next line. an example to a keyword is "obj" in the statement "1 0 obj"
+# @void WriteComment(const string& inCommentText)@
+Write a comment line to the file. The text will be prefixed by a percent mark (%). the method will move to the next line after the comment text is written.
+
+h1. Dictionary writing
+
+The following methods are used for writing dictionaries:
+@DictionaryContext* StartDictionary()@
+@EStatusCode EndDictionary(DictionaryContext* inDictionaryContext)@
+
+Dictionaries are objects that contain key-value pairs. When you use the *StartDictionary* to start a dictionary it will return a "DictionaryContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/DictionaryContext.h object. The dictionary context object allows you to write keys and value. while writing in the dictionary context it is possible to use the ObjectsContext where the DictionaryContext object does not provide (it does have some method duplication with the ObjectsContext that also take care of indentation). The DictionaryContext object make sure that you don't define a key more than once, by failing a key write if such a key already exists. 
+Use *EndDictionary* to finish writing the dictionary.
+
+it is possible to call StartDictionary in the context of a dictionary. this will create a nested dictionary. using the dictionary objects writing commands will maintain proper indentation. The EndDictionary command will make sure that you are not ending the dictionary which is not "now" in context. it will fail if the wrong dictionary is ended.
+
+h1. Array writing
+
+The following methods are used for writing arrays:
+@void StartArray()@
+@void EndArray(ETokenSeparator inSeparate = eTokenSepratorNone)@
+
+*StartArray* simply places a left bracket and separates with a space. EndArray places a right bracket and the requested separator.
+
+h1. Indirect Objects Writing
+
+the following method handle objects writing:
+@ObjectIDType StartNewIndirectObject()@
+@StartNewIndirectObject(ObjectIDType inObjectID)@
+@void EndIndirectObject()@
+
+Indirect objects are used throughout the PDF file for defining objects that may later be used by reference from other objects.
+The two overloads of *StartNewIndirectObject* starts the writing of an object by placing an "obj" keyword, e.g. "1 0 obj". The override receiving an ObjectIDType will use this object ID as the starting object ID. this ID was probably initially allocated with the *IndirectObjectsReferenceRegistry* object described above. The overload that returns an Object ID simply start an object and allocate an ID which is returned to the user for later referencing.
+
+*EndIndirectObject* is used for finishing an object write, by placing the "endobj" keyword.
+
+h1. Streams objects writing
+
+@PDFStream* StartPDFStream(DictionaryContext* inStreamDictionary=NULL)@
+@PDFStream* StartUnfilteredPDFStream(DictionaryContext* inStreamDictionary=NULL)@
+@void EndPDFStream(PDFStream* inStream)@
+@void SetCompressStreams(bool inCompressStreams)@

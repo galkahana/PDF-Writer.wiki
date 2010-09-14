@@ -1,0 +1,60 @@
+if you read in [[Creating PDF Pages]] how to create page, you probably want to know how to add content to them.
+that's easy. Each page defines content in one or more streams, each stream content contains a sequence of calls to PDF operators.
+The library objects allow you to add content to pages objects by calling methods which have the same names as matching PDF operators. you should refer to the PDF reference for guidance of what the operators do (go to the downloads section here, or go to Adobe's site).
+
+anyways, you start adding content to a page by asking the PDFWriter to start a content context on the page, like this:
+@PageContentContext* contentContext = pdfWriter.StartPageContentContext(page);@
+This statement will start a page content context on the page. in the PDF file, a content stream would start to be written.
+now you can use the "PageContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PageContentContext.h object to write PDF operators to the stream. note that "PageContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PageContentContext.h is sharing the content context implementation with "XObjectContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/XObjectContentContext.h through the "AbstractContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h. So to look for the possible operators you need to go to "AbstractContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h.
+
+For example, to draw a square in cyan color use the following code:
+
+bc. // draw a 100X100 points cyan square
+contentContext->q();
+contentContext->k(100,0,0,0);
+contentContext->re(100,500,100,100);
+contentContext->f();
+contentContext->Q(); 
+
+this sequence of commands saves the current graphic state, then sets the color to CMYK based cyan, then draws a rectangle which bottom left cornet is 100,500 and dimensions are 100 in width and 100 in height. Finally it restores the graphic state.
+
+When you are done adding content to the page, just call *EndPageContentContext*. like this:
+@pdfWriter.EndPageContentContext(contentContext);@
+
+After finishing with writing the content, it will be a good idea to now write the page object, although it can be delayed for even later...don't worry, the page content will be maintained.
+
+let's see all the code together, including the page object creation:
+
+bc. PDFPage* page = new PDFPage();
+page->SetMediaBox(PDFRectangle(0,0,595,842));
+PageContentContext* contentContext = pdfWriter.StartPageContentContext(page); 
+contentContext->q();
+contentContext->k(100,0,0,0);
+contentContext->re(100,500,100,100);
+contentContext->f();
+contentContext->Q();
+pdfWriter.EndPageContentContext(contentContext);
+pdfWriter.WritePageAndRelease(page); 
+
+One thing you might want to do is to interrupt the writing of a page content stream. This is normally useful if you are writing a page content, and then realize that you need to write a new object, in order to use in the page stream. For example, if you need to write a form xobject description while writing the page, and that form is used in the page.
+What you can do is use the fact that PDF pages can contain multiple content stream. The library allows you to temporarily stop writing content to the page, and restart writing later. This is implemented by stopping the write of one content stream and when writing resumes start a new one.
+To temporarily pause writing a content stream, use the *PausePageContentContext* method of PDFWriter. For example, the following code starts by drawing a rectangle in cyan (like the example above), then pauses the stream, and then continue with drawing a red rectangle. This sequence will result in two content streams for the page:
+
+bc. PageContentContext* contentContext = pdfWriter.StartPageContentContext(page); 
+contentContext->q();
+contentContext->k(100,0,0,0);
+contentContext->re(100,500,100,100);
+contentContext->f();
+contentContext->Q();
+// pause writing
+pdfWriter.PausePageContentContext(contentContext);
+// continue by simply issuing more drawing commands on the context
+contentContext->q();
+contentContext->k(0,100,100,0);
+contentContext->re(200,600,200,100);
+contentContext->f();
+contentContext->Q();
+// finally end the content
+pdfWriter.EndPageContentContext(contentContext);
+
+For a complete code sample of creating simple content for a page, check "SimpleContentPageTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/SimpleContentPageTest.cpp

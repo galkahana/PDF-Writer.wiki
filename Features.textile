@@ -1,4 +1,4 @@
 The follow lists documented features:
-# Images Support - you can use the library to embed JPG and TIFF images in the PDF stream. Read about it here [[Images Support]].
+# *Images Support* - you can use the library to embed JPG and TIFF images in the PDF stream. Read about it here [[Images Support]].
 ## JPG Images support details- support of JPG Images is through the native DCT decoder.  see [[JPG Images Support]]
 ## TIFF Image support details - support of TIFF Images is through encoding/decoding with the assistance of LibTiff. see [[TIFF Images Support]]

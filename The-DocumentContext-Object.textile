@@ -1,0 +1,68 @@
+The DocumentContext object is in charge of writing the high level objects of a PDF file. It has a similar signature as the PDFWriter, normally being the top-level implementer of these methods, and as such calling its methods and the PDFWriter methods normally generates the same results. Generally a class which is of less interest it does have a few interesting methods, explained here.
+
+h1. Trailer information setting
+
+@TrailerInformation& GetTrailerInformation()@ provides access to the trailer information object. normally of internal purposes only it does offer one object of interest to the user, which is the Info dictionary accessible via the @InfoDictionary@ member. The info dictionary (of class "InfoDictionary":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InfoDictionary.h) imitates the info dictionary of the PDF specifications. you can use it to set metadata information on the PDF. For example, use the following steps to set the Author name:
+
+<code>
+PDFWriter aPDFWriter;
+
+InfoDictionary& infoDictionary = aPDFWriter.GetDocumentContext().GetTrailerInformation().InfoDictionary;
+
+infoDictionary.Author = PDFTextString(L"Roger Zelazny");
+
+</code>
+
+h1. JPG images information retrieving
+
+you can use the @JPEGImageHandler& GetJPEGImageHandler()@ command to retrieve a JPEGImageHandler object. this object may be used to retrieve parsed information on a JPG image. you would normally be interested in the physical size information in order to determine what size you would like the image to have. check [[JPG Images Support]] for details
+
+h1. Extending Document Context Level 
+
+you can extend objects in the document level by implementing an "IDocumentContextExtender":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IDocumentContextExtender.h interface and setting it on the document context. To set it on the document context use @void SetDocumentContextExtender(IDocumentContextExtender* inExtender)@. by setting an extender, you can now hook into the DocumentContext object writing mechanism and add objects to the relevant objects dictionary.
+
+To implement an "IDocumentContextExtender":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IDocumentContextExtender.h interface either derive from it or from a DocumentContextExtenderAdapter object. the benefit of using the latter object is that you can implement only what you need of the extender, as the Adapter provides null implementations to all methods. 
+
+The following section explains the methods that a user may implement to hook into DocumentContext objects writing.
+
+h2. IDocumentContextExtender Methods
+
+# @virtual EStatusCode OnPageWrite(
+							PDFPage* inPage,
+							DictionaryContext* inPageDictionaryContext,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext)@
+Use this method to extend page object writing. The inPage Object provided is the page that is now being written. The DictionaryContext object provided by inPageDictionaryContext can be used to add values to the page dictionary object.
+# @virtual EStatusCode OnResourcesWrite(
+							ResourcesDictionary* inResources,
+							DictionaryContext* inPageResourcesDictionaryContext,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext){@
+Use this method to extend a resources dictionary writing. the inResources object provided represents the Resources Dictionary being written. inPageResourcesDictionaryContext provides its dictionary context for adding more keys.
+# @virtual EStatusCode OnFormXObjectWrite(
+							ObjectIDType inFormXObjectID,
+							ObjectIDType inFormXObjectResourcesDictionaryID,
+							DictionaryContext* inFormDictionaryContext,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext)@
+Use this method to extend form xobject dictionary writing. the inFormXObjectID and inFromXObjectResourcesDictionaryID represents the values of the form xobject object id and resources dictionary object id. The DictionaryContext object provided by inFormDictionaryContext provides the dictionary object now written, for the sake of adding keys.
+# @virtual EStatusCode OnJPEGImageXObjectWrite(
+							ObjectIDType inImageXObjectID,
+							DictionaryContext* inImageDictionaryContext,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext,
+							JPEGImageHandler* inJPGImageHandler)@
+Allows you to extend the image XObject being written to represent a JPG image. the method can be used to add keys to the dictionary now written. access to the dictionary is provided by inImageDictionaryContext. [when using the form XObject variant, this method is still called for the image xobject that the form xobject uses]
+# @virtual EStatusCode OnTIFFImageXObjectWrite(
+							ObjectIDType inImageXObjectID,
+							DictionaryContext* inImageDictionaryContext,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext,
+							TIFFImageHandler* inTIFFImageHandler)@
+Allows you to extend the form XObject being written to represent a TIFF image. The method can be used for adding keys to the TIFF Image form XObject by adding keysto the dictionary provided by inImageDictionaryContext.
+# @virtual EStatusCode OnCatalogWrite(
+							CatalogInformation* inCatalogInformation,
+							DictionaryContext* inCatalogDictionaryContext,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext)@
+Add content to the catalog dictionary while it's being written. The catalog information object (also accessible via the DocumentContext object itself) allows you to inspect the page tree as constructed by the PDFWriter library. to add keys you can use inCatalogDictionaryContext providing a dictionary context.

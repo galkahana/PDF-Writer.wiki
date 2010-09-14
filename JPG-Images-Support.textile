@@ -10,4 +10,4 @@ Note that when using the Do Command (of the content stream) to draw the image th
 
 Make sure to use this method before writing your content stream, or pause writing to it before creating the image object. otherwise the object will be written in the context of the content stream and the PDF will be invalid. 
 
-(See JPGImageTest.cpp for a usage sample)
+(See "JPGImageTest.cpp":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/JPGImageTest.cpp for a usage sample )

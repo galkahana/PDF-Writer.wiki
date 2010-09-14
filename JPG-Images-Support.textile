@@ -18,6 +18,8 @@ This method writes the JPG image as a form XObject, sizing the image in accordan
 
 See "JPGImageTest.cpp":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/JPGImageTest.cpp for a usage sample 
 
+Note that both image and form creation methods have overrides receiving ObjectIDType as input. These variants are to be used when forward referencing is sought after (first usage of image/form, then creation of them). consult [[Forward Referencing]] for information.
+
 h1. Advanced usage
 
 most of the work is done in the JPGImageHandler class. you can access the working instances via @DocumentConext::GetJPEGImageHandler@ method. it offers one interesting service (on top of image/form xobject creation) which is to provide Image physical information. 
@@ -25,8 +27,6 @@ most of the work is done in the JPGImageHandler class. you can access the workin
 @BoolAndJPEGImageInformation RetrieveImageInformation(const wstring& inJPGFilePath)@
 Retrieve image information about the JPG file as specified by the input path. the information provided is about physical information, sample width and height, and the number of image components (which determines the color space to use). You can use it to provide size scaling to the image.
 This method is also used by the image creation methods, and it has a repository for previous calls on the same image path. hence - if the call is used on an images previously parsed, there will be no extra-parsing. similarly, if this method is called by the user, later calls on the same image will use the information already parsed.
-
-Note that both image and form creation methods have overrides receiving ObjectIDType as input. These variants are to be used when forward referencing is sought after (first usage of image/form, then creation of them). consult [[Forward Referencing]] for information.
 
 h1. A bit about implementation
 

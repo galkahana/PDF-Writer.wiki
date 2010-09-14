@@ -13,6 +13,7 @@ The last point needs further explanantion. The library is first and foremost try
 The principles of creating one-off file creation as well as be fast and memory efficient, is to be fulfilled by the library objects writing method. any object that the user is adding to the PDF model is written directly to the output stream. Once written an object may no longer be changed. This allows the library to avoid holding a tree of all objects, but just keep a relatively small object model to provide for object that must be accumulative, such as the page tree or the Xref object. This sort of implementation has some other side effects:
 * Since most of the work is done as the process of building the PDF goes, and little is left for finalization, the PDF writing can potentially become multi-processed with high efficiency
 * If makes sense - the PDF output file may be streamed. [right now PDF does not have a streaming model...but just in case]
+
 There is one important trade-off with such a model and it is that objects already created/written cannot be modified. this requires planning at times. The effect may be lessened by using Forward referencing of objects, something which the library supports.
 
 The project is currently using a Visual Studio 2008 solution.

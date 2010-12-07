@@ -1,7 +1,7 @@
 The PDFWriter library enables you to quickly generate PDF files in a simple one-off method.
 
 The principles of the project are:
-# To create a library that would allow generating PDF files.
+# To create a free library that would allow generating PDF files.
 # One-off file creation, to allow streaming and to maintain low memory consumption even for very large files.
 # To be fast and memory-efficient.
 # To be higlhly extensible, to account for features that will not be implemented.

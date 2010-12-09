@@ -1,7 +1,7 @@
-The test playground is a project that i used for testing the various classes of the library. Doing mainly uni-testing, and some code snippets to see what PDF files i can create from it.
+The test playground is a project that i used for testing the various classes of the library. Doing mainly unit testing, and some code snippets to see what PDF files i can create from it.
 
 PDFWriterTestPlayground is a console exe application that runs tests. 
-Each test is a class implementing <code>ITestUnit</code> and registers itself to the testing system bye calling either:
+Each test is a class implementing <code>ITestUnit</code> and registers itself to the testing system by calling either:
 # <b>ADD_CETEGORIZED_TEST(<i>test class name</i>,<i>"testcategory"</i>)</b> - e.g. <code>ADD_CATEGORIZED_TEST(MyTestClass,"Text")</code>. this will add the test class as a test toe the "Text" category.
 # <b>ADD_TEST(<i>test class name</i>)</b> - e.g. <code>ADD_TEST(MyTestClass)</code>. this will just add the test class (implicitly under "General" category)
 adding the test class will automatically run it when required.

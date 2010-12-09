@@ -4,7 +4,7 @@ The principles of the project are:
 # To create a free library that would allow generating PDF files.
 # One-off file creation, to allow streaming and to maintain low memory consumption even for very large files.
 # To be fast and memory-efficient.
-# To be higlhly extensible, to account for features that will not be implemented.
+# To be highly extensible, to account for features that will not be implemented.
 # To support large files (to serve VDP, for example)
 # To first build a simple rendering context.
 
@@ -19,7 +19,7 @@ There is one important trade-off with such a model and it is that objects alread
 The project is currently using a Visual Studio 2008 solution.
 The solution includes two projects:
 1. PDFWriter - The library. [[PDFWriter Project]]
-2. PDFWriterTestPlayground - Test playground for various classes. i'm doing my unitesting here. created a simple testing mecahnism which may be interesting on it's own. but in any case, it's a good source for usage samples [[PDFWriterTestPlayground Project]].
+2. PDFWriterTestPlayground - Test playground for various classes. i'm doing my unit testing here. created a simple testing mechanism which may be interesting on it's own. but in any case, it's a good source for usage samples [[PDFWriterTestPlayground Project]].
 
 For a list of features go to - [[Features]]
 

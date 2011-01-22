@@ -6,10 +6,10 @@ The main library features are listed here:
 # *Images Support* - you can use the library to embed JPG and TIFF images in the PDF stream. Read about it here [[Images Support]].
 ## *JPG Images support details*- support of JPG Images is through the native DCT decoder.  see [[JPG Images Support]].
 ## *TIFF Image support details* - support of TIFF Images is through encoding/decoding with the assistance of LibTiff. see [[TIFF Images Support]].
+# *Extensibility* - Extensibility is a key feature in the library. to read about the options for extending the library go to here - [[Extensibility]]
 # *Forward Referencing* - depending in the algorithm you are using to write the PDF file, you may want to first use content, and only later define it. For example, first refer to a Form XObject, and only later define it. It is possible to do with [[Forward Referencing]].
 # *IO in the library* - how streams and files are used in the library. see [[IO]].
 # *Streams Compression* - all stream objects in the PDF are compressed by default using Flate. details about compression here [[Compression]]
 # *Logging and Tracing* - logging and tracing are possible with the library. for details see [[Logging and Tracing]].
 # *Primitive PDF Objects* - The primitive PDF objects (string, date etc.) may be created for various purposes. they are explained in [[PDF Primitive Objects]]
 # *Timer* - it is possible to add timer code to the library using the timer classes. for details see [[Timers]]
-# *Extensibility* - Extensibility is a key feature in the library. to read about the options for extending the library go to here - [[Extensibility]]

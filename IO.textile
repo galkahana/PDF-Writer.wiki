@@ -6,14 +6,12 @@ All IO is split between input streams and output streams. Note that currently al
 h1. Input Streams
 
 All input streams implement the "IByteReader":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IByteReader.h interface.
-The IByteReader interface has 3 methods:
+The IByteReader interface has 2 methods:
 
 # @virtual LongBufferSizeType Read(Byte* inBuffer,LongBufferSizeType inBufferSize)@
 Read from the stream to a buffer of a designated length.
 # @virtual bool NotEnded()@
 Returns true if a stream has not been consumed completely.
-# @virtual void Skip(LongBufferSizeType inSkipSize)@
-Skip a certain amount of bytes.
 
 There are currently 3 implementations of IByteReader:
 # "InputFileStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputFileStream.h reads input from a file.

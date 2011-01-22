@@ -1,15 +1,16 @@
 The library provides error information through a Log file. If logging is enabled, the library will write error information with a time signature to the file.The location of the log file, as well as whether logging actually takes place, can be controlled by the library user.
-This can be done through the *LogConfiguration* parameter of the *InitializePDFWriter* method of the "PDFWriter":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFWriter.h class.
+This can be done through the *LogConfiguration* parameter of the *StartPDF* method of the "PDFWriter":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFWriter.h class.
 For example:
 
 bc. PDFWriter pdfWriter;
-pdfWriter.InitializePDFWriter(L"c:\\test.pdf",LogConfiguration(true,L"c:\\log.txt"));
+pdfWriter.StartPDF(L"c:\\test.pdf",ePDFVersion13,LogConfiguration(true,L"c:\\log.txt"));
 
-Calling InitializePDFWriter this way will turn on logging (through the true value), and any log messages would be written in c:\log.txt.
+Calling StartPDF this way will turn on logging (through the true value), and any log messages would be written in c:\log.txt.
 The LogConfiguration structure has two fields:
 * @ShouldLog@ - boolean value determining whether logging will take place or not.
 * @LogFileLocation@ - string value determining the path of the log file
 
+*Important!*
 Note that all library implementation is thread safe, but the logging mechanism, which is a unprotected singleton. i'm afraid that till that time this will be mended, turning off logging (which is this way by default) is the right policy in a multi thread environment.
 
 h1. Implementation

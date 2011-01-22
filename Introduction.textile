@@ -14,6 +14,7 @@ It is easy to implement more PDF features by using the lower level set of method
 
 It is also very extensible for the existing features. For instance, if you want to support more than just Unicode text, it is possible to develop just the mapping between the text to the glyphs, and the library will take care of the rest - namely defining the font, drawing the glyphs etc. Another example - if you want to add more attributes to a page than what is supported - the library provides hooks to adding them at the time the page is written to the file.
 
+For a full list of features and from there to details of each feature go to - [[Features]]
 
 and did i mention it's free?
 
@@ -29,8 +30,6 @@ Now for Some technical details, and pointers to the rest of the documentation:
 The solution includes two projects:
 1. PDFWriter - The library. [[PDFWriter Project]]
 2. PDFWriterTestPlayground - Test playground for various classes. i'm doing my unit testing here. created a simple testing mechanism which may be interesting on it's own. but in any case, it's a good source for usage samples [[PDFWriterTestPlayground Project]].
-
-For a full list of features and from there to details of each feature go to - [[Features]]
 
 Linearized PDF is not supported, check this note - [[Note on Linearized PDF]]
 

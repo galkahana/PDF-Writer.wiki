@@ -4,45 +4,32 @@ The method of using the embedding capability is by generating either an Image or
 h1. Usage Example
 
 The following is a typical usage of the image embedding infrastracture (status checks removed for faster reading):
-<code>
-PDFWriter pdfWriter;
 
+bc. PDFWriter pdfWriter;
 // Initialize PDF Writer with file. opens the file for writing
 pdfWriter.StartPDF(L"C:\\PDFWithJPGImage.PDF",ePDFVersion13);
-
 // Create Form XObject representation of an image from test.jpg
 PDFFormXObject*  formXObject = pdfWriter.CreateFormXObjectFromJPGFile(L"C:\\test.JPG");
-
 // Now create a page and place the image in the page
 PDFPage* page = new PDFPage();
-
 // Set the page dimensions to A4 page
 page->SetMediaBox(PDFRectangle(0,0,595,842));
-
 // Start a page content context, for writing content commands
 PageContentContext* pageContentContext = pdfWriter.StartPageContentContext(page);
-
 // Set the placement for the image in 0,400
 pageContentContext->cm(1,0,0,1,0,400);
-
 // register the form in the page dictionary, to get the name to use with "Do" operator
 string pdfFormName = page->GetResourcesDictionary().AddFormXObjectMapping(formXObject->GetObjectID());
-
 // we don't need the form anymore, so delete the form object
 delete formXObject;
-
 // call the do command with the image name
 pageContentContext->Do(pdfFormName);
-
 // end the page content context
 pdfWriter.EndPageContentContext(pageContentContext);
-
 // write the page object to the PDF file
 pdfWriter.WritePageAndRelease(page);
-
 // end the PDF file. finalize the PDF and close the file for writing	
 pdfWriter.EndPDF();
-</code>
 
 h1. Further Reading
 

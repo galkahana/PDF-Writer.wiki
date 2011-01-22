@@ -34,4 +34,5 @@ For a full list of features and from there to details of each feature go to - [[
 
 Linearized PDF is not supported, check this note - [[Note on Linearized PDF]]
 
+In the beginning i wrote a project vision statement. it's here [[Project principles]]
 There are several codes or other libraries i'm using for the library, they are all mentioned here - [[Contributors]]

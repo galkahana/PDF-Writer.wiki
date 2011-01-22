@@ -1,18 +1,22 @@
 By default, the PDF Library compresses all streams with Flate compression using zlib.
-This is true except for TIFF Images which are compressed as CCIT, in which case they remain with this compression, to save the decoding-encoding time.
+This is true except for TIFF Images that are compressed as CCIT, in which case they remain with this compression, to save the decoding-encoding time.
 It is possible to control two aspects of the compression. one - whether compression takes place, two - what kind of compression.
 
 h1. Controlling compression
 
 You can control whether streams are compressed or not with the "PDFWriter":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFWriter.h object.
 when Initializing the PDFWriter object you use the following method:
-@EStatusCode InitializePDFWriter(const wstring& inOutputFilePath,
-							const LogConfiguration& inLogConfiguration,
-							const PDFCreationSettings& inPDFCreationSettings)@
-The 3rd parameter is of type PDFCreationSettings (found in the header of PDFWriter), which has a single boolean member named *CompressStreams*. This member determines whether streams are compressed or not. For example:
+
+bc. EStatusCode StartPDF(const wstring& inOutputFilePath,
+                     EPDFVersion inPDFVersion,
+		     const LogConfiguration& inLogConfiguration,
+                     const PDFCreationSettings& inPDFCreationSettings);
+
+
+The 4th parameter is of type PDFCreationSettings (found in the header of PDFWriter), which has a single boolean member named *CompressStreams*. This member determines whether streams are compressed or not. For example:
 
 bc. PDFWriter pdfWriter;
-pdfWriter.InitializePDFWriter(L"c:\\test.pdf",
+pdfWriter.StartPDF(L"c:\\test.pdf",ePDFVersion13,
                               LogConfiguration::DefaultLogConfiguration,
                               PDFCreationSettings(false));
 

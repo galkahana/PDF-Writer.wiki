@@ -4,20 +4,14 @@ The PDFWriter object header file can be accessed "here":http://github.com/galkah
 h1. Basic Usage
 
 Using the PDFWriter object is simple. A template to creating a PDF file can be seen in the following code:
-<code>
-PDFWriter pdfWriter;
-	
+
+bc. PDFWriter pdfWriter;	
 // Open file for PDF writing
-pdfWriter.InitializePDFWriter(L"C:\\Basic.PDF");
-
-// Start PDF. Write PDF headers
-pdfWriter.StartPDF(ePDFVersion13);
-
+pdfWriter.StartPDF(L"C:\\Basic.PDF" , ePDFVersion13);
 // Write pages and contents
-
+.....
 // Finalize PDF. write final objects and close file for writing
 pdfWriter.EndPDF();
-</code>
 
 The code first creates a PDFWriter object instance. Then it initializes the writer with the target PDF file with the InitializePDFWriter command. Then starts writing the PDF with the header. At this point the user may add pages and graphics and whatever the PDF content should be. Then with EndPDF command finalizes the PDF and it is now ready.
 

@@ -1,0 +1,81 @@
+Text support with the PDF writer library tries to let you enjoy the flexibility of the PDF operators around text, while still maintaining the simplicity of using Unicode strings. To handle non-Unicode scenarios the library let's you also place glyphs directly by providing their index. The library, obviously, takes care of embedding the relevant fonts used throughout the document creation process.
+
+The main features for the library text support are:
+# Supported Font Types:
+## TrueType (TTF).
+## Open Type CFF (OTF), including CID.
+## Type 1 (PFB/PFM). non CID. Multi master fonts are also not supported
+# All PDF operators for text may be used
+# Unicode text (UTF-16 encoded) may be placed using PDF text operators, and the library will take care of encoding.
+# When Unicode is not sufficient (or ligatures are involved) it is possible to instruct the library to place glyphs using their index.
+# Text may be copied and pasted to other applications. Those who know PDF know what I'm taking about.
+
+The following paragraphs will go through text usage, both simple and advanced. and finally, for those who are interested - some technical details (or in other words - see how much work i had to do and be at awe).
+
+h1. Simple text usage
+
+The following example will go through the process of placing simple Unicode text.
+
+Text placement is always done in the context of a content stream, either of a page or a form xobject. in this example we'll see a page. So let's begin by creating a page with a page context:
+
+bc. PDFWriter pdfWriter; 
+pdfWriter.StartPDF(L"C:\\SimpleTextUsage.PDF",ePDFVersion13);
+PDFPage* page = new PDFPage();
+page->SetMediaBox(PDFRectangle(0,0,595,842));
+PageContentContext* contentContext = pdfWriter.StartPageContentContext(page);
+
+OK. we created an A4 portrait page and then a page context for it.
+
+Now, in order to place text we first need to have a font to work with. To do that use the "PDFWriter":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFWriter.h @GetFontForFile@ method. The @GetFontForFile@ method receives a font file path, and creates a font object that can later be used for placing text. let's continue our example and create the font object:
+
+@PDFUsedFont* font = pdfWriter.GetFontForFile(L"C:\\BrushScriptStd.otf");@
+
+The "PDFUsedFont":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFUsedFont.h object is a representation of the font. Other than passing it to later method for placing text you shouldn't be using it much. Specifically don't try to delete it - the library is owning all the *PDFUsedFont* object created. Another last thing - no need to create more than one *PDFUsedFont* object for each font that you use for the document. While not harmful, creating more than one *PDFUsedFont* object for the same font will just waste some good space in the PDF file.
+Note that @GetFontForFile@ has an overload for Type 1 fonts, where it is possible to provide the PFM file in addition to the PFB file. 
+
+Now we can write some text. here goes:
+
+bc. contentContext->BT();
+contentContext->k(0,0,0,1);
+contentContext->Tf(fontK,30);
+contentContext->Tm(1,0,0,1,78.4252,400.8997);
+contentContext->Tj(L"Hello World!");
+contentContext->ET();
+
+if you know PDF this code should make a lot of sense (note though that for Tj you are passing a regular unicode UTF 16 string...not some encoded thing). If you happen to be among the few who don't know PDF :), then i'll explain what went on here.
+
+Note that beginning @BT@ and ending @ET@ calls. they mark the boundaries of text segments. in PDF you have to place them. just because. don't ask. The call to @k(0,0,0,1)@ sets the text color to a CMYK black. The @Tf(fontK,30)@ call sets the current font to the font object we created and sizes it to 30 points. 
+Now comes @Tm(1,0,0,1,78.4252,400.8997)@ which is a very elaborate way of saying to set the text position to 78.4252,400.8997 coordinate. you can use the rest of the matrix to rotate, scale etc.
+Then the one command we all got here for - @Tj(L"Hello World!")@ - will show the text "Hello World!" in the designated position.
+so in other words, what we did was to place the string "Hello World!" in 78.4252,400.8997 using the font Brush Script Standard in black at the size of 30 points.
+
+That's pretty much it. for the sake of completion let's also close this PDF:
+
+bc. pdfWriter.EndPageContentContext(contentContext);
+pdfWriter.WritePageAndRelease(page);
+pdfWriter.EndPDF();
+
+That's it - ended page content context, wrote the page and released it and ended the PDF. we should now have a PDF file with a single page stating the much overused statement - "Hello World!".
+
+let's see the whole code segment together:
+
+bc. PDFWriter pdfWriter; 
+pdfWriter.StartPDF(L"C:\\SimpleTextUsage.PDF",ePDFVersion13);
+PDFPage* page = new PDFPage();
+page->SetMediaBox(PDFRectangle(0,0,595,842));
+PageContentContext* contentContext = pdfWriter.StartPageContentContext(page);
+PDFUsedFont* font = pdfWriter.GetFontForFile(L"C:\\BrushScriptStd.otf");
+contentContext->BT();
+contentContext->k(0,0,0,1);
+contentContext->Tf(fontK,30);
+contentContext->Tm(1,0,0,1,78.4252,400.8997);
+contentContext->Tj(L"Hello World!");
+contentContext->ET();
+pdfWriter.EndPageContentContext(contentContext);
+pdfWriter.WritePageAndRelease(page);
+pdfWriter.EndPDF();
+
+Note that for brevity i didn't place any checking of return values whatsoever - you shouldn't avoid this. To see a complete example of simple usage of text go to "here":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/SimpleTextUsage.cpp
+
+h1. Text placement operators
+

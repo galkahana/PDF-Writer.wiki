@@ -156,4 +156,91 @@ PDFUsedFont* GetFontForFile(const wstring& inFontFilePath,const wstring& inAddit
 
 The two overloads are used for acquiring a @PDFUsedFont@ object for a given file path to a font. The 2nd overload allows you to insert an extra metrics file - this is fitting for Type1 usage scenarios, when an extra ".pfm" file is involved.
 
+h1. Extensibility
 
+We now move to some methods of extending text support.
+There are two aspects of extending text support:
+1. *Direct glyphs placement* - you may want to place glyphs directly, instead of using the library built in unicode support. This may happen if you are looking for such features as Gai-Ji support, or simply non-unicode mapping, or even ligatures placement. You can still use the library font embedding capabilities - you'll just have to provide the glyph index, instead of the matching unicode character. If the glyph has Unicode meaning (even if it has multiple unicode codes drawn in it) you can provide the matching unicode characters, so that PDF applications (such as the Acrobat Reader) understand it as text, and you'll be able to use functionalities such as "Find" and "Copy & Paste".
+
+2. *Low level text commands* - you can place the PDF text operators for placement of text directly...it's just that then there'll be no font support from the library at all - all up to you. This may be fitting in scenarios where you want to add font implementations either for unimplemented font types, or to replace the library implementation in cases it doesn't support an important font feature.
+
+The following lists the extensibility operators per either of these extensibility options
+
+h2. Direct glyphs placement
+
+To place glyphs directly you can use the overloads for text placement operators that receive glyph index input. In general, providing glyph index input is using the "GlyphUnicodeMapping":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/GlyphUnicodeMapping.h structure.
+This structure represents a single Glyph. it includes a glyph index and a vector of unicode values. The glyph index is the index of the glyph in the font. The matching unicode values is an ordered vector of unicode codes that this glyph represents. at most times it would be just one. for Ligatures it may be more than one codes. If the glyph does not have matching unicode values, or you just don't care about this glyph being understood as text, just leave this empty.
+
+Each of the operators receives and STD list of @GlyphUnicodeMapping@ structs...which can be understood as a string with simply glyph+unicode values as each of the characters. Just include @GlyphUnicodeMapping.h@ to get the @GlyphUnicodeMappingList@ list and it's just like the regular text operators.
+
+The following is the list of methods for direct glyph positioning:
+1. @EStatusCode Tj(const GlyphUnicodeMappingList& inText)@
+@Tj@ is like the overload with string, it's just that it receives a @GlyphUnicodeMappingList@ list instead of a string. will simply show this as a string.
+
+2. @EStatusCode Quote(const GlyphUnicodeMappingList& inText)@
+@Quote@ will place the list of glyphs after moving to the next line.
+
+3. @EStatusCode DoubleQuote(double inWordSpacing, double inCharacterSpacing, const GlyphUnicodeMappingList& inText)@
+@DoubleQuote@ will place the list of glyphs after moving to the next line, with inWordSpacing as the word spacing, and inCharacterSpacing as the character spacing.
+
+4. @EStatusCode TJ(const GlyphUnicodeMappingListOrDoubleList& inStringsAndSpacing)@
+@TJ@ is just like the string based @TJ@ operator. it's just that instead of a String you would provide a @GlyphUnicodeMappingList@.
+
+h2. Low level text commands
+
+If you really wanna do you own thing with fonts and text, you can still use the library to put the PDF text operators in the content stream, for you.
+
+for each low level operator that places text there are twin methods - one for placing text as a PDF literal string, and another for placing text as a PDF hex string. you will normally use the former for ANSI text placement, and the latter for CID text placement.
+
+Note that all string inputs for these methods should already be encoded according to the font that is being used.
+
+1. @void Tf(const string& inFontName,double inFontSize)@
+@Tf@ will place a @Tf@ PDF operator. Note that you need the provided name to be mapped to a font object in the page/form xobject resources dictionary.
+
+2. @void Tj(const string& inText)@
+   @void TjHex(const string& inText)@
+
+Places a @Tj@ PDF operator. The @Tj@ method will place the input string as a literal string. the @TjHex method will place the input string as a hex string.
+
+3. @void Quote(const string& inText)@
+@void QuoteHex(const string& inText)@
+
+Places a @'@ PDF operator. The @Quote method will place the input string as a literal string. the @QuoteHex@ method will place the input string as a hex string.
+
+3. @void DoubleQuote(double inWordSpacing, double inCharacterSpacing, const string& inText)@
+@void DoubleQuoteHex(double inWordSpacing, double inCharacterSpacing, const string& inText)@
+
+Places a @"@ PDF operator. The @DoubleQuote method will place the input string as a literal string. the @DoubleQuoteHex@ method will place the input string as a hex string.
+
+4. @void TJ(const StringOrDoubleList& inStringsAndSpacing)@
+   @void TJHex(const StringOrDoubleList& inStringsAndSpacing)@
+
+
+Places a @TJ@ PDF operator. The @TJ method will place the input string as a literal string. the @TJHex@ method will place the input string as a hex string. note that you are using the StringOrDouble struct here to represent either a string or a double, as fitting with the @TJ@ operator.
+
+h1. Technical details
+
+In here i'll be providing some technical details on the implementation. This is mainly of interest for co-developers who wish to explore the code or extend the library functionality.
+
+h2. Font embedding
+
+With the library fonts are always embedded as subset. This is unless the font is protected, in which case it will not be embedded. I'm following the Adobe applications implementation here as defined by the FontPolicy.pdf document (just google for it if you are interested).
+
+Embedding for TrueType embeds the font as a TrueType representation.
+For both OpenType CFF fonts and Type1 i'm using CFF representation when embedding. yeah...got me a really nice Type1 converter in there and some nice parsing tool for all fonts. if you are looking for some help in parsing fonts check out the code in "CFFEmbeddedFontWriter":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/CFFEmbeddedFontWriter.h for OpenType CFF embedding. Check "TrueTypeEmbeddedFontWriter":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/TrueTypeEmbeddedFontWriter.h for True Type (TTF) embedding and "Type1ToCFFEmbeddedFontWriter":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/Type1ToCFFEmbeddedFontWriter.h for Type 1 font embedding.
+
+h2. Unicode map
+
+In order for PDF application to be able to understand the shown text as Text one must implement a unicode map with each font. So I did. this means that you should be able to search for text when opening the PDF, and also Copy text from the PDF and paste it in some other app. that's not trivial u guys...you should be thankful.
+
+h2. FreeType usage
+
+In the beginning of the project i started using FreeType in order to get unicode to glyph mapping and some of the font features. But then i had to parse the fonts in order to actually embed them. Even though - i still use FreeType...just cause it's very comfortable for what i need. It does mean, however, that with a bit more coding (especially the unicode->glyph mapping) i can probably lose it. if that's for someone interest. i'm very happy with it.
+
+h2. CID vs. ANSI
+
+Well, when embedding the fonts i sometimes use CID and sometimes use ANSI. i picked up the rules pretty much from what the PDF specs seem to offer.
+
+Basically for True Types i always use CID, unless the used characters in the file are from the AdobeStandardEncoding only, in which case i used ANSI.
+For Type 1 i used ANSI always. This is because i'm supporting just non-CID Type 1s, and they are always having only up to 256 glyphs...so no need to go for CID. saves some space. [but if i will need to...it's not really a problem to add support for type1->CID].
+For Open Type CFFs i'll use ANSI if the font is not originally CID and that there are less than 256 characters used. otherwise - if the font is CID originally or that there are more than 256 characters used...it's gonna be CID.

@@ -10,7 +10,7 @@ The main features for the library text support are:
 # When Unicode is not sufficient (or ligatures are involved) it is possible to instruct the library to place glyphs using their index.
 # Text may be copied and pasted to other applications. Those who know PDF know what I'm taking about.
 
-The following paragraphs will go through text usage, both simple and advanced. and finally, for those who are interested - some technical details (or in other words - see how much work i had to do and be at awe).
+The following paragraphs will go through text usage, both simple and advanced. and finally, for those who are interested - some technical details (or in other words - see how much work i had to do and be at awe). Text support is part of page content placement. so before continuing, if you haven't gone through  [[Adding Content to PDF Pages]] then now would be a good time.
 
 h1. Simple text usage
 
@@ -79,3 +79,16 @@ Note that for brevity i didn't place any checking of return values whatsoever - 
 
 h1. Text placement operators
 
+The page content context, which common implementation is in "AbstractContentcontext":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h implements all the PDF text related operators. In this section i will provide information specifically on the text placement operators, like the @Tj@ operator used in the above example.
+
+1. @EStatusCode Tj(const wstring& inText)@
+The @Tj@ method is an implementation of the PDF @Tj@ operator. It simply shows the text passed as a parameter. Note though, that the library Tj method receives a Unicode UTF 16 encoding string of text. For those familiar with text PDF/PS encoding - don't be confused, the method implementation does the encoding form Unicode to glyphs - so you don't have to take care of that. just provide the string you want to show plain and simple.
+
+2. @EStatusCode Quote(const wstring& inText)@
+The @Quote@ method is an implementation of the PDF @'@ operator. It moves the text position to the next line and shows the string. here again it's Unicode UTF 16 text. if you look into the code you won't find any line movement there, it simply uses the actual PDF @'@ operator in the emitted PDF code.
+
+3. @EStatusCode DoubleQuote(double inWordSpacing, double inCharacterSpacing, const wstring& inText)@
+The @DoubleQuote@ method is an implementation of the PDF @"@ operator. It moves the text position to the next line and shows the string. For word spacing it will use @inWordSpacing@ and for character spacing it will use @inCharacterSpacing@.
+
+4. @EStatusCode TJ(const WStringOrDoubleList& inStringsAndSpacing)@
+The @TJ@ method is an implementation of the PDF @TJ@ operator. it accepts a list of strings interleaved with numbers. The numbers are spacing adjustments between the strings. To use this method create an object of @WStringOrDoubleList@ which is actually an STD list implementation of structs of the type @WStringOrDouble@. As its name proposes @WStringOrDouble@ can be either a WString or a double. if you initialize it with a double - it will represent that double. if you initialize it with a wstring it will represent that string. So just build a list of these, and pass to TJ. each double will be the spacing, each string will be the next string to place. just like the @TJ@ operator.

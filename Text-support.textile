@@ -92,3 +92,68 @@ The @DoubleQuote@ method is an implementation of the PDF @"@ operator. It moves 
 
 4. @EStatusCode TJ(const WStringOrDoubleList& inStringsAndSpacing)@
 The @TJ@ method is an implementation of the PDF @TJ@ operator. it accepts a list of strings interleaved with numbers. The numbers are spacing adjustments between the strings. To use this method create an object of @WStringOrDoubleList@ which is actually an STD list implementation of structs of the type @WStringOrDouble@. As its name proposes @WStringOrDouble@ can be either a WString or a double. if you initialize it with a double - it will represent that double. if you initialize it with a wstring it will represent that string. So just build a list of these, and pass to TJ. each double will be the spacing, each string will be the next string to place. just like the @TJ@ operator.
+
+h1. Other text related operators
+
+The following section lists all the text methods provided with "AbstractContentcontext":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h (other than the ones reviewed in the previous section). All of them may be used, therefore, with either a page context or a Form XObject context. For those who are familiar with the PDF text operators - it is simply the same list, only with C++ signature, so it should all look very familiar. Most of these simply emit the relevant operator to the content stream. Nothing too elaborate. so here goes.
+
+h2. Text state operators
+
+PDF has several operators for defining how text will be positioned/rendered, for those of you who use PDF operators for it, and don't calculate the right positions on y'r own. @AbstractContentContext@ has implementations of them:
+
+1. @void Tc(double inCharacterSpace)@
+Sets inter character spacing. using the @Tc@ PDF operator.
+2. @void Tw(double inWordSpace)@
+Set inter words spacing. using the @Tw@ PDF operator.
+3. @void Tz(int inHorizontalScaling)@
+Sets horizontal scale for text. using the @Tz@ PDF operator.
+4. @void TL(double inTextLeading)@
+Sets up text leading, which is the line spacing, for the text operators that move between lines (such as @Quote@ and @DoubleQuote@). using the @TL@ operator.
+5. @void Tr(int inRenderingMode)@
+Sets up text rendering mode. i'm sending you here to the PDF specification definition of the @Tr@ operator to figure out what numbers may be provided as valid rendering modes.
+6. @void Ts(double inFontRise)@
+Sets the text rise. This is just playing with the baseline position, to allow you to do superscripts or subscripts. Using the PDF @Ts@ operator.
+
+h2. Text object operators
+
+Two methods are implemented for marking the boundaries of a text object (you can read all about them in the PDF specifications). essentially text objects are simply an encapsulation of some text showing and text positioning operators.
+Between different text objects the position movements are not retained. 
+
+You must include text showing and positioning operators only in the context of text objects. So before starting to place any of these call:
+@void BT()@
+
+This method will emit the PDF operator @BT@ which will allow you to start using text (see the above example for simple text placement that uses @BT@).
+After you are done with this text object (either done with writing text in this context, or want to zero the text positioning) just call this method:
+@void ET()@
+
+This method will emit the PDF operator @ET@ marking the end of the text object. To place more text use the @BT@ operator again to start a new text object.
+
+h2. Text positioning operators
+
+The following presents the text positioning operators supported by the library (these are all of them, basically).
+
+1. @void Td(double inTx, double inTy)@
+Move to the next line. Done by taking the current line beginning and placing the position of the text in (inTx,inTy) distance from there. Using the PDF operator @Td@.
+
+2. @void TD(double inTx, double inTy)@
+Does the same thing as @Td@ but also sets the leading to be -inTy. essentially it's lik calling @Td@ and @TL(-inTy)@.
+using the PDF operator @TD@.
+
+3. @void Tm(double inA, double inB, double inC, double inD, double inE, double inF)@
+Concatenates the current text matrix (position, rotation, whatnot) with the matrix made of the 6 input parameters. You've seen PS/PDF matrixes before, noh? if not...head your way down to PDF specification. i'll just give you the basics: inE and inF designate translation vector. so going Tm(1,0,0,1,50,100) will just move the text with the (50,100) vector. inA and inD can be used for simple scaling (put the x factor in inA and y factor in inD).
+Uses the @Tm@ PDF operator.
+
+4. @void TStar()@
+@Tstar@ represents the @T*@ PDF operator (and is using it). It moves the text position to the next line (using the line height measurement provided by @TL@, or @TD@).
+
+h2. Font Setting
+
+@void Tf(PDFUsedFont* inFontReference,double inFontSize)@ should be used to set the current font for following text operators. It slightly resembles the PDF @Tf@ operator, in that it receives a font reference and a font size. And indeed - sometime an actual @Tf@ operator will be emitted...only not immediately. First i want to see that you are actually placing text :).
+To acquire a @PDFUsedFont@ object call the @PDFWriter@ class @GetFontForFile@ method:
+
+bc. PDFUsedFont* GetFontForFile(const wstring& inFontFilePath)
+PDFUsedFont* GetFontForFile(const wstring& inFontFilePath,const wstring& inAdditionalMeticsFilePath)
+
+The two overloads are used for acquiring a @PDFUsedFont@ object for a given file path to a font. The 2nd overload allows you to insert an extra metrics file - this is fitting for Type1 usage scenarios, when an extra ".pfm" file is involved.
+
+

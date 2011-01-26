@@ -58,3 +58,5 @@ contentContext->Q();
 pdfWriter.EndPageContentContext(contentContext);
 
 For a complete code sample of creating simple content for a page, check "SimpleContentPageTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/SimpleContentPageTest.cpp
+
+An interesting part of adding content to a page is adding text. Look in [[Text support]] for more information on text placement.

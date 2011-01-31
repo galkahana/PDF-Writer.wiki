@@ -1,0 +1,3 @@
+The PDFWriter project is licensed under Apache 2.0.
+This essentially means that unless you are planning to be a complete a-hole and try to patent the thing, or claim it's yours or make me liable in case of a lawsuit you can do whatever you want with it.
+for more information on Apache license 2.0 read "here":http://www.apache.org/licenses/LICENSE-2.0.

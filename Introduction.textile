@@ -22,6 +22,7 @@ and did i mention it's free?
 ***
 
 Now for Some technical details, and pointers to the rest of the documentation:
+* The project is licensed under Apache 2.0. for more information go to [[Licensing]]
 * The programming language is C++. 
 * I'm using Visual Studio 2008 to compile it.
 * Having said that it should theoretically be cross platform, in that i'm using standard libraries and adhering to platform memory handling differences. 

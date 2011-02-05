@@ -18,17 +18,19 @@ For a full list of features and from there to details of each feature go to - [[
 
 and did i mention it's free?
 
-
 ***
 
-Now for Some technical details, and pointers to the rest of the documentation:
+Now for Some technical details:
 * The project is licensed under Apache 2.0. for more information go to [[Licensing]]
 * The programming language is C++. 
 * I'm using Visual Studio 2008 to compile it.
 * Having said that it should theoretically be cross platform, in that i'm using standard libraries and adhering to platform memory handling differences. 
 * The library is thread safe, in that you can use multiple instances of it to generate multiple files. 
 
-If you want to start using it, you will find useful build and running instructions here - [[Building And Running Samples]]
+If you want to start using the library , you will find useful build and running instructions here - [[Building And Running Samples]]
+
+***
+Now for some pointers to the rest of the documentation, with help and samples:
 
 The solution includes two projects:
 1. PDFWriter - The library. [[PDFWriter Project]]

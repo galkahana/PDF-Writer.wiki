@@ -28,6 +28,8 @@ Now for Some technical details, and pointers to the rest of the documentation:
 * Having said that it should theoretically be cross platform, in that i'm using standard libraries and adhering to platform memory handling differences. 
 * The library is thread safe, in that you can use multiple instances of it to generate multiple files. 
 
+If you want to start using it, you will find useful build and running instructions here - [[Building And Running Samples]]
+
 The solution includes two projects:
 1. PDFWriter - The library. [[PDFWriter Project]]
 2. PDFWriterTestPlayground - Test playground for various classes. i'm doing my unit testing here. created a simple testing mechanism which may be interesting on it's own. but in any case, it's a good source for usage samples [[PDFWriterTestPlayground Project]].

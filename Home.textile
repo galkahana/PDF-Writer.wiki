@@ -5,9 +5,10 @@ The PDF Writer library allows you to generate PDF files. It was developed with a
 The library has a set of high level features for adding content to a PDF. The high level features supported by the library are:
 # Creation of pages.
 # Primitives drawing and any of the simple PDF operators for drawing content.
-# JPG and TIFF images embedding.
+# PDF,JPG and TIFF images embedding.
 # Unicode text support with Type1, TrueType and OpenType fonts.
 # Defining reusable objects using XObject Forms.
+# You can also, independently, use the library as a PDF Parser.
 
 To support the requirement for using more sophisticated features the library was made to be very extensible. 
 It is easy to implement more PDF features by using the lower level set of methods that provide access to the PDF building blocks themselves. Adding a feature requires you to be familiar with the PDF formatting of that feature, but will not require you to write the basic PDF building blocks, as the library handles this. 

@@ -13,8 +13,8 @@ The library is built into a shared library. It is dependent on Zlib, LibTiff and
 h2. Visual Studio users build instructions
 
 If you are a windows user, with Visual Studio 2008, like me, here is what you should do:
-# Download PDFWriterFull1_5.zip environment from the "Downloads":https://github.com/galkahana/PDF-Writer/downloads page. It has solutions and projects for building the PDFWriter library, PDFWriterTestPlayground and the referenced libraries.
-# Extract the zip to some folder. You should see now a root folder with 5 folders, 2 solutions and someotherfiles:
+# Download PDFWriterReferencesLibraries1_5.zip and PDFWriter1_5.zip packages from the "Downloads":https://github.com/galkahana/PDF-Writer/downloads page. The packages contain solutions and projects for building the PDFWriter library, PDFWriterTestPlayground and the referenced libraries.
+# Extract both zips to some folder (same folder). You should see now a root folder with 5 folders, 2 solutions and someotherfiles:
 ## PDFWriter - folder with sources and project for the PDF writer library.
 ## PDFWriterTestPlayground - folder with sources and project for the PDF Writer test application.
 ## FreeType - folder with includes and binaries for free type. Binaries came from compiling the FreeType download VisualStudio project.

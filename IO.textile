@@ -12,21 +12,26 @@ The IByteReader interface has 2 methods:
 Read from the stream to a buffer of a designated length.
 # @virtual bool NotEnded()@
 Returns true if a stream has not been consumed completely.
-Some streams may implement an extension of the IByteReader interface by implementing "IByteReaderWithPosition":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IByteReaderWithPosition.h
-which adds 3 other methods:
+Some streams, that allow positioning, may implement an extension of the IByteReader interface by implementing "IByteReaderWithPosition":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IByteReaderWithPosition.h
+which adds 4 other methods:
 @virtual void SetPosition(LongFilePositionType inOffsetFromStart)@
 This method sets the file position to the input location.
 @virtual LongFilePositionType GetCurrentPosition()@
 This method retrieves the current position in the stream.
 @virtual void Skip(LongBufferSizeType inSkipSize)@
 This method skips a certain number of bytes. 
+@virtual void SetPositionFromEnd(LongFilePositionType inOffsetFromEnd)@
+Sets position from end. The input location is the distance from the end (non negative!). for example SetPositionFromEnd(1) will place the reader just before the last byte.
 
-There are currently 4 implementations of IByteReader:
+There are currently 3 implementations of IByteReader:
 # "InputFileStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputFileStream.h reads input from a file.
 # "InputStringBufferStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputStringBufferStream.h reads input from a string buffer.
 # "InputByteArrayStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputByteArrayStream.h reads from a C string (char array with a set length)
 # "InputBufferedStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputStringBufferStream.h reads input from another stream (passed to the constructor as a pointer) using buffers. It is normally good to use this stream on a file stream.
-
+# "InputFlateDecodeStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputFlateDecodeStream.h reads input from another stream, encoded in Flate encoding, and decodes on the fly.
+# "InputLimitedStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputLimitedStream.h, for reading subset of another stream. user provides a stream and a certain position limit, and InputLimitedStream uses the limit as EOF mark.
+# "InputStreamSkipperStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputStreamSkipperStream.h, implements some IByteReaderWithPosition activities for streams that only implement IByteReader. This is useful when a stream does not have a "current position" functionality. implementation simply reads how many bytes were read. simple positioning by skipping "to" or "by" are also possible.
+ 
 Apart from the stream there is also a class for an input file named "InputFile":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputFile.h. This class is simply a combination of a buffered input file stream and a file path.
 
 h1. Output Streams

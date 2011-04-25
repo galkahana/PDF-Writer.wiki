@@ -39,6 +39,12 @@ Write a page object. the page object is not released by the command, and may now
 # @EStatusCode WritePageAndRelease(PDFPage* inPage)@
 Write a page object and release it. pointer may no longer be used.
 
+For extensibility purposes you might be interested in the PDF Object IDs for the written pages. you can use these two methods, alternatively:
+
+# @EStatusCodeAndObjectIDType WritePageAndReturnPageID(PDFPage* inPage)@
+# @EStatusCodeAndObjectIDType WritePageReleaseAndReturnPageID(PDFPage* inPage)@
+both methods return an object of type EStatusCodeAndObjectIDType which @.first@ member is the method success/failure code, and the @.second@ member is the page PDF Object ID (in case of success).
+
 h2. Form XObject Writing Methods
 
 PDFWriter allows the creation of form XObjects. Form XObject function much like pages, having their own content context.
@@ -59,6 +65,46 @@ This method writes the form XObject and releases it.
 h2. Image creating methods
 
 Image usage is handled via the @CreateImageXObjectFromJPGFile@, @CreateFormXObjectFromJPGFile@ and @CreateFormXObjectFromTIFFFile@ commands. They are explained in details in [[Images Support]].
+
+h2. PDF embedding methods
+
+You can embed pages of another PDF in this PDF, in one of two forms - as pages or as xobject forms. The former method is used when you just want to append pages to the PDF. The latter method is used when you want to use the original PDF pages as components for pages in the written PDF. The following methods exist for PDF Embedding:
+
+# @EStatusCodeAndObjectIDTypeList CreateFormXObjectsFromPDF(
+                                     const wstring& inPDFFilePath,
+                                     const PDFPageRange& inPageRange,
+                                     EPDFPageBox inPageBoxToUseAsFormBox,
+                                     const double* inTransformationMatrix = NULL,
+                                     const ObjectIDTypeList& inCopyAdditionalObjects = ObjectIDTypeList())@
+Create multiple form xobjects, one for each page, of the input PDF. The return result is a pair of status code and an object IDs list. The IDs are those of the created XObject. You can use them to place the form XObjects in pages.
+@inPDFFilePath@ is the path to the PDF file to embed
+@inPageRange@ is a structure of type "PageRange":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFEmbedParameterTypes.h defining which pages to use. it mType member may be either 		eRangeTypeAll (for embed all pages) or eRangeTypeSpecific (embed specific pages). For eRangeTypeSpecific, use the mSpecificRanges which is a list of page ranges in the PDF to embed (pairs of inclusive ranges. e.g. (1,3) would page pages 1,2 and 3).
+@inPageBoxToUseAsFormBox@ defines which box of the pages to use as box for the form. A PDF Page may have various types of boxes, and one should be used for the form. Usually ePDFPageBoxMediaBox, matching the media box, would be a good choice.
+@inTransformationMatrix@ is an array of 6 doubles that defines the transformation matrix for the form.
+@inCopyAdditionalObjects@ is a list of object IDs, to copy from the source PDF into the written file. This is good for extensibility options, to allow to copy more than just the pages themselves.
+# @EStatusCodeAndObjectIDTypeList AppendPDFPagesFromPDF(
+                                        const wstring& inPDFFilePath,
+					const PDFPageRange& inPageRange,
+					const ObjectIDTypeList& inCopyAdditionalObjects = ObjectIDTypeList())@
+Append the input PDF pages as pages of the written PDF. The result is a status and a list of object IDs, matching the pages object IDs.
+@inPDFFilePath@ is the path to the PDF file to embed
+@inPageRange@ is a structure of type "PageRange":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFEmbedParameterTypes.h defining which pages to use.
+@inCopyAdditionalObjects@ is a list of object IDs, to copy from the source PDF into the written file. This is good for extensibility options, to allow to copy more than just the pages themselves.
+# @PDFDocumentCopyingContext* CreatePDFCopyingContext(const wstring& inPDFFilePath)@
+CreatePDFCopyingContext creates an object of type "PDFDocumentCopyingContext":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFDocumentCopyingContext.h which provides an alternative, more powerful, method of embedding content from another PDF. A Context is created by calling @CreatePDFCopyingContext@ with the input PDF file path. Then, using the context commands, you can add PDF pages as either pages or xobjects, as well as adding any other non-page related information. When done, you can destroy the context object. The benefits of using this method is that you can interleave multiple source PDF pages embedding (using multiple contexts), as well as condition copying based on earlier objects copying.
+
+Read more about PDF embedding in [[PDF Embedding]].
+
+h2. Session end/start methods
+
+You may want to stop using this instance of PDFWriter object, and continue later. In this case, you should call the PDFWriter @ShutDown@ method with this instance as the final command (then you can destroy the object), and call @ContinuePDF@ with the new instance (before calling any other method). The methods are defined as follows:
+
+# @EStatusCode Shutdown(const wstring& inStateFilePath)@
+Stops the current instance writing. The method creates a file, in the input path, that contains the state information. The file would be used later by @ContinuePDF@ to allow the new instance of PDFWriter to continue from the same point.
+# @EStatusCode ContinuePDF(const wstring& inOutputFilePath,
+			   const wstring& inStateFilePath,
+			   const LogConfiguration& inLogConfiguration = LogConfiguration::DefaultLogConfiguration)@
+Continues writing a PDF, which was stopped. A new Instance should call this method as the first one. @inOutputFilePath@ is the PDF output file path, @inStateFilePath@ is the file where state information was saved (see @ShutDown@). Using the @inLogConfiguration@ parameter you can also determine the log file writing configuration.
 
 h2. Extensibility, Lower level objects
 

@@ -36,7 +36,7 @@ All relevant project downloads, with the latest release of the library sources, 
 Now for some pointers to the rest of the documentation, with help and samples:
 
 The solution includes two projects:
-1. PDFWriter - The library. [[PDFWriter Project]]
+1. PDFWriter - The library. go to [[PDFWriter Project]], for discussion of classes, and sort of reference.
 2. PDFWriterTestPlayground - Test playground for various classes. i'm doing my unit testing here. created a simple testing mechanism which may be interesting on it's own. but in any case, it's a good source for usage samples [[PDFWriterTestPlayground Project]].
 
 Linearized PDF is not supported, check this note - [[Note on Linearized PDF]]

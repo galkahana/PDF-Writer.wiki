@@ -6,6 +6,7 @@ The main library features are listed here:
 # *Images Support* - you can use the library to embed JPG and TIFF images in the PDF stream. Read about it here [[Images Support]].
 ## *JPG Images support details*- support of JPG Images is through the native DCT decoder.  see [[JPG Images Support]].
 ## *TIFF Image support details* - support of TIFF Images is through encoding/decoding with the assistance of LibTiff. see [[TIFF Images Support]].
+# *PDF Document embedding* - You can use existing PDFs pages. You can either append them as pages to the PDF, or create Form XObjects from them, allowing you to place them in pages as _images_. see [[PDF Embedding]] for details.
 # *Text* - It is possible to display text using the library. supported font types are TrueType, OpenType and Type 1. see [[Text Support]].
 # *Extensibility* - Extensibility is a key feature in the library. to read about the options for extending the library go to here - [[Extensibility]]
 # *Forward Referencing* - depending in the algorithm you are using to write the PDF file, you may want to first use content, and only later define it. For example, first refer to a Form XObject, and only later define it. It is possible to do with [[Forward Referencing]].

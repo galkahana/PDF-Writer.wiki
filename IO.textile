@@ -23,7 +23,7 @@ This method skips a certain number of bytes.
 @virtual void SetPositionFromEnd(LongFilePositionType inOffsetFromEnd)@
 Sets position from end. The input location is the distance from the end (non negative!). for example SetPositionFromEnd(1) will place the reader just before the last byte.
 
-There are currently 3 implementations of IByteReader:
+There are currently 7 implementations of IByteReader:
 # "InputFileStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputFileStream.h reads input from a file.
 # "InputStringBufferStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputStringBufferStream.h reads input from a string buffer.
 # "InputByteArrayStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputByteArrayStream.h reads from a C string (char array with a set length)

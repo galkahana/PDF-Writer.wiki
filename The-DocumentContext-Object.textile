@@ -19,7 +19,7 @@ you can use the @JPEGImageHandler& GetJPEGImageHandler()@ command to retrieve a 
 
 h1. Extending Document Context Level 
 
-you can extend objects in the document level by implementing an "IDocumentContextExtender":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IDocumentContextExtender.h interface and setting it on the document context. To set it on the document context use @void SetDocumentContextExtender(IDocumentContextExtender* inExtender)@. by setting an extender, you can now hook into the DocumentContext object writing mechanism and add objects to the relevant objects dictionary.
+you can extend objects in the document level by implementing an "IDocumentContextExtender":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IDocumentContextExtender.h interface and adding it to the document context extenders list.do that use @void AddDocumentContextExtender(IDocumentContextExtender* inExtender)@. by adding an extender, you can now hook into the DocumentContext object writing mechanism and add objects to the relevant objects dictionary, based on events. When done, use @void RemoveDocumentContextExtender(IDocumentContextExtender* inExtender)@, to remove the extender from the list.
 
 To implement an "IDocumentContextExtender":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IDocumentContextExtender.h interface either derive from it or from a DocumentContextExtenderAdapter object. the benefit of using the latter object is that you can implement only what you need of the extender, as the Adapter provides null implementations to all methods. 
 
@@ -66,3 +66,42 @@ Allows you to extend the form XObject being written to represent a TIFF image. T
 							ObjectsContext* inPDFWriterObjectContext,
 							DocumentContext* inPDFWriterDocumentContext)@
 Add content to the catalog dictionary while it's being written. The catalog information object (also accessible via the DocumentContext object itself) allows you to inspect the page tree as constructed by the PDFWriter library. to add keys you can use inCatalogDictionaryContext providing a dictionary context.
+
+For events called when embedding PDFs use the following methods:
+# @virtual EStatusCode OnPDFParsingComplete(
+			                                ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext,
+							PDFDocumentHandler* inPDFDocumentHandler)@
+When embedding PDF pages, called when parsing of the input PDF is complete. This allows you to receive the "PDFDocumentHandler":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFDocumentHandler.h
+which is the object handling the embedding of the PDF. most interesting method of the handler is @PDFParser* GetSourceDocumentParser()@, which provides you with the parser object for the input PDF, so you can read objects from it. see [[PDF Parsing]] for more details on the parser object.
+# @virtual EStatusCode OnBeforeCreateXObjectFromPage(
+							PDFDictionary* inPageObjectDictionary,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext,
+							PDFDocumentHandler* inPDFDocumentHandler)@
+When embedding PDF Pages as XObject forms, just before the XObject is created. providing you the PDFDocumentHandler object through @inPDFDocumentHandler@, and the Parsed page dictionary through @inPageObjectDictionary@.
+# @virtual EStatusCode OnBeforeCreatePageFromPage(
+							PDFDictionary* inPageObjectDictionary,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext,
+							PDFDocumentHandler* inPDFDocumentHandler)@
+When embedding PDF Pages as pages, just before the page is created. providing you the PDFDocumentHandler object through @inPDFDocumentHandler@, and the Parsed page dictionary through @inPageObjectDictionary@
+# @virtual EStatusCode OnAfterCreateXObjectFromPage(
+							PDFFormXObject* iPageObjectResultXObject,
+							PDFDictionary* inPageObjectDictionary,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext,
+							PDFDocumentHandler* inPDFDocumentHandler)@
+When embedding PDF Pages as form XObjects, after the form XObject is created, provides you the PDFDocumentHandler, as well as Page dictionary, and the PDFFormXObject just created.
+# @virtual EStatusCode OnAfterCreatePageFromPage(
+							PDFPage* iPageObjectResultPage,
+							PDFDictionary* inPageObjectDictionary,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext,
+							PDFDocumentHandler* inPDFDocumentHandler)@
+When embedding PDF Pages as pages, after the page is created, provides you the PDFDocumentHandler, as well as Page dictionary, and the PDFPage just created.
+# @virtual EStatusCode OnPDFCopyingComplete(
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext,
+							PDFDocumentHandler* inPDFDocumentHandler)@
+When embedding PDF Pages, fired when the PDF copying (pages or forms) is complete.

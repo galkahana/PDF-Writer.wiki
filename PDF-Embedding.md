@@ -11,7 +11,7 @@ All types of PDFs are supported but Encrypted ones. Among the supported types yo
 
 # Appending pages
 
-appending pages from another PDF is rather simple. Here's an example:
+appending pages from another PDF is rather simple. Here's an example: 
 
 ```cpp
 PDFWriter pdfWriter;

@@ -1,5 +1,5 @@
 The PDFWriter object is the entry point to the PDF Library. Users create a PDFWriter object instance and through it perform either higher level commands, or access the lower level objects for complementary functionality.
-The PDFWriter object header file can be accessed "here":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFWriter.h
+The PDFWriter object header file can be accessed "here":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFWriter.h 
 
 h1. Basic Usage
 

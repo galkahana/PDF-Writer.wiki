@@ -9,6 +9,7 @@ The main library features are listed here:
 # *PDF Document embedding* - You can use existing PDFs pages. You can either append them as pages to the PDF, or create Form XObjects from them, allowing you to place them in pages as _images_. see [[PDF Embedding]] for details.
 # *Text* - It is possible to display text using the library. supported font types are TrueType, OpenType and Type 1. see [[Text Support]].
 # *State Saving* - It is possible to stop using a current instance of the library, for instance when restarting a service, and later using another one to continue writing the PDF from the same spot. For this use State Saving. read [[State Saving]] for details.
+# *Parsing PDF* - A by product of being able to embed PDF is that there's also a basic parser for PDF. Good for parsing the basic objects of PDF ("COS" level in Adobe language). Very low on memory signature. read [[PDF Parsing]] for details.
 # *Extensibility* - Extensibility is a key feature in the library. to read about the options for extending the library go to here - [[Extensibility]]
 # *Forward Referencing* - depending in the algorithm you are using to write the PDF file, you may want to first use content, and only later define it. For example, first refer to a Form XObject, and only later define it. It is possible to do with [[Forward Referencing]].
 # *IO in the library* - how streams and files are used in the library. see [[IO]].

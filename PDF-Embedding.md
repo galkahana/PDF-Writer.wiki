@@ -7,6 +7,8 @@ For this purpose, you can use the PDFWriter methods for embedding PDF. Two metho
 
 In addition to just embedding Pages, the library provides also the ability to copy other objects of interest, based on the users choice. This is important for extensibility. Note that the library recreates pages according to what features it is familiar with. For example, it can recreates pages context. However, annotations that are not supported for the time being will not be copied. you will have to use extensibility options. These options are explained here as well. 
 
+All types of PDFs are supported but Encrypted ones. Among the supported types you can find Regular non-updated PDFs, PDFs with incremental changes, Linearized PDFs, PDFs from 1.5+ that have these object streams. Encrypted are left to be implemented upon request.
+
 # Appending pages
 
 appending pages from another PDF is rather simple. Here's an example:

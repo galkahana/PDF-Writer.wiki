@@ -1,6 +1,6 @@
 The DocumentContext object is in charge of writing the high level objects of a PDF file. It has a similar signature as the PDFWriter, normally being the top-level implementer of these methods, and as such calling its methods and the PDFWriter methods normally generates the same results. Generally a class which is of less interest it does have a few interesting methods, explained here.
 
-h1. Trailer information setting
+h1. Trailer information setting 
 
 @TrailerInformation& GetTrailerInformation()@ provides access to the trailer information object. normally of internal purposes only it does offer one object of interest to the user, which is the Info dictionary accessible via the @InfoDictionary@ member. The info dictionary (of class "InfoDictionary":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InfoDictionary.h) imitates the info dictionary of the PDF specifications. you can use it to set metadata information on the PDF. For example, use the following steps to set the Author name:
 

@@ -105,6 +105,19 @@ EStatusCodeAndObjectIDTypeList CreateFormXObjectsFromPDF(
 
 The 4th parameter here is an optional transformation matrix to apply on the form. It's functionality is similar to the transformation matrix provided when creating Form XObjects with the library. The last parameter is, again, a list of object IDs to copy from the source PDF in addition to the pages themselves, meant for extensibility.
 
+For those of you who wish not to rely on one of the bounding boxes of the page, but rather to provide your own crop box, there is another overload for the `CreateFormXObjectsFromPDF` method:
+
+```cpp
+EStatusCodeAndObjectIDTypeList CreateFormXObjectsFromPDF(
+                const wstring& inPDFFilePath,
+		const PDFPageRange& inPageRange,
+		const PDFRectangle& inCropBox,
+		const double* inTransformationMatrix = NULL,
+		const ObjectIDTypeList& inCopyAdditionalObjects = ObjectIDTypeList());
+```
+
+This overload is very similar, but in one parameter - `inCropBox` - which is the rectangle describing the crop box for this page. It will be used as the form xobject box. Using this overload is fitting when the page is known to describe graphic in only a particular area, but the PDF does not contain this information as any of the bounding boxes common to a PDF page.
+
 For a complete code example check [PDF Embedding Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/PDFEmbedTest.cpp)
 
 # Using copying context
@@ -126,6 +139,17 @@ EStatusCodeAndObjectIDType CreateFormXObjectFromPDFPage(
 ```
 The `CreateFormXObjectFromPDFPage` creates a Form XObject from a page in the PDF. the page is indicated by inPageIndex.
 Note that using multiple calls here is similar to using the matching command from PDFWriter - however here you get to make different decisions on the other parameters for each page. 
+
+There is another overload, to let you determine a custom box for the form xobject. If this is desirable used this method instead:
+
+```cpp
+EStatusCodeAndObjectIDType CreateFormXObjectFromPDFPage(
+                         unsigned long inPageIndex,
+			 const PDFRectangle& inCropBox,        
+                         const double* inTransformationMatrix = NULL);
+```
+
+This overload allows you to provide a custom crop box, instead of using one of the page boxes.
 
 ```cpp
 EStatusCodeAndObjectIDType AppendPDFPageFromPDF(unsigned long inPageIndex);

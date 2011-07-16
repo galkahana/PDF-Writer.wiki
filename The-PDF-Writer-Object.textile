@@ -93,7 +93,7 @@ Append the input PDF pages as pages of the written PDF. The result is a status a
 # @EStatusCode MergePDFPagesToPage(PDFPage* inPage,
                                    const wstring& inPDFFilePath,
                                    const PDFPageRange& inPageRange,
-                                   const ObjectIDTypeList& inCopyAdditionalObjects = ObjectIDTypeList());
+                                   const ObjectIDTypeList& inCopyAdditionalObjects = ObjectIDTypeList());@
 Merge the content of one or more pages of an input PDF with an existing page in the written PDF. The merged content becomes an integral part of the content of the page. This is similar to creating a Form XObject from a page and placing it, however is more fitting in case you do not wish to reuse the content of the input pages. This is a more straightforward approach in such case, which does not require the creating and placing code as would be the case for using Form XObjects.
 @inPage@ is the target page, to which the content should be merged.
 @inPDFFilePath@ is the path to the PDF file to embed

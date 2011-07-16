@@ -37,8 +37,14 @@ Use this method to extend page object writing. The inPage Object provided is the
 							ResourcesDictionary* inResources,
 							DictionaryContext* inPageResourcesDictionaryContext,
 							ObjectsContext* inPDFWriterObjectContext,
-							DocumentContext* inPDFWriterDocumentContext){@
-Use this method to extend a resources dictionary writing. the inResources object provided represents the Resources Dictionary being written. inPageResourcesDictionaryContext provides its dictionary context for adding more keys.
+							DocumentContext* inPDFWriterDocumentContext)@
+Use this method to extend a resources dictionary writing. This method is being called at the end of a resources dictionary writing for a page, just before the resource dictionary is being finalized. the inResources object provided represents the Resources Dictionary being written. inPageResourcesDictionaryContext provides its dictionary context for adding more keys.
+# @virtual EStatusCode OnResourceDictionaryWrite(
+                                                        DictionaryContext* inResourceDictionary,
+							const string& inResourceDictionaryName,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext)@
+Use this method to extend the writing of a particular resources dictionary. For example, it can be used to add more color spaces to the color space resource dictionary, provided that it is being written. The method is only called for actually written dictionaries, and not for all of them. if you want to add more resources dictionary, use the @OnResourcesWrite@ event in addition to using this event. Note that XObject resources dictionary and ProcSet array are not causing a triggering of this event. In general you should be able to use the existing library functionality for embedding content into those two items.
 # @virtual EStatusCode OnFormXObjectWrite(
 							ObjectIDType inFormXObjectID,
 							ObjectIDType inFormXObjectResourcesDictionaryID,
@@ -80,12 +86,6 @@ which is the object handling the embedding of the PDF. most interesting method o
 							DocumentContext* inPDFWriterDocumentContext,
 							PDFDocumentHandler* inPDFDocumentHandler)@
 When embedding PDF Pages as XObject forms, just before the XObject is created. providing you the PDFDocumentHandler object through @inPDFDocumentHandler@, and the Parsed page dictionary through @inPageObjectDictionary@.
-# @virtual EStatusCode OnBeforeCreatePageFromPage(
-							PDFDictionary* inPageObjectDictionary,
-							ObjectsContext* inPDFWriterObjectContext,
-							DocumentContext* inPDFWriterDocumentContext,
-							PDFDocumentHandler* inPDFDocumentHandler)@
-When embedding PDF Pages as pages, just before the page is created. providing you the PDFDocumentHandler object through @inPDFDocumentHandler@, and the Parsed page dictionary through @inPageObjectDictionary@
 # @virtual EStatusCode OnAfterCreateXObjectFromPage(
 							PDFFormXObject* iPageObjectResultXObject,
 							PDFDictionary* inPageObjectDictionary,
@@ -93,6 +93,12 @@ When embedding PDF Pages as pages, just before the page is created. providing yo
 							DocumentContext* inPDFWriterDocumentContext,
 							PDFDocumentHandler* inPDFDocumentHandler)@
 When embedding PDF Pages as form XObjects, after the form XObject is created, provides you the PDFDocumentHandler, as well as Page dictionary, and the PDFFormXObject just created.
+# @virtual EStatusCode OnBeforeCreatePageFromPage(
+							PDFDictionary* inPageObjectDictionary,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext,
+							PDFDocumentHandler* inPDFDocumentHandler)@
+When embedding PDF Pages as pages, just before the page is created. providing you the PDFDocumentHandler object through @inPDFDocumentHandler@, and the Parsed page dictionary through @inPageObjectDictionary@
 # @virtual EStatusCode OnAfterCreatePageFromPage(
 							PDFPage* iPageObjectResultPage,
 							PDFDictionary* inPageObjectDictionary,
@@ -100,6 +106,20 @@ When embedding PDF Pages as form XObjects, after the form XObject is created, pr
 							DocumentContext* inPDFWriterDocumentContext,
 							PDFDocumentHandler* inPDFDocumentHandler)@
 When embedding PDF Pages as pages, after the page is created, provides you the PDFDocumentHandler, as well as Page dictionary, and the PDFPage just created.
+# @virtual EStatusCode OnBeforeMergePageFromPage(
+							PDFPage* inTargetPage,
+							PDFDictionary* inPageObjectDictionary,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext,
+							PDFDocumentHandler* inPDFDocumentHandler)@
+When merging PDF Pages content to a target page, then before a particular source page is being embedded this call is being executed. It allows you to introduce code into the page content, for instance to set a positioning matrix.
+# @virtual EStatusCode OnAfterMergePageFromPage(
+							PDFPage* inTargetPage,
+							PDFDictionary* inPageObjectDictionary,
+							ObjectsContext* inPDFWriterObjectContext,
+							DocumentContext* inPDFWriterDocumentContext,
+							PDFDocumentHandler* inPDFDocumentHandler)@
+When merging PDF Pages content to a target page, then after a particular source page is being embedded this call is being executed. It allows you to plant code to restore the state of the page graphics, after the source page was embedded.
 # @virtual EStatusCode OnPDFCopyingComplete(
 							ObjectsContext* inPDFWriterObjectContext,
 							DocumentContext* inPDFWriterDocumentContext,

@@ -214,7 +214,7 @@ EStatusCodeAndObjectIDType CopyObject(ObjectIDType inSourceObjectID);
 ```
 This method allows you to copy any object from the source PDF, by providing its object ID. This is good for extensibility options, for implementing currently unsupported features such as annotations.
 
-Note that you can use these methods in any fashion you want - you can embed some pages of a PDF as pages, and some as XObjects. If that is what you are looking for then this method is preferred over multiple calls to the PDFWriter functions, because the copied objects will be shared...and so you'll get a more efficient PDF. Note that you can create multiple contexts for different PDFs at the same time, and embed pages from them in an interleaved manner. 
+Note that you can use these methods in any fashion you want - you can embed some pages of a PDF as pages, and some as XObjects, and even merge some. If that is what you are looking for then this method is preferred over multiple calls to the PDFWriter functions, because the copied objects will be shared...and so you'll get a more efficient PDF. Note that you can create multiple contexts for different PDFs at the same time, and embed pages from them in an interleaved manner. 
 
 In addition to just the embedding options you also get some nice "getters" for extensibility activities:
 ```cpp

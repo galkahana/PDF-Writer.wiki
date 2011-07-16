@@ -126,7 +126,7 @@ For a complete code example check [PDF Embedding Test](https://github.com/galkah
 
 Using a Form XObject as a container for a source PDF page, in order to place it later in one or more pages, is good especially when the content is to be reused. This is true due to the natural ability of forms to encapsulate code and be identified by their object code. Sometimes, however, you don't need to reuse the content, and then the creation of a form might be an unnecessary overhead. In Addition some information, such as reusability information, in the source page may be lost unless the source page content is not being placed directly in a target page - if such a mediator as a form is used.
 
-For scenarios when it is more fitting to use the graphics just once, then you should use the @MergePDFPagesToPage@ function. This method accepts a page as input, and injects the code of a page into this target page. It does so at the point of calling the method, so that any graphic already placed in the target page will be maintained. This is as if the graphics was placed there by the user, in other methods.
+For scenarios when it is more fitting to use the graphics just once, then you should use the `MergePDFPagesToPage` function. This method accepts a page as input, and injects the code of a page into this target page. It does so at the point of calling the method, so that any graphic already placed in the target page will be maintained. This is as if the graphics was placed there by the user, in other methods.
 
 This method fits unique placement of pages, as it does not allow reuse of the content. The following is a simple usage example:
 
@@ -145,9 +145,9 @@ pdfWriter.WritePageAndRelease(page);
 
 ```
 
-Two interesting parts here. Note the usage of @PDFPageRange@ between the 3rd and 5th row. It is being set to point to the first (0 indexed) page of a page, Then later it is being used in the @MergePDFPagesToPage@. The @PDFPageRange@ structure is used here to point to the first page, and so the @MergePDFPagesToPage@ will merge just the first page of the target document. 
+Two interesting parts here. Note the usage of `PDFPageRange` between the 3rd and 5th row. It is being set to point to the first (0 indexed) page of a page, Then later it is being used in the `MergePDFPagesToPage`. The `PDFPageRange` structure is used here to point to the first page, and so the `MergePDFPagesToPage` will merge just the first page of the target document. 
 
-The 2nd thing of note is the call @MergePDFPagesToPage@ itself. The first parameter is the target page. The method will use its content stream and add the source page content to it. The 2nd parameter is the source PDF file, and the last parameter is the @PDFPageRange@ object defined earlier to instruct the method to import just the first page.
+The 2nd thing of note is the call `MergePDFPagesToPage` itself. The first parameter is the target page. The method will use its content stream and add the source page content to it. The 2nd parameter is the source PDF file, and the last parameter is the @PDFPageRange@ object defined earlier to instruct the method to import just the first page.
 
 The complete signature of `MergePDFPagesToPage` is as follows:
 
@@ -160,8 +160,8 @@ EStatusCode MergePDFPagesToPage(
 ```
 
 Something to notice about using this function, is that it is very good for embedding a single page. For more than one page, unless something is done, they will be posited one on top of the other. You should either use it for a single page import, or try one of multiple possible strategies to import pages directly:
-* Use @DocumentContext@ events, through @IDocumentContextExtender@, to introduce positioning code between the page using the @OnBeforeMergePageFromPage@ and @OnAfterMergePageFromPage@. this will solve most cases, but is a bit cumbersome.
-* Call to @MergePDFPagesToPage@ multiple times, one for each page. This is the easiest method, though requires multiple calls...however it is very inefficient, as multiple calls will allow less sharing of elements of importing PDFs. You see, each separate call for embedding PDF content (unless the copying context is used) requires parsing of the PDF header and directory content. Also - multiple calls for embedding don't share objects, while multiple additions of content in the same call do.
+* Use `DocumentContext` events, through `IDocumentContextExtender`, to introduce positioning code between the page using the `OnBeforeMergePageFromPage` and `OnAfterMergePageFromPage`. this will solve most cases, but is a bit cumbersome.
+* Call to `MergePDFPagesToPage` multiple times, one for each page. This is the easiest method, though requires multiple calls...however it is very inefficient, as multiple calls will allow less sharing of elements of importing PDFs. You see, each separate call for embedding PDF content (unless the copying context is used) requires parsing of the PDF header and directory content. Also - multiple calls for embedding don't share objects, while multiple additions of content in the same call do.
 * The best method is to create a copying context (as is explained in the next section), and use its merging functionality. Using this method will allow you multiple calls, with elements sharing. In addition it will allow you to merge some pages as immediate, unique content, some as reusable content through form XObjects, and some as complete pages - with a single parsing move. _amazing_
 
 For a complete code example go to - [PDF Merging Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/MergePDFPages.cpp)

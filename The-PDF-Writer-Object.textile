@@ -68,7 +68,7 @@ Image usage is handled via the @CreateImageXObjectFromJPGFile@, @CreateFormXObje
 
 h2. PDF embedding methods
 
-You can embed pages of another PDF in this PDF, in one of two forms - as pages or as xobject forms. The former method is used when you just want to append pages to the PDF. The latter method is used when you want to use the original PDF pages as components for pages in the written PDF. The following methods exist for PDF Embedding:
+You can embed pages of another PDF in this PDF, in one of two forms - as complete pages or as parts of an existing page. The former method is used when you just want to append pages to the PDF. The latter method is used when you want to use the original PDF pages as components for pages in the written PDF. When embedding pages as components you can choose between embedding them as From XObjects, which would allow you to reuse them, or to merge their content with a page, which would fit a one-time usage. The following methods exist for PDF Embedding:
 
 # @EStatusCodeAndObjectIDTypeList CreateFormXObjectsFromPDF(
                                      const wstring& inPDFFilePath,
@@ -76,7 +76,7 @@ You can embed pages of another PDF in this PDF, in one of two forms - as pages o
                                      EPDFPageBox inPageBoxToUseAsFormBox,
                                      const double* inTransformationMatrix = NULL,
                                      const ObjectIDTypeList& inCopyAdditionalObjects = ObjectIDTypeList())@
-Create multiple form xobjects, one for each page, of the input PDF. The return result is a pair of status code and an object IDs list. The IDs are those of the created XObject. You can use them to place the form XObjects in pages.
+Create multiple form xobjects, one for each page, of the input PDF. The return result is a pair of status code and an object IDs list. The IDs are those of the created XObject. You can use them to place the form XObjects in pages. Obviously, as reusable form XObjects go, they can be placed in multiple locations of a page, or in multiple different pages.
 @inPDFFilePath@ is the path to the PDF file to embed
 @inPageRange@ is a structure of type "PageRange":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFEmbedParameterTypes.h defining which pages to use. it mType member may be either 		eRangeTypeAll (for embed all pages) or eRangeTypeSpecific (embed specific pages). For eRangeTypeSpecific, use the mSpecificRanges which is a list of page ranges in the PDF to embed (pairs of inclusive ranges. e.g. (1,3) would page pages 1,2 and 3).
 @inPageBoxToUseAsFormBox@ defines which box of the pages to use as box for the form. A PDF Page may have various types of boxes, and one should be used for the form. Usually ePDFPageBoxMediaBox, matching the media box, would be a good choice.
@@ -90,8 +90,17 @@ Append the input PDF pages as pages of the written PDF. The result is a status a
 @inPDFFilePath@ is the path to the PDF file to embed
 @inPageRange@ is a structure of type "PageRange":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFEmbedParameterTypes.h defining which pages to use.
 @inCopyAdditionalObjects@ is a list of object IDs, to copy from the source PDF into the written file. This is good for extensibility options, to allow to copy more than just the pages themselves.
+# @EStatusCode MergePDFPagesToPage(PDFPage* inPage,
+                                   const wstring& inPDFFilePath,
+                                   const PDFPageRange& inPageRange,
+                                   const ObjectIDTypeList& inCopyAdditionalObjects = ObjectIDTypeList());
+Merge the content of one or more pages of an input PDF with an existing page in the written PDF. The merged content becomes an integral part of the content of the page. This is similar to creating a Form XObject from a page and placing it, however is more fitting in case you do not wish to reuse the content of the input pages. This is a more straightforward approach in such case, which does not require the creating and placing code as would be the case for using Form XObjects.
+@inPage@ is the target page, to which the content should be merged.
+@inPDFFilePath@ is the path to the PDF file to embed
+@inPageRange@ is a structure of type "PageRange":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFEmbedParameterTypes.h defining which pages to use. Note, that merging content from multiple pages, using this method alone, will probably require the usage of events to write positioning code between the placement of the multiple pages. [prefer using a copying context in such a case, as is provided by the @CreatePDFCopyingContext@ method.
+@inCopyAdditionalObjects@ is a list of object IDs, to copy from the source PDF into the written file. This is good for extensibility options, to allow to copy more than just the pages themselves.
 # @PDFDocumentCopyingContext* CreatePDFCopyingContext(const wstring& inPDFFilePath)@
-CreatePDFCopyingContext creates an object of type "PDFDocumentCopyingContext":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFDocumentCopyingContext.h which provides an alternative, more powerful, method of embedding content from another PDF. A Context is created by calling @CreatePDFCopyingContext@ with the input PDF file path. Then, using the context commands, you can add PDF pages as either pages or xobjects, as well as adding any other non-page related information. When done, you can destroy the context object. The benefits of using this method is that you can interleave multiple source PDF pages embedding (using multiple contexts), as well as condition copying based on earlier objects copying.
+CreatePDFCopyingContext creates an object of type "PDFDocumentCopyingContext":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFDocumentCopyingContext.h which provides an alternative, more powerful, method of embedding content from another PDF. A Context is created by calling @CreatePDFCopyingContext@ with the input PDF file path. Then, using the context commands, you can add PDF pages as either pages or xobjects or merge them directly to an existing page, as well as adding any other non-page related information. When done, you can destroy the context object. The benefits of using this method over the regular methods for embedding PDF, is that you can combine multiple source PDF pages embedding (using multiple contexts), as well as use multiple methods of embedding with the same PDF efficiently. 
 
 Read more about PDF embedding in [[PDF Embedding]].
 

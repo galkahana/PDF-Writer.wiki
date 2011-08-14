@@ -1,4 +1,5 @@
 The DocumentContext object is in charge of writing the high level objects of a PDF file. It has a similar signature as the PDFWriter, normally being the top-level implementer of these methods, and as such calling its methods and the PDFWriter methods normally generates the same results. Generally a class which is of less interest it does have a few interesting methods, explained here.
+*Important!* Note that this class is defined in the *PDFHummus* Namespace. 
 
 h1. Trailer information setting 
 

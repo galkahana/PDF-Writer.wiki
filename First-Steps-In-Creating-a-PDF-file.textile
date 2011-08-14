@@ -22,4 +22,4 @@ pdfWriter.StartPDF(L"c:\\myFile.pdf",ePDFVersion13);
 pdfWriter.EndPDF();
 
 
-Note - all methods return EStatusCode which is either eSuccess or eFailure. if they return objects a NULL return value would normally mean that an error occurred. You should check status to make sure all goes well. here the checking code was omitted for the sake of brevity.
+Note - all methods return EStatusCode which is either eSuccess or eFailure (it is defined under *PDFHummus* namespace). if they return objects a NULL return value would normally mean that an error occurred. You should check status to make sure all goes well. here the checking code was omitted for the sake of brevity.

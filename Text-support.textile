@@ -6,7 +6,7 @@ The main features for the library text support are:
 ## Open Type CFF (OTF), including CID.
 ## Type 1 (PFB/PFM). non CID. Multi master fonts are also not supported
 # All PDF operators for text may be used
-# Unicode text (UTF-16 encoded) may be placed using PDF text operators, and the library will take care of encoding.
+# Unicode text (UTF-8 encoded) may be placed using PDF text operators, and the library will take care of encoding.
 # When Unicode is not sufficient (or ligatures are involved) it is possible to instruct the library to place glyphs using their index.
 # Text may be copied and pasted to other applications. Those who know PDF know what I'm taking about.
 
@@ -19,7 +19,7 @@ The following example will go through the process of placing simple Unicode text
 Text placement is always done in the context of a content stream, either of a page or a form xobject. in this example we'll see a page. So let's begin by creating a page with a page context:
 
 bc. PDFWriter pdfWriter; 
-pdfWriter.StartPDF(L"C:\\SimpleTextUsage.PDF",ePDFVersion13);
+pdfWriter.StartPDF("C:\\SimpleTextUsage.PDF",ePDFVersion13);
 PDFPage* page = new PDFPage();
 page->SetMediaBox(PDFRectangle(0,0,595,842));
 PageContentContext* contentContext = pdfWriter.StartPageContentContext(page);
@@ -28,7 +28,7 @@ OK. we created an A4 portrait page and then a page context for it.
 
 Now, in order to place text we first need to have a font to work with. To do that use the "PDFWriter":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFWriter.h @GetFontForFile@ method. The @GetFontForFile@ method receives a font file path, and creates a font object that can later be used for placing text. let's continue our example and create the font object:
 
-@PDFUsedFont* font = pdfWriter.GetFontForFile(L"C:\\BrushScriptStd.otf");@
+@PDFUsedFont* font = pdfWriter.GetFontForFile("C:\\BrushScriptStd.otf");@
 
 The "PDFUsedFont":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFUsedFont.h object is a representation of the font. Other than passing it to later method for placing text you shouldn't be using it much. Specifically don't try to delete it - the library is owning all the *PDFUsedFont* object created. Another last thing - no need to create more than one *PDFUsedFont* object for each font that you use for the document. While not harmful, creating more than one *PDFUsedFont* object for the same font will just waste some good space in the PDF file.
 Note that @GetFontForFile@ has an overload for Type 1 fonts, where it is possible to provide the PFM file in addition to the PFB file. 
@@ -39,14 +39,14 @@ bc. contentContext->BT();
 contentContext->k(0,0,0,1);
 contentContext->Tf(fontK,30);
 contentContext->Tm(1,0,0,1,78.4252,400.8997);
-contentContext->Tj(L"Hello World!");
+contentContext->Tj("Hello World!");
 contentContext->ET();
 
 if you know PDF this code should make a lot of sense (note though that for Tj you are passing a regular unicode UTF 16 string...not some encoded thing). If you happen to be among the few who don't know PDF :), then i'll explain what went on here.
 
 Note that beginning @BT@ and ending @ET@ calls. they mark the boundaries of text segments. in PDF you have to place them. just because. don't ask. The call to @k(0,0,0,1)@ sets the text color to a CMYK black. The @Tf(fontK,30)@ call sets the current font to the font object we created and sizes it to 30 points. 
 Now comes @Tm(1,0,0,1,78.4252,400.8997)@ which is a very elaborate way of saying to set the text position to 78.4252,400.8997 coordinate. you can use the rest of the matrix to rotate, scale etc.
-Then the one command we all got here for - @Tj(L"Hello World!")@ - will show the text "Hello World!" in the designated position.
+Then the one command we all got here for - @Tj("Hello World!")@ - will show the text "Hello World!" in the designated position.
 so in other words, what we did was to place the string "Hello World!" in 78.4252,400.8997 using the font Brush Script Standard in black at the size of 30 points.
 
 That's pretty much it. for the sake of completion let's also close this PDF:
@@ -60,16 +60,16 @@ That's it - ended page content context, wrote the page and released it and ended
 let's see the whole code segment together:
 
 bc. PDFWriter pdfWriter; 
-pdfWriter.StartPDF(L"C:\\SimpleTextUsage.PDF",ePDFVersion13);
+pdfWriter.StartPDF("C:\\SimpleTextUsage.PDF",ePDFVersion13);
 PDFPage* page = new PDFPage();
 page->SetMediaBox(PDFRectangle(0,0,595,842));
 PageContentContext* contentContext = pdfWriter.StartPageContentContext(page);
-PDFUsedFont* font = pdfWriter.GetFontForFile(L"C:\\BrushScriptStd.otf");
+PDFUsedFont* font = pdfWriter.GetFontForFile("C:\\BrushScriptStd.otf");
 contentContext->BT();
 contentContext->k(0,0,0,1);
 contentContext->Tf(fontK,30);
 contentContext->Tm(1,0,0,1,78.4252,400.8997);
-contentContext->Tj(L"Hello World!");
+contentContext->Tj("Hello World!");
 contentContext->ET();
 pdfWriter.EndPageContentContext(contentContext);
 pdfWriter.WritePageAndRelease(page);
@@ -81,17 +81,17 @@ h1. Text placement operators
 
 The page content context, which common implementation is in "AbstractContentcontext":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h implements all the PDF text related operators. In this section i will provide information specifically on the text placement operators, like the @Tj@ operator used in the above example.
 
-1. @EStatusCode Tj(const wstring& inText)@
-The @Tj@ method is an implementation of the PDF @Tj@ operator. It simply shows the text passed as a parameter. Note though, that the library Tj method receives a Unicode UTF 16 encoding string of text. For those familiar with text PDF/PS encoding - don't be confused, the method implementation does the encoding form Unicode to glyphs - so you don't have to take care of that. just provide the string you want to show plain and simple.
+1. @EStatusCode Tj(const string& inText)@
+The @Tj@ method is an implementation of the PDF @Tj@ operator. It simply shows the text passed as a parameter. Note though, that the library Tj method receives a Unicode UTF 8 encoding string of text. For those familiar with text PDF/PS encoding - don't be confused, the method implementation does the encoding form Unicode to glyphs - so you don't have to take care of that. just provide the string you want to show plain and simple.
 
-2. @EStatusCode Quote(const wstring& inText)@
+2. @EStatusCode Quote(const string& inText)@
 The @Quote@ method is an implementation of the PDF @'@ operator. It moves the text position to the next line and shows the string. here again it's Unicode UTF 16 text. if you look into the code you won't find any line movement there, it simply uses the actual PDF @'@ operator in the emitted PDF code.
 
-3. @EStatusCode DoubleQuote(double inWordSpacing, double inCharacterSpacing, const wstring& inText)@
+3. @EStatusCode DoubleQuote(double inWordSpacing, double inCharacterSpacing, const string& inText)@
 The @DoubleQuote@ method is an implementation of the PDF @"@ operator. It moves the text position to the next line and shows the string. For word spacing it will use @inWordSpacing@ and for character spacing it will use @inCharacterSpacing@.
 
-4. @EStatusCode TJ(const WStringOrDoubleList& inStringsAndSpacing)@
-The @TJ@ method is an implementation of the PDF @TJ@ operator. it accepts a list of strings interleaved with numbers. The numbers are spacing adjustments between the strings. To use this method create an object of @WStringOrDoubleList@ which is actually an STD list implementation of structs of the type @WStringOrDouble@. As its name proposes @WStringOrDouble@ can be either a WString or a double. if you initialize it with a double - it will represent that double. if you initialize it with a wstring it will represent that string. So just build a list of these, and pass to TJ. each double will be the spacing, each string will be the next string to place. just like the @TJ@ operator.
+4. @EStatusCode TJ(const StringOrDoubleList& inStringsAndSpacing)@
+The @TJ@ method is an implementation of the PDF @TJ@ operator. it accepts a list of strings interleaved with numbers. The numbers are spacing adjustments between the strings. To use this method create an object of @StringOrDoubleList@ which is actually an STD list implementation of structs of the type @StringOrDouble@. As its name proposes @StringOrDouble@ can be either a string or a double. if you initialize it with a double - it will represent that double. if you initialize it with a string it will represent that string. So just build a list of these, and pass to TJ. each double will be the spacing, each string will be the next string to place. just like the @TJ@ operator.
 
 h1. Other text related operators
 
@@ -194,29 +194,29 @@ for each low level operator that places text there are twin methods - one for pl
 
 Note that all string inputs for these methods should already be encoded according to the font that is being used.
 
-1. @void Tf(const string& inFontName,double inFontSize)@
-@Tf@ will place a @Tf@ PDF operator. Note that you need the provided name to be mapped to a font object in the page/form xobject resources dictionary.
+1. @void TfLow(const string& inFontName,double inFontSize)@
+@TfLow@ will place a @Tf@ PDF operator. Note that you need the provided name to be mapped to a font object in the page/form xobject resources dictionary.
 
-2. @void Tj(const string& inText)@
-   @void TjHex(const string& inText)@
+2. @void TjLow(const string& inText)@
+   @void TjHexLow(const string& inText)@
 
-Places a @Tj@ PDF operator. The @Tj@ method will place the input string as a literal string. the @TjHex method will place the input string as a hex string.
+Places a @Tj@ PDF operator. The @TjLow@ method will place the input string as a literal string. the @TjHexLw@ method will place the input string as a hex string.
 
-3. @void Quote(const string& inText)@
-@void QuoteHex(const string& inText)@
+3. @void QuoteLw(const string& inText)@
+@void QuoteHexLow(const string& inText)@
 
-Places a @'@ PDF operator. The @Quote method will place the input string as a literal string. the @QuoteHex@ method will place the input string as a hex string.
+Places a @'@ PDF operator. The @Quote method will place the input string as a literal string. the @QuoteHexLow@ method will place the input string as a hex string.
 
-3. @void DoubleQuote(double inWordSpacing, double inCharacterSpacing, const string& inText)@
-@void DoubleQuoteHex(double inWordSpacing, double inCharacterSpacing, const string& inText)@
+3. @void DoubleQuoteLow(double inWordSpacing, double inCharacterSpacing, const string& inText)@
+@void DoubleQuoteHexLow(double inWordSpacing, double inCharacterSpacing, const string& inText)@
 
-Places a @"@ PDF operator. The @DoubleQuote method will place the input string as a literal string. the @DoubleQuoteHex@ method will place the input string as a hex string.
+Places a @"@ PDF operator. The @DoubleQuoteLow@ method will place the input string as a literal string. the @DoubleQuoteHexLow@ method will place the input string as a hex string.
 
-4. @void TJ(const StringOrDoubleList& inStringsAndSpacing)@
-   @void TJHex(const StringOrDoubleList& inStringsAndSpacing)@
+4. @void TJLow(const StringOrDoubleList& inStringsAndSpacing)@
+   @void TJHexLow(const StringOrDoubleList& inStringsAndSpacing)@
 
 
-Places a @TJ@ PDF operator. The @TJ method will place the input string as a literal string. the @TJHex@ method will place the input string as a hex string. note that you are using the StringOrDouble struct here to represent either a string or a double, as fitting with the @TJ@ operator.
+Places a @TJ@ PDF operator. The @TJLow@ method will place the input string as a literal string. the @TJHexLow@ method will place the input string as a hex string. note that you are using the StringOrDouble struct here to represent either a string or a double, as fitting with the @TJ@ operator.
 
 h1. Technical details
 

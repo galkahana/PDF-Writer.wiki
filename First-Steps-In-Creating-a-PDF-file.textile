@@ -4,9 +4,9 @@ You start using the library by creating an instance of the PDFWriter object:
 @PDFWriter pdfWriter;@
 
 Then you open a PDF file for writing. for example, to write the PDF file to c:\myFile.pdf use the following code:
-@pdfWriter.StartPDF(L"c:\\myFile.pdf",ePDFVersion13);@
+@pdfWriter.StartPDF("c:\\myFile.pdf",ePDFVersion13);@
 
-*StartPDF* receives 2 required parameters that determine the file location and the PDF file version. With the current library setting the version does nothing other than writing it at the header of the file.
+*StartPDF* receives 2 required parameters that determine the file location and the PDF file version. With the current library setting the version does nothing other than writing it at the header of the file. The file name should be UTF8 encoded.
 *StartPDF* method has optional parameters for determining PDF creation parameters and logging. These are explained in other sections.
 
 Now go ahead and add content to the PDF. finally finish the PDF writing with the following code:
@@ -17,7 +17,7 @@ Now the PDF file is ready.
 Let's see all this code together:
 
 bc. PDFWriter pdfWriter;
-pdfWriter.StartPDF(L"c:\\myFile.pdf",ePDFVersion13);
+pdfWriter.StartPDF("c:\\myFile.pdf",ePDFVersion13);
 // ...add content to PDF file...
 pdfWriter.EndPDF();
 

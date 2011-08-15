@@ -16,7 +16,7 @@ the difference between the methods is just that the latter method also deletes t
 Let's see all this code together (with the initial PDF file creation):
 
 bc. PDFWriter pdfWriter;
-pdfWriter.StartPDF(L"c:\\test.pdf",ePDFVersion13);
+pdfWriter.StartPDF("c:\\test.pdf",ePDFVersion13);
 PDFPage* page = new PDFPage();
 page->SetMediaBox(PDFRectangle(0,0,595,842));
 pdfWriter.WritePage(page);

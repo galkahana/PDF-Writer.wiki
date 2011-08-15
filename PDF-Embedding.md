@@ -11,6 +11,8 @@ In addition to just embedding Pages, the library provides also the ability to co
 
 All types of PDFs are supported but Encrypted ones. Among the supported types you can find Regular non-updated PDFs, PDFs with incremental changes, Linearized PDFs, PDFs from 1.5+ that have these object streams. Encrypted are left to be implemented upon request.
 
+Note that PDF input can come from any stream, and not just files. For a discussion of custom stream input see [[Custom input and output]]
+
 # Appending pages
 
 appending pages from another PDF is rather simple. Here's an example: 

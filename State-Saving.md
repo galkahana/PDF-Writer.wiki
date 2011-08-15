@@ -7,14 +7,14 @@ Sometimes you'll want to stop using a certain instance of `PDFWriter` for the ti
 For such usages the library has shutdown/restart features implemented. The PDFWriter has two relevant functions:
 
 ```cpp
-EStatusCode Shutdown(const wstring& inStateFilePath);
+EStatusCode Shutdown(const string& inStateFilePath);
 
-EStatusCode ContinuePDF(const wstring& inOutputFilePath,
-			const wstring& inStateFilePath,
+EStatusCode ContinuePDF(const string& inOutputFilePath,
+			const string& inStateFilePath,
 			const LogConfiguration& inLogConfiguration = LogConfiguration::DefaultLogConfiguration);
 ```
 
-`Shutdown` should be used instead of `EndPDF` when you wish to stop using this instance of PDFWriter, as the last call. Provide a file path for saving state information.
+`Shutdown` should be used instead of `EndPDF` when you wish to stop using this instance of PDFWriter, as the last call. Provide a file path for saving state information. File paths, as always, should UTf8 encoded.
 
 For the new instance, use `ContinuePDF` instead of `StartPDF`. 3 Parameters should be provided:  
 `inOutputFilePath` - PDF output file path. You may have moved the file, so just pass wherever it is now, even if the same path.  
@@ -25,14 +25,14 @@ A simple usage example can be seen here:
 
 ```cpp
 PDFWriter pdfWriter;
-pdfWriterA.StartPDF(L"C:\\MyPDF.PDF",ePDFVersion13);
+pdfWriterA.StartPDF("C:\\MyPDF.PDF",ePDFVersion13);
 
 /// write some PDF writing code with pdfWriterA
 
-pdfWriterA.Shutdown(L"C:\\ShutDownRestartState.txt");
+pdfWriterA.Shutdown("C:\\ShutDownRestartState.txt");
 
 PDFWriter pdfWriterB;
-pdfWriterB.ContinuePDF(L"C:\\MyPDF.PDF",L"C:\\ShutDownRestartState.txt");
+pdfWriterB.ContinuePDF("C:\\MyPDF.PDF",L"C:\\ShutDownRestartState.txt");
 
 // write some more PDF writing code, now with pdfWriterB
 

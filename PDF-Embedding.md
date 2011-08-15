@@ -173,6 +173,7 @@ For a complete code example go to - [PDF Merging Test](https://github.com/galkah
 In addition to using either of the three methods you can copy pages and objects from a PDF in an alternative method. You can create a "Copying Context" and then use it for copying one page as a time, as form xobject or a page. It also allows you to inject page content directly and copy miscellaneous PDF objects. A more complex method, the copying context path allows you more sophisticated copying, and to actually copy from multiple PDFs, in an interleaved fashion - by creating multiple contexts, and using them together.
 
 To create a copying context, call the `CreatePDFCopyingContext` method of PDFWriter:
+
 ```cpp
 copyingContext = pdfWriter.CreatePDFCopyingContext(L"C:\\PDFLibTests\\TestMaterials\\BasicTIFFImagesTest.PDF");
 ```
@@ -214,11 +215,24 @@ The 'MergePDFPageToPage' merges a source page content to a target page in the wr
 ```cpp
 EStatusCodeAndObjectIDType CopyObject(ObjectIDType inSourceObjectID);
 ```
-This method allows you to copy any object from the source PDF, by providing its object ID. This is good for extensibility options, for implementing currently unsupported features such as annotations.
+This method allows you to copy any indirect object from the source PDF, by providing its object ID. This is good for extensibility options, for implementing currently unsupported features such as annotations.
 
 Note that you can use these methods in any fashion you want - you can embed some pages of a PDF as pages, and some as XObjects, and even merge some. If that is what you are looking for then this method is preferred over multiple calls to the PDFWriter functions, because the copied objects will be shared...and so you'll get a more efficient PDF. Note that you can create multiple contexts for different PDFs at the same time, and embed pages from them in an interleaved manner. 
 
+```cpp
+EStatusCodeAndObjectIDTypeList CopyDirectObject(PDFObject* inObject);
+
+EStatusCode CopyNewObjectsForDirectObject(const ObjectIDTypeList& inReferencedObjects);
+```
+
+You can also copy direct objects. Use the `CopyDirectObject` method with a `PDFObject` pointer. This is good when you are trying to create a new object and want to copy to it some direct objects from the original PDF. Mostly, when called, this is all that is required. However, sometimes, the direct object will contain references to InDirect objects. Specifically it will contain references to yet-uncopied. Obviously - when copying a direct object you don't want the library to start writing anything but this object - something that will break the PDF structure. For this, the `CopyDirectObject` method returns a pair of items - an `EStatusCode` and an `ObjectIDType` list. The second returned value is a list of indirect objects referenced by the direct object, that should be copied, once you finish with writing your current object. Copy them using the 2nd method here - `CopyNewObjectsForDirectObject`. Please use this method ONLY for this scenario.
+
+Now. If you need to copy multiple direct objects, and can't call `CopyNewObjectsForDirectObject` after each one, just merge the lists (make sure to truly merge, and not just append) and call to `CopyNewObjectsForDirectObject` with the merged list, when you can.
+
+---
+
 In addition to just the embedding options you also get some nice "getters" for extensibility activities:
+
 ```cpp
 PDFParser* GetSourceDocumentParser();
 ```
@@ -247,6 +261,8 @@ while(it.MoveNext())
 The sourceObjectID in this example will have the original ID from the source PDF, and the targetObjectID will have the resulted copied object ID.
 
 When done with the context, just delete it. (you can also call its `End` method before that...but then the destructor does that as well...so no need).
+
+*something of note* - know that you can create a PDF copying context (one or more) before starting to actually write the PDF with the `StartPDF` method call. This should allow you to consider the input PDF details already when starting the file (for even the PDF level passed to `StartPDF`).
 
 For a code example see here - [PDF Copying Context Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/PDFCopyingContextTest.cpp)
 

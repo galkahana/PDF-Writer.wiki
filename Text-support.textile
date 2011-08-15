@@ -205,7 +205,7 @@ Places a @Tj@ PDF operator. The @TjLow@ method will place the input string as a 
 3. @void QuoteLw(const string& inText)@
 @void QuoteHexLow(const string& inText)@
 
-Places a @'@ PDF operator. The @Quote method will place the input string as a literal string. the @QuoteHexLow@ method will place the input string as a hex string.
+Places a @'@ PDF operator. The @QuoteLow@ method will place the input string as a literal string. the @QuoteHexLow@ method will place the input string as a hex string.
 
 3. @void DoubleQuoteLow(double inWordSpacing, double inCharacterSpacing, const string& inText)@
 @void DoubleQuoteHexLow(double inWordSpacing, double inCharacterSpacing, const string& inText)@

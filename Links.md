@@ -2,8 +2,9 @@ Defining links in PDF ties a certain area in a document to a link.
 Pressing that area leads to the target of the link.
 
 The **PDFWriter** class allows you to add link through calling the following method:
+
 ```cpp
-EStatusCode AttachURLLinktoCurrentPage(const wstring& inURL,const PDFRectangle& inLinkClickArea);
+EStatusCode AttachURLLinktoCurrentPage(const string& inURL,const PDFRectangle& inLinkClickArea);
 ```
 
 The `AttachURLLinkToCurrentPage` method will attach a certain area in a page to the input URL. The page which the link will be created on is the next page that will be written (By calling either `WritePage` or `WritePageAndRelease`).
@@ -18,7 +19,7 @@ Note that PDF does not contain a native method for attaching links to text. Henc
 The following is a simple usage example:
 
 ```cpp
-pdfWriter.AttachURLLinktoCurrentPage(L"http://www.soundcloud.com",PDFRectangle(90.024,200,367.524,375));
+pdfWriter.AttachURLLinktoCurrentPage("http://www.soundcloud.com",PDFRectangle(90.024,200,367.524,375));
 ```
 
 This call attached the URL [www.soundcloud.com](http://www.soundcloud.com), to the area defined by the rectangle [90.024, 200, 367.524, 375].

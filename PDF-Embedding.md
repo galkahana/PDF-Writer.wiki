@@ -19,8 +19,8 @@ appending pages from another PDF is rather simple. Here's an example:
 
 ```cpp
 PDFWriter pdfWriter;
-pdfWriter.StartPDF(L"C:\\MyPDF.PDF",ePDFVersion13);
-pdfWriter.AppendPDFPagesFromPDF(L"C:\\OtherPDF.pdf",PDFPageRange());
+pdfWriter.StartPDF("C:\\MyPDF.PDF",ePDFVersion13);
+pdfWriter.AppendPDFPagesFromPDF("C:\\OtherPDF.pdf",PDFPageRange());
 pdfWriter.EndPDF();
 ```
 
@@ -34,11 +34,11 @@ The complete signature of `AppendPDFPagesFromPDF` is as follows:
 
 ```cpp
 EStatusCodeAndObjectIDTypeList AppendPDFPagesFromPDF(
-            const wstring& inPDFFilePath,
+            const string& inPDFFilePath,
             const PDFPageRange& inPageRange,
 	    const ObjectIDTypeList& inCopyAdditionalObjects = ObjectIDTypeList())
 ```
-We discussed the first and second parameters. The 3rd parameter is intended for extensibility, for copying non-page related objects from the source PDF. We'll discuss it later. It has a default value, so you can ignore it for now.  
+We discussed the first and second parameters. Note in addition, that as is the cases with all text input, the path should be encoded using UTF8. The 3rd parameter is intended for extensibility, for copying non-page related objects from the source PDF. We'll discuss it later. It has a default value, so you can ignore it for now.  
 The return value is a pair of a status code and a list of Object IDs (in essence `pair<EStatusCode, List<ObjectIDType> >`). Status code is whether appending succeeded or not. The list is of the created pages object IDs. This is useful when you wish to reference the pages from other objects. Yeah...Extensibility.
 
 for a complete code example (more complete than this one, that is) you can check [Append Pages Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/AppendPagesTest.cpp)
@@ -51,9 +51,9 @@ The following example shows how to do this:
 
 ```cpp
 PDFWriter pdfWriter;
-pdfWriter.StartPDF(L"C:\\MyPDF.PDF",ePDFVersion13);
+pdfWriter.StartPDF("C:\\MyPDF.PDF",ePDFVersion13);
 EStatusCodeAndObjectIDTypeList result = pdfWriter.CreateFormXObjectsFromPDF(
-                                              L"C:\\Other2PagePDF.PDF",
+                                              "C:\\Other2PagePDF.PDF",
                                               PDFPageRange(),
                                               ePDFPageBoxMediaBox);
 PDFPage* page = new PDFPage();
@@ -81,7 +81,7 @@ The important line is the 3rd one:
 
 ```cpp
 EStatusCodeAndObjectIDTypeList result = pdfWriter.CreateFormXObjectsFromPDF(
-                                              L"C:\\Other2PagePDF.PDF",
+                                              "C:\\Other2PagePDF.PDF",
                                               PDFPageRange(),
                                               ePDFPageBoxMediaBox);
 ```
@@ -100,7 +100,7 @@ The complete signature of `CreateFormXObjectsFromPDF` is as follows:
 
 ```cpp
 EStatusCodeAndObjectIDTypeList CreateFormXObjectsFromPDF(
-                const wstring& inPDFFilePath,
+                const string& inPDFFilePath,
 		const PDFPageRange& inPageRange,
 		EPDFPageBox inPageBoxToUseAsFormBox,
 		const double* inTransformationMatrix = NULL,
@@ -113,7 +113,7 @@ For those of you who wish not to rely on one of the bounding boxes of the page, 
 
 ```cpp
 EStatusCodeAndObjectIDTypeList CreateFormXObjectsFromPDF(
-                const wstring& inPDFFilePath,
+                const string& inPDFFilePath,
 		const PDFPageRange& inPageRange,
 		const PDFRectangle& inCropBox,
 		const double* inTransformationMatrix = NULL,
@@ -141,7 +141,7 @@ PDFPageRange singlePageRange;
 singlePageRange.mType = PDFPageRange::eRangeTypeSpecific;
 singlePageRange.mSpecificRanges.push_back(ULongAndULong(0,0));
 
-pdfWriter.MergePDFPagesToPage(page,L"C:\\Other2PagePDF.PDF",singlePageRange);
+pdfWriter.MergePDFPagesToPage(page,"C:\\Other2PagePDF.PDF",singlePageRange);
 
 pdfWriter.WritePageAndRelease(page);
 
@@ -156,7 +156,7 @@ The complete signature of `MergePDFPagesToPage` is as follows:
 ```cpp
 EStatusCode MergePDFPagesToPage(
                 PDFPage* inPage
-                const wstring& inPDFFilePath,
+                const string& inPDFFilePath,
 		const PDFPageRange& inPageRange,
 		const ObjectIDTypeList& inCopyAdditionalObjects = ObjectIDTypeList());
 ```
@@ -175,7 +175,7 @@ In addition to using either of the three methods you can copy pages and objects 
 To create a copying context, call the `CreatePDFCopyingContext` method of PDFWriter:
 
 ```cpp
-copyingContext = pdfWriter.CreatePDFCopyingContext(L"C:\\PDFLibTests\\TestMaterials\\BasicTIFFImagesTest.PDF");
+copyingContext = pdfWriter.CreatePDFCopyingContext("C:\\PDFLibTests\\TestMaterials\\BasicTIFFImagesTest.PDF");
 ```
 
 This will create a context for copying content from the PDF to the result PDF. you can now use the returned [PDFDocumentCopyingContext](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFDocumentCopyingContext.h) functions:

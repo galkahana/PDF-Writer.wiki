@@ -3,15 +3,17 @@ This can be done through the *LogConfiguration* parameter of the *StartPDF* meth
 For example:
 
 bc. PDFWriter pdfWriter;
-pdfWriter.StartPDF(L"c:\\test.pdf",ePDFVersion13,LogConfiguration(true,L"c:\\log.txt"));
+pdfWriter.StartPDF("c:\\test.pdf",ePDFVersion13,LogConfiguration(true,"c:\\log.txt"));
 
 Calling StartPDF this way will turn on logging (through the true value), and any log messages would be written in c:\log.txt.
-The LogConfiguration structure has two fields:
+The LogConfiguration structure has 4 fields:
 * @ShouldLog@ - boolean value determining whether logging will take place or not.
-* @LogFileLocation@ - string value determining the path of the log file
+* @LogFileLocation@ - string value determining the path of the log file. Note that as with all file paths for the library, it should be UTF8 encoded.
+* @StartWithBom@ - for file input, should a UTF8 BOM be placed at the beginning (yeah, the file is written in UTF8 encoding).
+* @LogStream@ - you can choose to use custom stream output, instead of file output. In this case set @LogStream@ instead of @LogFileLocation@. Note that in this case the library still encodes output as UTF8, but does not place a BOM, regardless of the choice of @StartWithBom@
 
 *Important!*
-Note that all library implementation is thread safe, but the logging mechanism, which is a unprotected singleton. i'm afraid that till that time this will be mended, turning off logging (which is this way by default) is the right policy in a multi thread environment.
+Note that all library implementation is thread safe, but the logging mechanism, which is a unprotected singleton. i'm afraid that till that time this will be mended, turning off logging (which is this way by default) is the right policy in a multi thread environment. It is also possible to implement your own custom streaming solution which supports multi-thread environment. 
 
 h1. Implementation
 

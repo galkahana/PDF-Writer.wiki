@@ -7,7 +7,7 @@ Using the PDFWriter object is simple. A template to creating a PDF file can be s
 
 bc. PDFWriter pdfWriter;	
 // Open file for PDF writing
-pdfWriter.StartPDF(L"C:\\Basic.PDF" , ePDFVersion13);
+pdfWriter.StartPDF("C:\\Basic.PDF" , ePDFVersion13);
 // Write pages and contents
 .....
 // Finalize PDF. write final objects and close file for writing
@@ -64,14 +64,14 @@ This method writes the form XObject and releases it.
 
 h2. Image creating methods
 
-Image usage is handled via the @CreateImageXObjectFromJPGFile@, @CreateFormXObjectFromJPGFile@ and @CreateFormXObjectFromTIFFFile@ commands. They are explained in details in [[Images Support]].
+Image usage is handled via the @CreateImageXObjectFromJPGFile@, @CreateFormXObjectFromJPGFile@ and @CreateFormXObjectFromTIFFFile@ commands (as well as custom stream related overloads). They are explained in details in [[Images Support]].
 
 h2. PDF embedding methods
 
 You can embed pages of another PDF in this PDF, in one of two forms - as complete pages or as parts of an existing page. The former method is used when you just want to append pages to the PDF. The latter method is used when you want to use the original PDF pages as components for pages in the written PDF. When embedding pages as components you can choose between embedding them as From XObjects, which would allow you to reuse them, or to merge their content with a page, which would fit a one-time usage. The following methods exist for PDF Embedding:
 
 # @EStatusCodeAndObjectIDTypeList CreateFormXObjectsFromPDF(
-                                     const wstring& inPDFFilePath,
+                                     const string& inPDFFilePath,
                                      const PDFPageRange& inPageRange,
                                      EPDFPageBox inPageBoxToUseAsFormBox,
                                      const double* inTransformationMatrix = NULL,
@@ -83,7 +83,7 @@ Create multiple form xobjects, one for each page, of the input PDF. The return r
 @inTransformationMatrix@ is an array of 6 doubles that defines the transformation matrix for the form.
 @inCopyAdditionalObjects@ is a list of object IDs, to copy from the source PDF into the written file. This is good for extensibility options, to allow to copy more than just the pages themselves.
 # @EStatusCodeAndObjectIDTypeList AppendPDFPagesFromPDF(
-                                        const wstring& inPDFFilePath,
+                                        const string& inPDFFilePath,
 					const PDFPageRange& inPageRange,
 					const ObjectIDTypeList& inCopyAdditionalObjects = ObjectIDTypeList())@
 Append the input PDF pages as pages of the written PDF. The result is a status and a list of object IDs, matching the pages object IDs.
@@ -91,7 +91,7 @@ Append the input PDF pages as pages of the written PDF. The result is a status a
 @inPageRange@ is a structure of type "PageRange":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFEmbedParameterTypes.h defining which pages to use.
 @inCopyAdditionalObjects@ is a list of object IDs, to copy from the source PDF into the written file. This is good for extensibility options, to allow to copy more than just the pages themselves.
 # @EStatusCode MergePDFPagesToPage(PDFPage* inPage,
-                                   const wstring& inPDFFilePath,
+                                   const string& inPDFFilePath,
                                    const PDFPageRange& inPageRange,
                                    const ObjectIDTypeList& inCopyAdditionalObjects = ObjectIDTypeList());@
 Merge the content of one or more pages of an input PDF with an existing page in the written PDF. The merged content becomes an integral part of the content of the page. This is similar to creating a Form XObject from a page and placing it, however is more fitting in case you do not wish to reuse the content of the input pages. This is a more straightforward approach in such case, which does not require the creating and placing code as would be the case for using Form XObjects.
@@ -99,8 +99,10 @@ Merge the content of one or more pages of an input PDF with an existing page in 
 @inPDFFilePath@ is the path to the PDF file to embed
 @inPageRange@ is a structure of type "PageRange":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFEmbedParameterTypes.h defining which pages to use. Note, that merging content from multiple pages, using this method alone, will probably require the usage of events to write positioning code between the placement of the multiple pages. [prefer using a copying context in such a case, as is provided by the @CreatePDFCopyingContext@ method.
 @inCopyAdditionalObjects@ is a list of object IDs, to copy from the source PDF into the written file. This is good for extensibility options, to allow to copy more than just the pages themselves.
-# @PDFDocumentCopyingContext* CreatePDFCopyingContext(const wstring& inPDFFilePath)@
+# @PDFDocumentCopyingContext* CreatePDFCopyingContext(const string& inPDFFilePath)@
 CreatePDFCopyingContext creates an object of type "PDFDocumentCopyingContext":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFDocumentCopyingContext.h which provides an alternative, more powerful, method of embedding content from another PDF. A Context is created by calling @CreatePDFCopyingContext@ with the input PDF file path. Then, using the context commands, you can add PDF pages as either pages or xobjects or merge them directly to an existing page, as well as adding any other non-page related information. When done, you can destroy the context object. The benefits of using this method over the regular methods for embedding PDF, is that you can combine multiple source PDF pages embedding (using multiple contexts), as well as use multiple methods of embedding with the same PDF efficiently. 
+
+Note that there are method for using custom streams, and not just files. 
 
 Read more about PDF embedding in [[PDF Embedding]].
 
@@ -108,10 +110,10 @@ h2. Session end/start methods
 
 You may want to stop using this instance of PDFWriter object, and continue later. In this case, you should call the PDFWriter @ShutDown@ method with this instance as the final command (then you can destroy the object), and call @ContinuePDF@ with the new instance (before calling any other method). The methods are defined as follows:
 
-# @EStatusCode Shutdown(const wstring& inStateFilePath)@
+# @EStatusCode Shutdown(const string& inStateFilePath)@
 Stops the current instance writing. The method creates a file, in the input path, that contains the state information. The file would be used later by @ContinuePDF@ to allow the new instance of PDFWriter to continue from the same point.
-# @EStatusCode ContinuePDF(const wstring& inOutputFilePath,
-			   const wstring& inStateFilePath,
+# @EStatusCode ContinuePDF(const string& inOutputFilePath,
+			   const string& inStateFilePath,
 			   const LogConfiguration& inLogConfiguration = LogConfiguration::DefaultLogConfiguration)@
 Continues writing a PDF, which was stopped. A new Instance should call this method as the first one. @inOutputFilePath@ is the PDF output file path, @inStateFilePath@ is the file where state information was saved (see @ShutDown@). Using the @inLogConfiguration@ parameter you can also determine the log file writing configuration.
 

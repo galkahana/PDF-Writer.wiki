@@ -20,7 +20,7 @@ To initialize the parser with a file do the following:
 InputFile pdfFile;
 PDFParser parser;
 
-pdfFile.OpenFile(L"C:\\Test.PDF");
+pdfFile.OpenFile("C:\\Test.PDF");
 parser.StartPDFParsing(pdfFile.GetInputStream());
 ```
 

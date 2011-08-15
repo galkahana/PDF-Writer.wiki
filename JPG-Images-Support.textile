@@ -32,3 +32,5 @@ h1. A bit about implementation
 
 The implementation is fairly trivial, as most of the "real" work is done by the native DCT filter of PDF. The code parses the image for the minimum required information to create an Image XObject, and some physical size information. The Form variant of the method uses
 a simple algorithm to determine the size, preferring JFIF information over Exif. Exif is preferred over Photoshop BIM information. if neither is found the samples are used for determining the physical width, using 1 pixel = 1/72 inch as measure.
+
+Note that image input can come from any stream, and not just files. For a discussion of custom stream input see [[Custom input and output]]

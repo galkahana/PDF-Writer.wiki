@@ -19,18 +19,18 @@ Note the 3rd line of code - The "PDFWriter":http://github.com/galkahana/PDF-Writ
 This new ID will be used for referencing the Object ID, as is shown a row later. Note the shorthand of applying "Do" directly with the mapping result.
 
 Now, much much later you can define the Form itself with that ID:
-@PDFFormXObject*  formXObject = pdfWriter.CreateFormXObjectFromJPGFile(L"C:\\otherStage.JPG",formXObjectID);@
+@PDFFormXObject*  formXObject = pdfWriter.CreateFormXObjectFromJPGFile("C:\\otherStage.JPG",formXObjectID);@
 
 Note how the CreateFormXObjectFromJPGFile receives a second parameter which is the form XObject ID. it will use that ID for the form XObject.
 
 The methods that can receive an object ID in the PDFWriter are:
-# @PDFFormXObject* CreateFormXObjectFromJPGFile(const wstring& inJPGFilePath,ObjectIDType inFormXObjectID)@
+# @PDFFormXObject* CreateFormXObjectFromJPGFile(const string& inJPGFilePath,ObjectIDType inFormXObjectID)@
 Form XObject creation from a JPG file.
-# @PDFFormXObject* CreateFormXObjectFromTIFFFile(	const wstring& inTIFFFilePath,
+# @PDFFormXObject* CreateFormXObjectFromTIFFFile(	const string& inTIFFFilePath,
 													ObjectIDType inFormXObjectID,
 													const TIFFUsageParameters& inTIFFUsageParameters)@
 Form XObject creation from a TIFF file.
-# @PDFImageXObject* CreateImageXObjectFromJPGFile(const wstring& inJPGFilePath,ObjectIDType inImageXObjectID)@
+# @PDFImageXObject* CreateImageXObjectFromJPGFile(const string& inJPGFilePath,ObjectIDType inImageXObjectID)@
 Image XObject creation from a JPG file.
 # @PDFFormXObject* StartFormXObject(const PDFRectangle& inBoundingBox,ObjectIDType inFormXObjectID,const double* inMatrix)@
 Start Form XObject creation.

@@ -35,3 +35,5 @@ The 2nd parameter of CreateFormXObjectFromTIFFFile  is a structure of type "TIFF
 When leaving the default for CreateFormXObjectFromTIFFFile , the first image is displayed for a multipage image. also, grayscale image will appear grayscale, and black and white image apperas as black and white.
 
 for a usage example check "TiffSpecialsTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/TiffSpecialsTest.cpp
+
+Note that image input can come from any stream, and not just files. For a discussion of custom stream input see [[Custom input and output]]

@@ -8,9 +8,9 @@ Features supported for tiff images:
 h1. Usage
 
 To use TIFF Image support create a form xobject representing the TIFF image with the following method:
-@PDFFormXObject* CreateFormXObjectFromTIFFFile(const wstring& inTIFFFilePath , const TIFFUsageParameters& inTIFFUsageParameters)@
+@PDFFormXObject* CreateFormXObjectFromTIFFFile(const string& inTIFFFilePath , const TIFFUsageParameters& inTIFFUsageParameters)@
 
-The first parameter *inTIFFFilePath* is the file path to the TIFF image.
+The first parameter *inTIFFFilePath* is the file path to the TIFF image. Path should be UTF8 encoded.
 The second parameter *inTIFFUsageParameters* is __optional__ and is used for setting parameters for the creation of the TIFF image. See next section for details.
 
 The returned object is a PDFFormXObject, which holds a reference to the form XObject ID. This ID may be used With a page, or a form resource dictionary to receive a name, which in turn can be placed with a Do command in a content stream. 

@@ -10,7 +10,7 @@ PDFWriter aPDFWriter;
 
 InfoDictionary& infoDictionary = aPDFWriter.GetDocumentContext().GetTrailerInformation().InfoDictionary;
 
-infoDictionary.Author = PDFTextString(L"Roger Zelazny");
+infoDictionary.Author = PDFTextString("Roger Zelazny");
 
 </code>
 

@@ -5,7 +5,8 @@ h1. Usage Example
 
 The following is a typical usage of the image embedding infrastracture (status checks removed for faster reading):
 
-bc. PDFWriter pdfWriter;
+```cpp
+PDFWriter pdfWriter;
 // Initialize PDF Writer with file. opens the file for writing
 pdfWriter.StartPDF(L"C:\\PDFWithJPGImage.PDF",ePDFVersion13);
 // Create Form XObject representation of an image from test.jpg
@@ -30,6 +31,7 @@ pdfWriter.EndPageContentContext(pageContentContext);
 pdfWriter.WritePageAndRelease(page);
 // end the PDF file. finalize the PDF and close the file for writing	
 pdfWriter.EndPDF();
+```
 
 h1. Further Reading
 

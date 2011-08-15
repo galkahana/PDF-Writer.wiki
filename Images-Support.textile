@@ -8,9 +8,9 @@ The following is a typical usage of the image embedding infrastracture (status c
 ```cpp
 PDFWriter pdfWriter;
 // Initialize PDF Writer with file. opens the file for writing
-pdfWriter.StartPDF(L"C:\\PDFWithJPGImage.PDF",ePDFVersion13);
+pdfWriter.StartPDF("C:\\PDFWithJPGImage.PDF",ePDFVersion13);
 // Create Form XObject representation of an image from test.jpg
-PDFFormXObject*  formXObject = pdfWriter.CreateFormXObjectFromJPGFile(L"C:\\test.JPG");
+PDFFormXObject*  formXObject = pdfWriter.CreateFormXObjectFromJPGFile("C:\\test.JPG");
 // Now create a page and place the image in the page
 PDFPage* page = new PDFPage();
 // Set the page dimensions to A4 page

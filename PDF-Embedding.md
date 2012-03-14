@@ -230,6 +230,23 @@ You can also copy direct objects. Use the `CopyDirectObject` method with a `PDFO
 Now. If you need to copy multiple direct objects, and can't call `CopyNewObjectsForDirectObject` after each one, just merge the lists (make sure to truly merge, and not just append) and call to `CopyNewObjectsForDirectObject` with the merged list, when you can.
 
 ---
+You may sometime want to embed a PDF page, but in the process have some objects of the source PDF, replaced by newly created objects. An example for one such application is for creating a PDF which has reduced images resolution, from a source PDF. To do that you need to embed the PDF document in a new PDF, but you would like a method that will allow you to avoid copying some of the content - namely the original hi-res images - an instead wherever the pages use these images, use other images instead.
+
+To do this, use the following method of the Copying Context:
+
+```cpp
+void ReplaceSourceObjects(const ObjectIDTypeToObjectIDTypeMap& inSourceObjectsToNewTargetObjects);
+```
+
+This method accepts an input map of source object ID to a target object ID. Each entry in the map signals an object that should not be copied, and the object in the target PDF to which references to the non-copied object should go.
+It is OK for the following to exist:
+
+1. The target object does not have to exist while the copying happens. It may be a forward declaration.
+2. A single, shared, target object may serve multiple source objects.
+
+You can use this method during any time in the lifetime of the copying context, however note that any object that was already copied, will not be replaced by `ReplaceSourceObjects` if it is being called.
+
+---
 
 In addition to just the embedding options you also get some nice "getters" for extensibility activities:
 
@@ -273,4 +290,3 @@ The copying context gives quite a lot of control of the copying process to satis
 Still, there are some added events that you can use, added to [IDocumentContextExtender](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IDocumentContextExtender.h)). To read more about them check out [[The DocumentContext Object]].
 
 Also, note that each of the PDFWriter methods for embedding pages (either as pages or xobjects) let's you copy individual objects. It's a bit difficult to know which objects you need to copy in advance in most applications, which is why if you think you need such a capability - better use the copying context, which provides you the parser, and individual object copying.
-

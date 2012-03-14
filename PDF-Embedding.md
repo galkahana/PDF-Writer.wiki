@@ -257,6 +257,12 @@ PDFParser* GetSourceDocumentParser();
 This method returns the parser object for the input PDF. The parser object contains the interpreted xref and a list of page IDs (only!). You can use it to retrieve the PDF file objects. The parser is discussed in detail in [[PDF Parsing]].
 
 ```cpp
+IByteReaderWithPosition* GetSourceDocumentStream();
+```
+
+You may want a handle to the source document stream. you can retrieve it using `GetSourceDocumentStream`. This is good for cases where you would like to parse the document while copying it. Specifically it is important for PDF stream reading. for more details see [[PDF Parsing]].
+
+```cpp
 EStatusCodeAndObjectIDType GetCopiedObjectID(ObjectIDType inSourceObjectID);
 ```
 If you want to know which object in the result PDF is the matching object of an original PDF object, use the `GetCopiedObjectID` method. Provide the source PDF object ID, and it will return a pair of Status Code and an Object ID. the Status code is `eSuccess` if the object was copied, and then the 2nd parameter becomes relevant, which will have the object ID.

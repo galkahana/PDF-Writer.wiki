@@ -142,6 +142,7 @@ Parse and return the Page dictionary (no need for casting :) ) for the given pag
 Get a Page dictionary object ID. This is good if you want to match a page index with a page object ID, normally for mapping page indexes to references to this page. This happens. Really. For instance, to get the index of a page referenced by a PDF/VT file DPart structure.
 10. `IByteReader* CreateInputStreamReader(PDFStreamInput* inStream)`
 Good function to use when reading content of streams. Will build an [IByteReader](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IByteReader.h) reader object with filtered reading, so you can just read the bytes till the stream end, and don't have to think about decoding, or limiting the read. Note that my library supports only flate decoding (with all its @#$@ predictors) and Ascii85 for streams to be used like this. For other filters, you're on your own. When done with the stream delete this object - your code owns it.
+Important! in order to read the stream you need to both use this method to create a filtered read, AND move the base stream (the file stream or memory stream) to the position of the beginning of the stream, as provided by the `GetStreamContentStart` method of `PDFInputStream`. When using the parser in the context of a `PDFDocumentCopyingContext` you can get this stream via its 'GetSourceDocumentStream' method.
 11. `void ResetParser()`
 Explicitly reset the parser. Good if you want to reuse for parsing another file.
 
@@ -150,5 +151,4 @@ Explicitly reset the parser. Good if you want to reuse for parsing another file.
 # A Word on PDFs with incremental changes
 
 A main idea in the philosophy of the parser is to refer to the most up-to date object. Hence the methods always have Object ID, and no version. This is largely affected by the current only usage of the parser - to copy pages and objects from a PDF, to a new one...and no one needs the old leftovers. Be aware of this.
-
 

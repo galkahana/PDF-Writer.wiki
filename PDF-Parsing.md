@@ -145,10 +145,103 @@ Good function to use when reading content of streams. Will build an [IByteReader
 Important! in order to read the stream you need to both use this method to create a filtered read, AND move the base stream (the file stream or memory stream) to the position of the beginning of the stream, as provided by the `GetStreamContentStart` method of `PDFInputStream`. When using the parser in the context of a `PDFDocumentCopyingContext` you can get this stream via its 'GetSourceDocumentStream' method.
 11. `void ResetParser()`
 Explicitly reset the parser. Good if you want to reuse for parsing another file.
-
+12. `void SetParserExtender(IPDFParserExtender* inParserExtender)`
+Set an object that implements extensions for the class, see later section for details.
 (There are two other methods...`GetObjectParser` and `StartStateFileParsing`. They are internal).
+
+# Extending the parser
+
+The [IPDFParserExtender](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IPDFParserExtender.h) class allows users to extend the parser capabilities in two areas:
+
+1. Support for more filters. The library supports current Asci85 and Flate filters for stream decoding. 
+2. Support encrypted PDFs.
+
+To add capabilities in these areas implement the interface, and set it on the parser using its `SetParserExtender` method.
+Note that parsers may also be used in the context of embedding PDFs. To set an extender to all copying activities, use the 'SetParserExtender' of the 'DocumentContext' object of the 'PDFWriter' instance that you use.
+
+OK, so how to extend:
+
+## More filters
+
+To support more filters, implement this method of `IPDFParserExtender`:
+
+```cpp
+virtual IByteReader* CreateFilterForStream(IByteReader* inStream,
+                                           PDFName* inFilterName,
+                                           PDFDictionary* inDecodeParams);
+```
+
+The method should return an implementation of `IByteReader` that provides the specific filter decryption. 
+This method accepts 3 parameters:
+
+1. **inStream** - the stream to apply the filter on. You should be using this stream as a source for the new filter stream created with this method.
+2. **inFilterName** - a PDF name object with the filter name
+3. **inDecodeParams** - a PDF dictionary object with the parameters for the filter
+
+If you support the filter, return a new `IByteReader` object that implements this filter, with `inStream` as source (owned!) stream for the filter stream. If you don't support the filter return simply `inStream`.
+
+Important Note!
+a slight inconvenience if you don't also support encryption. you have to implement the following methods, as well:
+
+```cpp
+virtual bool DoesSupportEncryption()
+```
+
+If you don't support encryption, implement it to return false.
+
+```cpp
+virtual IByteReader* CreateDecryptionFilterForStream(IByteReader* inStream)
+```
+
+If you don't support encryption, implement it to return `inStream`.
+
+
+```cpp
+virtual string DecryptString(string inStringToDecrypt)
+```
+
+If you don't support encryption, implement it to return `inStringToDecrypt`.
+
+## Encryption extension
+
+For those of you who really must implement encrypted PDFs support, either for parsing or embedding, the 'IPDFParserExtender' provides the ability to support this. The following methods should be implements:
+
+```cpp	
+virtual bool DoesSupportEncryption();
+```
+
+`DoesSupportEncryption` should return true if the extender supports it.
+
+```cpp
+virtual IByteReader* CreateDecryptionFilterForStream(IByteReader* inStream);
+```
+
+`CreateDecryptionFilterForStream` should return a new instance of a reading stream object for decrypting a stream. If you don't support streams decryption return the input `inStream`.
+
+```cpp
+virtual string DecryptString(string inStringToDecrypt);
+```
+
+`DecryptString` should decrypt an input string, either literal or hex, and return the decrypted string. If you don't support string decryption just return the input `inStringToDecrypt`.
+
+```cpp
+virtual void OnObjectStart(long long inObjectID, long long inGenerationNumber);
+virtual void OnObjectEnd(PDFObject* inObject);
+```
+
+The `OnObjectStart` and `OnObjectEnd` events are provided so that you can tell which indirect object is now being parsed. You normally need the object ID and generation number, provided with `OnObjectStart`, for the decryption of objects. So figured you should tap to these events. keep a good stack object where you add entries for each `OnObjectStart` and remove them in `OnObjectEnd`. From the nature of parsing, it is guaranteed that the calls are nested.
+Note that you should take care not to try and decrypt the content of the **Encrypt** dictionary.
+
+A slight inconvenience here. If you don't implement also new filters for streams, you still have to implement this method:
+
+```cpp
+virtual IByteReader* CreateFilterForStream(IByteReader* inStream,
+                                           PDFName* inFilterName,
+                                           PDFDictionary* inDecodeParams);
+```
+
+If you don't support adding filters to stream support, just return the input stream in `inStream`.
 
 # A Word on PDFs with incremental changes
 
 A main idea in the philosophy of the parser is to refer to the most up-to date object. Hence the methods always have Object ID, and no version. This is largely affected by the current only usage of the parser - to copy pages and objects from a PDF, to a new one...and no one needs the old leftovers. Be aware of this.
-

@@ -13,5 +13,5 @@ The first parameter - BasePath - is a required path for both the location of Tes
 
 # PDFWriterTestPlayground -b BasePath - will run all tests.
 # PDFWriterTestPlayground -b BasePath [-c category1 category2...] - will run specific categories. for example, PDFWriterTestPlayground -b BasePath -c PDF Text, will run the tests that are in PDF and Text categories.
-# PDFWriterTestPlayground [-t test1 test2...] - will run specific tests. for example, PDFWriterTestPlayground -t EmptyPagesPDF, will run just the EmptyPagesPDF test class.
+# PDFWriterTestPlayground -b BasePath [-t test1 test2...] - will run specific tests. for example, PDFWriterTestPlayground -t EmptyPagesPDF, will run just the EmptyPagesPDF test class.
 # you can exclude categories or specific tests by using the -xc and -xt switches. -xt is used in combination with the -c directives to exclude particular tests. use -xc when wanting to run all but particular categories.

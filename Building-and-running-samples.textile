@@ -12,8 +12,8 @@ The library is built into a shared library. It is dependent on Zlib, LibTiff and
 
 h2. Visual Studio users build instructions
 
-If you are a windows user, with Visual Studio 2008, like me, here is what you should do:
-# Download PDFWriterReferencesLibraries1_5.zip and PDFWriter1_5.zip packages from the "Downloads":https://github.com/galkahana/PDF-Writer/downloads page. The packages contain solutions and projects for building the PDFWriter library, PDFWriterTestPlayground and the referenced libraries.
+If you are a windows user, with Visual Studio 2008 or 2010, like me, here is what you should do:
+# Download PDFWriterReferencesLibraries and PDFWriter packages from the "Downloads":https://github.com/galkahana/PDF-Writer/downloads page. The packages contain solutions and projects for building the PDFWriter library, PDFWriterTestPlayground and the referenced libraries.
 # Extract both zips to some folder (same folder). You should see now a root folder with 5 folders, 2 solutions and someotherfiles:
 ## PDFWriter - folder with sources and project for the PDF writer library.
 ## PDFWriterTestPlayground - folder with sources and project for the PDF Writer test application.
@@ -23,6 +23,18 @@ If you are a windows user, with Visual Studio 2008, like me, here is what you sh
 # Open the PDFWriterReferencedLibraries.sln solution file, run build of all environments. This should build LibTiff and Zlib (if you don't need them, because you are integrating with a project that already has them, you don't have to run this build).
 # Open the PDFWriter.sln solution file, run build of all. This should build the library and test application. Now you should be ready. 	
 	
+h2. OSX XCode users build instructions
+
+Anyone with OSX Lion and XCode 4 can use the XCode projects available in the PDFWriter package that may be downloaded from the library the "Downloads":https://github.com/galkahana/PDF-Writer/downloads page.
+
+# Extract the package to a folder. You should see now a root folder with all the PDFWriter materials. the interesting folder for XCode is the one named "XCode". it has the relevant 3 projects for compiling. compile them in the following order:
+## LibTiff.xcodeproj - XCode project for libtiff. as a matter of fact it's the only referenced library required by the PDFWriter project, as FreeType and ZLib are available as part of the Lion OSX infrastructure. cool :)
+## PDFWriter.xcodeproj - XCode project for the PDFWriter itself. creates a static lib of it.
+## PDFWriterTestPlayground.xcodeproject - for testing and verifying that build works. creates a console app that runs tests on the PDFWriter. don't have to compile it if you are just using the lib.
+
+Should be ready now.
+
+
 h2. Build insturctions for others
 
 Well. I don't really know. I could use help here. Here are some pointers:

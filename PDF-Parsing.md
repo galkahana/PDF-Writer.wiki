@@ -52,6 +52,8 @@ The returned objects from any of the Parsing methods may be one of the following
 Most objects here that have a single value contained return it via `GetValue` function. For the array, stream and dictionary consult the headers (or usage sample). It should be simple to use.
 All objects derive from [PDFObject](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFObject.h), which provides a `GetType` function returning [EPDFObjectType](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFObject.h) enumerator letting you know the type of the object.
 
+See below on *Parsing Helpers* for some classes that can assist in retrieving values from the parsed objects.  
+
 # PDFObjectCastPtr
 
 When using the parser methods to retrieve objects, and expecting specific objects (like in the case of a page...when you know you should be getting a dictionary) consider using a useful Smart Pointer called [PDFObjectCastPtr](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFObjectCast.h). For example:
@@ -148,6 +150,50 @@ Explicitly reset the parser. Good if you want to reuse for parsing another file.
 12. `void SetParserExtender(IPDFParserExtender* inParserExtender)`
 Set an object that implements extensions for the class, see later section for details.
 (There are two other methods...`GetObjectParser` and `StartStateFileParsing`. They are internal).
+
+# Parsing Helpers
+
+There are two helper classes to assist in retrieving values from parsed objects. One for retrieving page related values, and the other for retrieving primitives (number, string) values from the parsed objects.
+
+## Getting Primitive Values
+
+sometimes you don't want to start digging into a parsed object type in order to get its numeral value, casting when necessary according to its actual type. You can use the [ParsedPrimitiveHelper](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/ParsedPrimitiveHelper.h) class in order to avoid this necessity.
+
+For example:
+
+```cpp
+PDFObject* myPDFObject; 
+
+double aDoubleValue = ParsedPrimitiveHelper(myPDFObject).GetAsDouble();
+long long aLongLongValue= ParsedPrimitiveHelper(myPDFObject).GetAsInteger();
+
+```
+
+The code shows how to use [ParsedPrimitiveHelper](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/ParsedPrimitiveHelper.h) class in order to quickly retrieve Double or Integer values using `GetAsDouble` and `GetAsInteger` methods. You can also use it to determine whether the object represents a number by using the `IsNumber` method, or get the text of the object as string, by calling `ToString`.
+
+## Getting Page values
+
+To easily retrieve the boxes values from a page you can use the higher level [PDFPageInput](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFPageInput.h) class. You can use this class directly on the return value from `ParsePage` method of the [PDFParser](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFParser.h) class.  
+
+For instance consider the following:
+
+```cpp
+PDFPageInput pageInput(myParser,myParser->ParsePage(0));
+
+PDFRectangle mediaBox =  pageInput.GetMediaBox();
+```
+
+The example creates a `PDFPageInput` wrapper for the first page (index 0). Then it gets its media box.
+
+PDFPageInput has these methods:
+
+1.  `GetMediaBox` - retrieves the page media box.
+2.  `GetCropBox` - retrieves the page crop box. Default is media box, in case one is not defined.
+3.  `GetTrimBox` - retrieves the page trim box. Default is crop box, in case one is not defined.
+4.  `GetBleedBox` - retrieves the page bleed box. Default is crop box, in case one is not defined.
+5.  `GetArtBox` - retrieves the page art box. Default is crop box, in case one is not defined.
+
+all methods look for inherited values from the PDF page tree in case there's no direct definition on the page object, so you should always get the actual box for the page.
 
 # Extending the parser
 

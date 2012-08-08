@@ -168,6 +168,29 @@ Something to notice about using this function, is that it is very good for embed
 
 For a complete code example go to - [PDF Merging Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/MergePDFPages.cpp)
 
+## Merging helper class
+
+A helper class exists for merging pages into target pages. Sometimes it may be useful to preferring its usage over regular PDFWriter methods. It is [PDFPageMergingHelper](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFPageMergingHelper.h)
+
+It has 3 method overloads for a function called `MergePageContent` as follows:
+
+```cpp
+EStatusCode MergePageContent(PDFWriter* inWriter,const string& inPDFFilePath,unsigned long inPageIndex);
+EStatusCode MergePageContent(PDFWriter* inWriter,IByteReaderWithPosition* inPDFStream,unsigned long inPageIndex);
+EStatusCode MergePageContent(PDFDocumentCopyingContext* inCopyingContext,unsigned long inPageIndex); 
+```
+
+Each of these methods can merge page content in to the target page, with 3 different options for sources.
+To use it just wrap the target page and call the methods, like this:
+
+```cpp
+PDFPage* myPage;
+
+PDFPageMergingHelper(myPage).MergePageContent(pdfWriter,"c:\\mySourceFile.pdf",0);
+```
+
+The code example will merge the first page of mySourceFile.pdf into `myPage`.
+
 # Using copying context
 
 In addition to using either of the three methods you can copy pages and objects from a PDF in an alternative method. You can create a "Copying Context" and then use it for copying one page as a time, as form xobject or a page. It also allows you to inject page content directly and copy miscellaneous PDF objects. A more complex method, the copying context path allows you more sophisticated copying, and to actually copy from multiple PDFs, in an interleaved fashion - by creating multiple contexts, and using them together.

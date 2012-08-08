@@ -199,7 +199,7 @@ all methods look for inherited values from the PDF page tree in case there's no 
 
 The [IPDFParserExtender](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IPDFParserExtender.h) class allows users to extend the parser capabilities in two areas:
 
-1. Support for more filters. The library supports current Asci85 and Flate filters for stream decoding. 
+1. Support for more filters. The library supports currently Asci85, DCT and Flate filters for stream decoding. 
 2. Support encrypted PDFs.
 
 To add capabilities in these areas implement the interface, and set it on the parser using its `SetParserExtender` method.
@@ -209,6 +209,7 @@ OK, so how to extend:
 
 ## More filters
 
+Out of the box, the parser supports Flate decoding, Ascii85 decoding and DCT decoding.  
 To support more filters, implement this method of `IPDFParserExtender`:
 
 ```cpp

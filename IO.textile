@@ -28,7 +28,9 @@ There are currently 7 implementations of IByteReader:
 # "InputStringBufferStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputStringBufferStream.h reads input from a string buffer.
 # "InputByteArrayStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputByteArrayStream.h reads from a C string (char array with a set length)
 # "InputBufferedStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputStringBufferStream.h reads input from another stream (passed to the constructor as a pointer) using buffers. It is normally good to use this stream on a file stream.
-# "InputFlateDecodeStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputFlateDecodeStream.h reads input from another stream, encoded in Flate encoding, and decodes on the fly.
+# "InputFlateDecodeStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputFlateDecodeStream.h reads input from another stream, encoded in Flate encoding (zip), and decodes on the fly.
+# "InputDCTDecodeStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputDCTDecodeStream.h reads input from another stream, encoded in DCT encoding (JPG), and decodes on the fly.
+# "InputAscii85DecodeStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputAscii85DecodeStream.h reads input from another stream, encoded in Ascii 85 encoding, and decodes on the fly.
 # "InputLimitedStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputLimitedStream.h, for reading subset of another stream. user provides a stream and a certain position limit, and InputLimitedStream uses the limit as EOF mark.
 # "InputStreamSkipperStream":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/InputStreamSkipperStream.h, implements some IByteReaderWithPosition activities for streams that only implement IByteReader. This is useful when a stream does not have a "current position" functionality. implementation simply reads how many bytes were read. simple positioning by skipping "to" or "by" are also possible.
  

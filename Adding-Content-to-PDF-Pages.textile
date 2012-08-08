@@ -59,4 +59,9 @@ pdfWriter.EndPageContentContext(contentContext);
 
 For a complete code sample of creating simple content for a page, check "SimpleContentPageTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/SimpleContentPageTest.cpp
 
+Note that advanced users can inject code directly to the content context. Use the @WriteFreeCode@ method (2 overloads) of "AbstractContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h :
+
+bc. void WriteFreeCode(const string& inFreeCode);
+void WriteFreeCode(IByteReader* inFreeCodeSource);
+
 An interesting part of adding content to a page is adding text. Look in [[Text support]] for more information on text placement.

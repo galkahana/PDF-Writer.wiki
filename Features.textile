@@ -7,6 +7,7 @@ The main library features are listed here:
 ## *JPG Images support details*- support of JPG Images is through the native DCT decoder.  see [[JPG Images Support]].
 ## *TIFF Image support details* - support of TIFF Images is through encoding/decoding with the assistance of LibTiff. see [[TIFF Images Support]].
 # *PDF Document embedding* - You can use existing PDFs pages. You can either append them as pages to the PDF, or use them as parts to include in the graphics of a newly created page. see [[PDF Embedding]] for details.
+# *Modification* - you can modify existing PDFs. This is carried out in a similar manner to writing new PDFs. You simply have additional methods for modifying the PDF file. red about it in [[Modification]].
 # *Text* - It is possible to display text using the library. supported font types are TrueType, OpenType and Type 1. see [[Text Support]].
 # *Unicode* - All strings that the library uses are in UTF8. It uses (and you can use it too) a class named UnicodeString to move between unicode encodings. check here - [[Unicode and UnicodeString class]] for info.
 # *Links* - A basic capability for attaching links to text and graphics is provided by the library. see [[Links]].

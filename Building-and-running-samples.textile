@@ -2,13 +2,13 @@ This page includes build instructions for the library.
 
 h1. Building and Using
 
-The library source code should be built with a C++ compiler [dah].  I tried it only with Visual Studio so far.  There are no special compiler flags to include, so just compile all sources. For Visual Studio users I created solution/projects for compiling both the library, and the test application - PDFWriterTestPlayground.
+The library source code should be built with a C++ compiler [dah].  I tried it with Windows Visual Studio and Mac XCode.  There are no special compiler flags to include, so just compile all sources. For Visual Studio and XCode users I created solution/projects for compiling both the library, and the test application - PDFWriterTestPlayground.
 
 The library is dependent on "Zlib":http://www.zlib.net/, "LibTiff":http://www.libtiff.org/ and "FreeType":http://freetype.sourceforge.net/. This means that you should compile them too, before using the PDF library in a linked context. FreeType download comes with multiple build environments, including solution/project files for Visual Studio. So it should be fairly easy to build. As for Zlib and LibTiff, they are too quite trivial, however since they don't come with a VisualStudio project I created solution/projects to compile them too.
 
 h1. What you need for integrating the library
 
-The library is built into a shared library. It is dependent on Zlib, LibTiff and FreeType, so when running you should have them available. So - Have the 4 dlls/shared libraries, and you are ready.
+The library is built into a shared library. It is dependent on Zlib, LibTiff and FreeType, so when linking against the library you should also have them available. So - Have the 4 dlls/shared libraries, and you are ready.
 
 h2. Visual Studio users build instructions
 
@@ -19,7 +19,7 @@ If you are a windows user, with Visual Studio 2008 or 2010, like me, here is wha
 ## PDFWriterTestPlayground - folder with sources and project for the PDF Writer test application.
 ## FreeType - folder with includes and binaries for free type. Binaries came from compiling the FreeType download VisualStudio project.
 ## LibTiff - folder with relevant sources and project for compiling LibTiff.
-## Zlib - folde with relevant sources and projec t for compiling Zlib.
+## Zlib - folder with relevant sources and projec t for compiling Zlib.
 # Open the PDFWriterReferencedLibraries.sln solution file, run build of all environments. This should build LibTiff and Zlib (if you don't need them, because you are integrating with a project that already has them, you don't have to run this build).
 # Open the PDFWriter.sln solution file, run build of all. This should build the library and test application. Now you should be ready. 	
 	

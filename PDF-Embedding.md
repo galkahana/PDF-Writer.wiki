@@ -211,6 +211,12 @@ EStatusCode MergePDFPageToPage(PDFPage* inTargetPage,unsigned long inSourcePageI
 
 The 'MergePDFPageToPage' merges a source page content to a target page in the written PDF.
 
+```cpp
+EStatusCode MergePDFPageToFormXObject(PDFFormXObject* inTargetFormXObject,unsigned long inSourcePageIndex);
+```
+
+The 'MergePDFPageToFormXObject' merges a source page content to a target form xobject in the written PDF. This is very useful for merging page content with other drawing commands in order to place it in multiple positions in the end result PDF.
+
 
 ```cpp
 EStatusCodeAndObjectIDType CopyObject(ObjectIDType inSourceObjectID);

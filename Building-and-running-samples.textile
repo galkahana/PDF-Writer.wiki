@@ -4,15 +4,15 @@ h1. Building and Using
 
 The library source code should be built with a C++ compiler [dah].  I tried it with Windows Visual Studio and Mac XCode.  There are no special compiler flags to include, so just compile all sources. For Visual Studio and XCode users I created solution/projects for compiling both the library, and the test application - PDFWriterTestPlayground.
 
-The library is dependent on "Zlib":http://www.zlib.net/, "LibTiff":http://www.libtiff.org/ and "FreeType":http://freetype.sourceforge.net/. This means that you should compile them too, before using the PDF library in a linked context. FreeType download comes with multiple build environments, including solution/project files for Visual Studio. So it should be fairly easy to build. As for Zlib and LibTiff, they are too quite trivial, however since they don't come with a VisualStudio project I created solution/projects to compile them too.
+The library is dependent on "Zlib":http://www.zlib.net/, "LibTiff":http://www.libtiff.org/, "LibJpeg":http://www.ijg.org/ and "FreeType":http://freetype.sourceforge.net/. This means that you should compile them too, before using the PDF library in a linked context. FreeType download comes with multiple build environments, including solution/project files for Visual Studio. So it should be fairly easy to build. As for Zlib, LibJpeg and LibTiff, they are too quite trivial, however since they don't come with a VisualStudio project I created solution/projects to compile them too. For Xcode compilation i relied more on the libraries ready materials, it being more simple to use.
 
 h1. What you need for integrating the library
 
-The library is built into a shared library. It is dependent on Zlib, LibTiff and FreeType, so when linking against the library you should also have them available. So - Have the 4 dlls/shared libraries, and you are ready.
+The library is built into a shared library. It is dependent on Zlib, LibTiff, LibJpeg and FreeType, so when linking against the library you should also have them available. So - Have the 5 dlls/shared libraries, and you are ready.
 
 h2. Visual Studio users build instructions
 
-If you are a windows user, with Visual Studio 2008 or 2010, like me, here is what you should do:
+If you are a windows user, with Visual Studio 2010, like me, here is what you should do:
 # Download PDFWriterReferencesLibraries and PDFWriter packages from the "Downloads":https://github.com/galkahana/PDF-Writer/downloads page. The packages contain solutions and projects for building the PDFWriter library, PDFWriterTestPlayground and the referenced libraries.
 # Extract both zips to some folder (same folder). You should see now a root folder with 5 folders, 2 solutions and someotherfiles:
 ## PDFWriter - folder with sources and project for the PDF writer library.
@@ -20,17 +20,24 @@ If you are a windows user, with Visual Studio 2008 or 2010, like me, here is wha
 ## FreeType - folder with includes and binaries for free type. Binaries came from compiling the FreeType download VisualStudio project.
 ## LibTiff - folder with relevant sources and project for compiling LibTiff.
 ## Zlib - folder with relevant sources and projec t for compiling Zlib.
-# Open the PDFWriterReferencedLibraries.sln solution file, run build of all environments. This should build LibTiff and Zlib (if you don't need them, because you are integrating with a project that already has them, you don't have to run this build).
+## LibJpeg - foler with relevant sources and project for compiling LibJpeg.
+# Open the PDFWriterReferencedLibraries.sln solution file, run build of all environments. This should build LibTiff, LibJpeg and Zlib (if you don't need them, because you are integrating with a project that already has them, you don't have to run this build).
 # Open the PDFWriter.sln solution file, run build of all. This should build the library and test application. Now you should be ready. 	
 	
 h2. OSX XCode users build instructions
 
-Anyone with OSX Lion and XCode 4 can use the XCode projects available in the PDFWriter package that may be downloaded from the library the "Downloads":https://github.com/galkahana/PDF-Writer/downloads page.
+Anyone with OSX Lion or OSX Mountain Lion and XCode 4 can use the XCode projects available in the PDFWriter package that may be downloaded from the library the "Downloads":https://github.com/galkahana/PDF-Writer/downloads page.
 
 # Extract the package to a folder. You should see now a root folder with all the PDFWriter materials. the interesting folder for XCode is the one named "XCode". it has the relevant 3 projects for compiling. compile them in the following order:
-## LibTiff.xcodeproj - XCode project for libtiff. as a matter of fact it's the only referenced library required by the PDFWriter project, as FreeType and ZLib are available as part of the Lion OSX infrastructure. cool :)
+## LibTiff.xcodeproj - XCode project for LibTiff. 
 ## PDFWriter.xcodeproj - XCode project for the PDFWriter itself. creates a static lib of it.
 ## PDFWriterTestPlayground.xcodeproject - for testing and verifying that build works. creates a console app that runs tests on the PDFWriter. don't have to compile it if you are just using the lib.
+
+In addition to to compiling the 3 libs you should also have Zlib, LibJpeg and FreeType in order to be able to link to the library. Well, if you are using PDFWriterTestPlayground you should already have them to compile it.
+
+Zlib is available with Lion and Mountain Lion. So just take it from the OS
+FreeType is available with Lion, but not with Mountain Lion. You can download the FreeType project and use it to compile the required library files. do it from "FreeType":http://freetype.sourceforge.net/
+LibJpeg, similarly, should be download from the "LibJpeg":http://www.ijg.org/ site and it has simple makefiles to produce the required lib.
 
 Should be ready now.
 

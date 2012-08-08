@@ -3,7 +3,7 @@ Adding pages to the PDF file is easy.
 You start by creating an instance of the "PDFPage":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFPage.h class:
 @PDFPage* page = new PDFPage();@
 
-you should then set its media box with the *SetMediaBox* method. the following example set the media box to A4:
+you should then set its media box with the @SetMediaBox@ method. the following example set the media box to A4:
 @page->SetMediaBox(PDFRectangle(0,0,595,842));@
 
 Then use either *WritePage* method or *WritePageAndRelease* of the pdfWriter object:
@@ -22,6 +22,9 @@ page->SetMediaBox(PDFRectangle(0,0,595,842));
 pdfWriter.WritePage(page);
 delete page;
 pdfWriter.EndPDF();
+
+Note that a PDF Page has more boxes definition than just a Media Box.  
+PDF defines a Crop Box, a Bleed Box, A Trim Box and an Art Box. you can set these boxes up by using @SetCropBox@, @SetBleedBox@, @SetTrimBox@ and @SetArtBox@ respectively.
 
 For a complete code example of how to create pages, check "EmptyPagesTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/EmptyPagesPDF.cpp
 

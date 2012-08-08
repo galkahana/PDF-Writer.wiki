@@ -143,11 +143,13 @@ Parse and return the Page dictionary (no need for casting :) ) for the given pag
 9. `ObjectIDType GetPageObjectID(unsigned long inPageIndex)`
 Get a Page dictionary object ID. This is good if you want to match a page index with a page object ID, normally for mapping page indexes to references to this page. This happens. Really. For instance, to get the index of a page referenced by a PDF/VT file DPart structure.
 10. `IByteReader* CreateInputStreamReader(PDFStreamInput* inStream)`
-Good function to use when reading content of streams. Will build an [IByteReader](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IByteReader.h) reader object with filtered reading, so you can just read the bytes till the stream end, and don't have to think about decoding, or limiting the read. Note that my library supports only flate decoding (with all its @#$@ predictors) and Ascii85 for streams to be used like this. For other filters, you're on your own. When done with the stream delete this object - your code owns it.
-Important! in order to read the stream you need to both use this method to create a filtered read, AND move the base stream (the file stream or memory stream) to the position of the beginning of the stream, as provided by the `GetStreamContentStart` method of `PDFInputStream`. When using the parser in the context of a `PDFDocumentCopyingContext` you can get this stream via its 'GetSourceDocumentStream' method.
-11. `void ResetParser()`
+Good function to use when reading content of streams. Will build an [IByteReader](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IByteReader.h) reader object with filtered reading, so you can just read the bytes till the stream end, and don't have to think about decoding, or limiting the read. Note that my library supports flate(with all its @#$@ predictors), Ascii85 and DCT decoding for streams to be used like this. For other filters, you're on your own (you can extend the library to support more, see below). When done with the stream delete this object - your code owns it.
+Important! in order to read the stream you need to both use this method to create a filtered read, AND move the base stream (the file stream or memory stream) to the position of the beginning of the stream, as provided by the `GetStreamContentStart` method of `PDFInputStream`. When using the parser in the context of a `PDFDocumentCopyingContext` you can get this stream via its 'GetSourceDocumentStream' method. This is done because you may not necessarily want to read the stream now. If you do want to prefer using the next method - `StartReadingFromStream`.
+11. `IByteReader* StartReadingFromStream(PDFStreamInput* inStream)`
+This method is similar to `CreateInputStreamReader`, however it does also position the stream position for reading. This is very good in case you want to create a stream reader and start reading write after it.
+12. `void ResetParser()`
 Explicitly reset the parser. Good if you want to reuse for parsing another file.
-12. `void SetParserExtender(IPDFParserExtender* inParserExtender)`
+13. `void SetParserExtender(IPDFParserExtender* inParserExtender)`
 Set an object that implements extensions for the class, see later section for details.
 (There are two other methods...`GetObjectParser` and `StartStateFileParsing`. They are internal).
 

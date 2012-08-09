@@ -73,6 +73,11 @@ The two overloads of *StartNewIndirectObject* starts the writing of an object by
 
 *EndIndirectObject* is used for finishing an object write, by placing the "endobj" keyword.
 
+For scenarios where modification is used (through @ModifyPDF@ method of @PDFWriter@ class), it is also possibly to manipulate the modified document objects. If you want to update an existing object use this method to start the object instead of @StartNewIndirectObject@:
+@void StartModifiedIndirectObject(ObjectIDType inObjectID)@
+
+when done wiht the object use *EndIndirectObject* as is the case for new objects.
+
 h1. Streams objects writing
 
 The following methods are used for writing PDF Stream objects

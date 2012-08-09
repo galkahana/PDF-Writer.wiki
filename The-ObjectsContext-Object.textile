@@ -16,7 +16,8 @@ use *EndFreeContext* to mark for the library that you are finished with writing 
 h1. Object registry
 
 The "IndirectObjectsReferenceRegistry":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IndirectObjectsReferenceRegistry.h object can be retrieved via the @GetInDirectObjectsRegistry@ method of the ObjectsContext. The object manages the usage of PDF Indirect object IDs in the PDF file. it is the object that if finally used for creating the Xref table. It is very useful if you want to allocate a free object ID to be used in the create of a new object, when extending the library (supported objects do such allocation automatically and don't require the user to allocate the ID for them).
-To allocate a new Id use the AllocateNewObjectID method of the IndirectObjectsReferenceRegistry object.
+To allocate a new Id use the @AllocateNewObjectID@ method of the IndirectObjectsReferenceRegistry object.
+In PDF file modification scenarios you can use the @DeleteObject@ method in order to delete an object from the modified PDF model.
 
 h1. Objects writing
 

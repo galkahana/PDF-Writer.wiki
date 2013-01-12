@@ -37,7 +37,7 @@ In addition to to compiling the 3 libs you should also have Zlib, LibJpeg and Fr
 
 Zlib is available with Lion and Mountain Lion. So just take it from the OS
 FreeType is available with Lion, but not with Mountain Lion. You can download the FreeType project and use it to compile the required library files. do it from "FreeType":http://freetype.sourceforge.net/
-LibJpeg, similarly, should be download from the "LibJpeg":http://www.ijg.org/ site and it has simple makefiles to produce the required lib.
+LibJpeg, similarly, should be download from the "LibJpeg":http://www.ijg.org/ site and it has simple makefiles to produce the required lib. (In addition i did build xcode projects for freetype and libjpeg. you can use them too).
 
 Should be ready now.
 
@@ -49,8 +49,8 @@ I wrote a post about how to compile and use the library for the iPhone and iPad 
 h2. Build insturctions for others
 
 Well. I don't really know. I could use help here. Here are some pointers:
-# All the PDFWriter sources are in PDFWriter folder (you can get it by downloading the git project or from the Downloads section). If you want to compile also the test running applications, to verify that all is well, you need to turn to PDFWriterTestPlaygdound folder. To compile it you will also need includes of Zlib, LibTiff and FreeType. make sure they are available. 
-# The library is dependent on the dlls/shared libraries of Zlib, LibTiff and FreeType. When linking - make sure they are available.
+# All the PDFWriter sources are in PDFWriter folder (you can get it by downloading the git project or from the Downloads section). If you want to compile also the test running applications, to verify that all is well, you need to turn to PDFWriterTestPlaygdound folder. To compile it you will also need includes of Zlib, LibTiff, LibJpeg and FreeType. make sure they are available. 
+# The library is dependent on the dlls/shared libraries of Zlib, LibTiff, LibJpeg and FreeType. When linking - make sure they are available.
 # The library should support well both 32 bit and 64 bit environments. It's using standard C++ libraries.
 
 h2. Running PDFWriterTestPlayground with sample files

@@ -2,7 +2,7 @@ This page includes build instructions for the library.
 
 h1. Building and Using
 
-The library source code should be built with a C++ compiler [dah].  I tried it with Windows Visual Studio and Mac XCode.  There are no special compiler flags to include, so just compile all sources. For Visual Studio and XCode users I created solution/projects for compiling both the library, and the test application - PDFWriterTestPlayground.
+The library source code should be built with a C++ compiler [dah].  I tried it with Windows Visual Studio and Mac XCode, for regular OSX applications as well as iOS (iPhones, iPads).  There are no special compiler flags to include, so just compile all sources. For Visual Studio and XCode users I created solution/projects for compiling both the library, and the test application - PDFWriterTestPlayground.
 
 The library is dependent on "Zlib":http://www.zlib.net/, "LibTiff":http://www.libtiff.org/, "LibJpeg":http://www.ijg.org/ and "FreeType":http://freetype.sourceforge.net/. This means that you should compile them too, before using the PDF library in a linked context. FreeType download comes with multiple build environments, including solution/project files for Visual Studio. So it should be fairly easy to build. As for Zlib, LibJpeg and LibTiff, they are too quite trivial, however since they don't come with a VisualStudio project I created solution/projects to compile them too. For Xcode compilation i relied more on the libraries ready materials, it being more simple to use.
 
@@ -41,6 +41,10 @@ LibJpeg, similarly, should be download from the "LibJpeg":http://www.ijg.org/ si
 
 Should be ready now.
 
+h2. iOS
+
+I wrote a post about how to compile and use the library for the iPhone and iPad environments. you can read it "here":http://pdfhummus.com/how-to-build-iphone-apps-that-use-pdfhummus
+ 
 
 h2. Build insturctions for others
 

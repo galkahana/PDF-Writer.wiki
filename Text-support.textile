@@ -5,6 +5,8 @@ The main features for the library text support are:
 ## TrueType (TTF).
 ## Open Type CFF (OTF), including CID.
 ## Type 1 (PFB/PFM). non CID. Multi master fonts are also not supported
+## DFont. Mac resource packages.
+## True type containers (TTC). 
 # All PDF operators for text may be used
 # Unicode text (UTF-8 encoded) may be placed using PDF text operators, and the library will take care of encoding.
 # When Unicode is not sufficient (or ligatures are involved) it is possible to instruct the library to place glyphs using their index.

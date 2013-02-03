@@ -25,7 +25,7 @@ and did i mention it's free?
 Now for Some technical details:
 * The project is licensed under Apache 2.0. for more information go to [[Licensing]]
 * The programming language is C++. 
-* I'm using Windows Visual Studio 2010 and Mac OSX XCode 4 to compile it.
+* I'm using Windows Visual Studio 2010 and Mac OSX XCode 4 to compile it (including iOS for you mobilers).
 * Having said that it should theoretically be cross platform, in that i'm using standard libraries and adhering to platform memory handling differences. 
 * The library is thread safe, in that you can use multiple instances of it to generate multiple files. 
 

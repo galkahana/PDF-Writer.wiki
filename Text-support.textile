@@ -153,10 +153,10 @@ h2. Font Setting
 @void Tf(PDFUsedFont* inFontReference,double inFontSize)@ should be used to set the current font for following text operators. It slightly resembles the PDF @Tf@ operator, in that it receives a font reference and a font size. And indeed - sometime an actual @Tf@ operator will be emitted...only not immediately. First i want to see that you are actually placing text :).
 To acquire a @PDFUsedFont@ object call the @PDFWriter@ class @GetFontForFile@ method:
 
-bc. PDFUsedFont* GetFontForFile(const wstring& inFontFilePath)
-PDFUsedFont* GetFontForFile(const wstring& inFontFilePath,const wstring& inAdditionalMeticsFilePath)
+bc. PDFUsedFont* GetFontForFile(const wstring& inFontFilePath, long inFontIndex=0)
+PDFUsedFont* GetFontForFile(const wstring& inFontFilePath,const wstring& inAdditionalMeticsFilePath, long inFontIndex=0)
 
-The two overloads are used for acquiring a @PDFUsedFont@ object for a given file path to a font. The 2nd overload allows you to insert an extra metrics file - this is fitting for Type1 usage scenarios, when an extra ".pfm" file is involved.
+The two overloads are used for acquiring a @PDFUsedFont@ object for a given file path to a font. The 2nd overload allows you to insert an extra metrics file - this is fitting for Type1 usage scenarios, when an extra ".pfm" file is involved. Both versions have an optional parameter that indicates a font index in the font file. This is important for font package files (such as DFont and TTC font files) and allows you to choose the specific font that you want to use. If not provided, the font at index 0 will be used.
 
 h1. Extensibility
 

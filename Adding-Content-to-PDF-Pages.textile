@@ -64,4 +64,9 @@ Note that advanced users can inject code directly to the content context. Use th
 bc. void WriteFreeCode(const string& inFreeCode);
 void WriteFreeCode(IByteReader* inFreeCodeSource);
 
+Another extensibility option for "AbstractContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h is to listen to its "q" and "Q" pairs. "q" is used for saving the graphic state, and "Q" to restore it. You may wish to track calls to them in order to implement your graphic state management in case you are implementing complex graphic features (I use it for font support). In this case you want to check out the "IContentContextListener":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IContentContextListener.h interface, which provides events on both. You should implement it in your class, and then add/remove it from the "AbstractContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h object using:
+
+bc. void AddContentContextListener(IContentContextListener* inExtender);
+void RemoveContentContextListener(IContentContextListener* inExtender);
+
 An interesting part of adding content to a page is adding text. Look in [[Text support]] for more information on text placement.

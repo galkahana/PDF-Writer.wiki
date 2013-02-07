@@ -48,7 +48,7 @@ The library is built into a library. It is dependent on Zlib, LibTiff, LibJpeg a
 h2. Visual Studio users build instructions
 
 If you are a windows user, with Visual Studio 2010, like me, here is what you should do:
-# Download PDFWriterReferencesLibraries and PDFWriter packages from the "Downloads":https://github.com/galkahana/PDF-Writer/downloads page. The packages contain solutions and projects for building the PDFWriter library, PDFWriterTestPlayground and the referenced libraries.
+# Download PDFWriterReferencesLibraries and PDFWriter packages from the "Downloads":https://www.box.com/s/uqipd06nrawk2vjw2knb page. The packages contain solutions and projects for building the PDFWriter library, PDFWriterTestPlayground and the referenced libraries.
 # Extract both zips to some folder (same folder). You should see now a root folder with 5 folders, 2 solutions and someotherfiles:
 ## PDFWriter - folder with sources and project for the PDF writer library.
 ## PDFWriterTestPlayground - folder with sources and project for the PDF Writer test application.
@@ -61,7 +61,7 @@ If you are a windows user, with Visual Studio 2010, like me, here is what you sh
 	
 h2. OSX XCode users build instructions
 
-Anyone with OSX Lion or OSX Mountain Lion and XCode 4 can use the XCode projects available in the PDFWriter package that may be downloaded from the library the "Downloads":https://github.com/galkahana/PDF-Writer/downloads page.
+Anyone with OSX Lion or OSX Mountain Lion and XCode 4 can use the XCode projects available in the PDFWriter package that may be downloaded from the library the "Downloads":https://www.box.com/s/uqipd06nrawk2vjw2knb page.
 
 # Extract the package to a folder. You should see now a root folder with all the PDFWriter materials. the interesting folder for XCode is the one named "XCode". it has the relevant 3 projects for compiling. compile them in the following order:
 ## LibTiff.xcodeproj - XCode project for LibTiff. 
@@ -91,4 +91,4 @@ Well. I don't really know. I could use help here. Here are some pointers:
 h2. Running PDFWriterTestPlayground with sample files
 
 The PDFWriterTestPlayground is a test application for the library. i'm not doing the best unit-testing there, but it's quite decent for my purposes. anyways. for running instructions you can go to [[PDFWriterTestPlayground Project]].
-The test application uses some test materials. mainly images and fonts. you can download them from the dowonload page (TestMaterials.zip) "here":https://github.com/galkahana/PDF-Writer/downloads
+The test application uses some test materials. mainly images and fonts. you can download them from the dowonload page (PDFWriterFull2_6.zip or PDFWriterForCMake2_6.zip) "here":https://www.box.com/s/uqipd06nrawk2vjw2knb

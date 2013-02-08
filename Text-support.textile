@@ -49,7 +49,8 @@ if you know PDF this code should make a lot of sense (note though that for Tj yo
 Note that beginning @BT@ and ending @ET@ calls. they mark the boundaries of text segments. in PDF you have to place them. just because. don't ask. The call to @k(0,0,0,1)@ sets the text color to a CMYK black. The @Tf(fontK,30)@ call sets the current font to the font object we created and sizes it to 30 points. 
 Now comes @Tm(1,0,0,1,78.4252,400.8997)@ which is a very elaborate way of saying to set the text position to 78.4252,400.8997 coordinate. you can use the rest of the matrix to rotate, scale etc.
 Then the one command we all got here for - @Tj("Hello World!")@ - will show the text "Hello World!" in the designated position.
-so in other words, what we did was to place the string "Hello World!" in 78.4252,400.8997 using the font Brush Script Standard in black at the size of 30 points.
+so in other words, what we did was to place the string "Hello World!" in 78.4252,400.8997 using the font Brush Script Standard in black at the size of 30 points.    
+Note that the text is provided in UTF-8 encoding. This means that Latin characters normally go with no special encoding. Other languages characters need to be normally encoded. You can either do it with your own encoding system, or use the library helper class. Read about it here - [[Unicode and UnicodeString class]].
 
 That's pretty much it. for the sake of completion let's also close this PDF:
 

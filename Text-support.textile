@@ -8,7 +8,7 @@ The main features for the library text support are:
 ## DFont. Mac resource packages.
 ## True type containers (TTC). 
 # All PDF operators for text may be used
-# Unicode text (UTF-8 encoded) may be placed using PDF text operators, and the library will take care of encoding.
+# Multi-language, Unicode text (UTF-8 encoded) may be placed using PDF text operators, and the library will take care of encoding.
 # When Unicode is not sufficient (or ligatures are involved) it is possible to instruct the library to place glyphs using their index.
 # Text may be copied and pasted to other applications. Those who know PDF know what I'm taking about.
 

@@ -6,7 +6,7 @@ The library uses strings for various reasons, among which are:
 - Logging and tracing
 
 In each of these cases (and any others i fail to mention) the input is either an `std string` object or a plain `char` pointer. Any of these are to be encoded in UTF8.
-This is rather native for Unix or Mac OSX, however some others, including Windows require wide character usage and UTF16 encoding. Well, due to this really silly thing with Mac OSX choosing to have wide character as 4 bytes, where the rest of the world uses 2 bytes...i had to avoid using it, and go for this UTF8 method.
+This is rather native for Unix or Mac OSX, however some others, including Windows require wide character usage and UTF16 encoding. Well, the wide char for mac and unix is 4 bytes, so i can't use it, due to the difference - for this is had to go with the UTF8 method.
 
 Two points about that:
 

@@ -78,7 +78,7 @@ Should be ready now.
 
 h2. iOS
 
-I wrote a post about how to compile and use the library for the iPhone and iPad environments. you can read it "here":http://pdfhummus.com/how-to-build-iphone-apps-that-use-pdfhummus
+I wrote a post about how to compile and use the library for the iPhone and iPad environments. you can read it "here":http://pdfhummus.com/post/45501609236/how-to-build-iphone-apps-that-use-pdfhummus
  
 
 h2. Build insturctions for others

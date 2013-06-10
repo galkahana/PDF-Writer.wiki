@@ -126,3 +126,73 @@ When merging PDF Pages content to a target page, then after a particular source 
 							DocumentContext* inPDFWriterDocumentContext,
 							PDFDocumentHandler* inPDFDocumentHandler)@
 When embedding PDF Pages, fired when the PDF copying (pages or forms) is complete.
+
+
+h1. Writing Tasks
+
+During the writing of a certain page or form you might want need to write other objects. Normally they would be objects that are referenced by this page, such as images, external graphic states or whatnot. It is then very useful to create one-time tasks that will run once this page or form writing ends. You can create them whenever you want and they will be executed once the page or form are written.
+
+Another scenario where writing tasks are useful is when you want to write a resource object in a page or form, that is used inside the page or form. 
+
+There are three kinds of writing tasks, explained in the following passages.
+
+h2. IPageEndWritingTask
+
+@IPageEndWritingTask@ can be created and set on the document context for a particular page. They will be executed once the particular page that they are assigned to is written, immediately after. Then, the task object will be destroyed (so you don't need to worry about cleanup).
+
+The interface definition is "here":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IPageEndWritingTask.h
+
+The single method to implement is     
+@virtual PDFHummus::EStatusCode Write(PDFPage* inPageObject,
+                                         ObjectsContext* inObjectsContext,
+                                         PDFHummus::DocumentContext* inDocumentContext)@
+
+it receives the page object that was written, the objects context and document context that you can use for now writing whatever it is that you want to write. Note that at this point the page is already written, so no use to modifying something in the page object input.
+
+To activate this task use create an instance of the class of the task, and call the @DocumentContext::void RegisterPageEndWritingTask(PDFPage* inPageObject,IPageEndWritingTask* inWritingTask)@ method.
+
+h2. IFormEndWritingTask
+
+@IFormEndWritingTask@ is use in a similar manner to @IPageEndWritingTask@. Instead of assigning it to a page you assign it to a form.
+
+The interface definition is "here":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IFormEndWritingTask.h
+
+The single method to implement is     
+@virtual PDFHummus::EStatusCode Write(PDFFormXObject* inFormXObject,
+                                         ObjectsContext* inObjectsContext,
+                                         PDFHummus::DocumentContext* inDocumentContext)@
+
+it receives the form object that was written, the objects context and document context that you can use for now writing whatever it is that you want to write. Note that at this point the form is already written, so no use to modifying something in the page object input.
+
+To activate this task use create an instance of the class of the task, and call the @DocumentContext::void RegisterFormEndWritingTask(PDFFormXObject* inFormXObject,IPageEndWritingTask* inWritingTask)@ method.
+
+
+h2. IResourceWritingTask
+
+@IResourceWritingTask@ is good for those scenarios that you need to define a resource in a certain page or a form resources dictionary, and you want it to be a direct object, and it's of a category that is not supported by the library directly. So, for this case, simply create a resource writing task for the resource, and assign it to the particular form or page or resource dictionary (depending on what you got), and the category. This task will be executed (and then released) one the resources dictionary is written. The assigning method returns a string which is the name of the resource that you can use (so you don't have to provide one and it's nicely aligned with the rest of the names).
+
+The task interface is defined "here":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IResourceWritingTask.h    
+
+There's a single method to implement: @virtual PDFHummus::EStatusCode Write(DictionaryContext* inResoruceCategoryContext,
+                                         ObjectsContext* inObjectsContext,
+                                         PDFHummus::DocumentContext* inDocumentContext)@    
+
+
+The method receives the category dictionary together with the objects context and document context. It should write the name of the resource as key, and whatever you want as the value. The name you will receive when registering the task. Just make sure you write it as a name.
+
+You assign a task by using one of the following methods:
+
+@std::string AddExtendedResourceMapping(PDFFormXObject* inFormXObject,
+                                          const std::string& inResourceCategoryName,
+                                          IResourceWritingTask* inWritingTask);@
+
+@std::string AddExtendedResourceMapping(PDFPage* inPage,
+                                          const std::string& inResourceCategoryName,
+                                          IResourceWritingTask* inWritingTask);@
+
+@std::string AddExtendedResourceMapping(ResourcesDictionary* inResourceDictionary,
+                                          const std::string& inResourceCategoryName,
+                                          IResourceWritingTask* inWritingTask);@
+
+
+The first and second methods are to be used with a form or page for their resource dictionaries writing. You can use the third method if you have the resources dictionary itself.

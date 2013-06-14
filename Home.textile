@@ -36,7 +36,7 @@ All relevant project downloads, with the latest release of the library sources, 
 ***
 Now for some pointers to the rest of the documentation, with help and samples:
 
-The project has a blog, with some useful how-tos. You can find a list of them here: "http://pdfhummus.com/pages/how-to":http://pdfhummus.com/pages/how-to-hummus
+The project has a blog, with some useful how-tos. You can find a list of them here: "http://pdfhummus.com/How-To":http://pdfhummus.com/How-To
 
 The solution includes two projects:
 1. PDFWriter - The library. go to [[PDFWriter Project]], for discussion of classes, and sort of reference for the high level objects.

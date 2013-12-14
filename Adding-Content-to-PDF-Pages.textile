@@ -1,11 +1,74 @@
-if you read in [[Creating PDF Pages]] how to create page, you probably want to know how to add content to them.
-that's easy. Each page defines content in one or more streams, each stream content contains a sequence of calls to PDF operators.
-The library objects allow you to add content to pages objects by calling methods which have the same names as matching PDF operators. you should refer to the PDF reference for guidance of what the operators do (go to the downloads section here, or go to Adobe's site).
+If you read in [[Creating PDF Pages]] how to create page, you probably want to know how to add content to them.
+The library provides simple methods to add primitives (circle, rectangles etc.), text and images. In addition it allows you to use the PDF operators directly.
+The following section discusses some of the primitives drawing methods, as well as usage of the PDF operators directly. If you want to read specifically about text placement, images/pdf files placement go for the relevant other sections.
 
-anyways, you start adding content to a page by asking the PDFWriter to start a content context on the page, like this:
+
+h1. Simple primitives drawing
+
+You start adding content to a page by asking the PDFWriter to start a content context on the page, like this:
 @PageContentContext* contentContext = pdfWriter.StartPageContentContext(page);@
 This statement will start a page content context on the page. in the PDF file, a content stream would start to be written.
-now you can use the "PageContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PageContentContext.h object to write PDF operators to the stream. note that "PageContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PageContentContext.h is sharing the content context implementation with "XObjectContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/XObjectContentContext.h through the "AbstractContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h. So to look for the possible operators you need to go to "AbstractContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h.
+now you can use the "PageContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PageContentContext.h object to draw items to the page. note that "PageContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PageContentContext.h is sharing the content context implementation with "XObjectContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/XObjectContentContext.h through the "AbstractContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h. So to look for the possible methods you need to go to "AbstractContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h.
+
+
+You can use the context high level methods for drawing rectangles, circles, squares or any polygonical paths. The following demonstrates how:
+
+bc. AbstractContentContext::GraphicOptions pathFillOptions(AbstractContentContext::eFill,
+                                                            AbstractContentContext::eCMYK,
+                                                            0xFF000000);
+AbstractContentContext::GraphicOptions pathStrokeOptions(AbstractContentContext::eStroke,
+                                                            AbstractContentContext::eRGB,
+                                                            AbstractContentContext::ColorValueForName("DarkMagenta"),
+                                                            4);
+contentContext->DrawRectangle(375,220,50,160,pathFillOptions);
+contentContext->DrawRectangle(375,10,50,160,pathStrokeOptions);
+
+Note first the @DrawRectangle@ method. This method draws a rectangle that originates from a point defined by the first 2 parameters. It then has a width and height according to the 3rd and 4th parameters, accordingly.    
+You can set color and drawing method to this retangle using the 5th parameters which is a structure of the @GraphicOptions@ type. The following properties are available for @GraphicOptions@
+
+* @EDrawingType drawingType@ -  drawing type, can be either stroke, fill or clip (eStroke, eFill,eClip). Drawing a stroke means that the shape line is drawn. Fill means that the area the shape surrounds is filled with a given color. Clip means that any following drawings will be clipped to the area of the shape.
+* @EColorSpace colorSpace@ - when using fill or stroke, this would define the color space by which the color is set. it can be either rgb (eRGB), cmyk (eCMYK) or gray (eGray).
+* @unsigned long colorValue@ - combined color value. It's hex value is at the length of the possible color components, where each pair of hex is a component value. for example, if the colorspace is eRGB, then the value of 0xFFCCDD, means 255 for red, 205 for green and 221 for blue.
+* @double strokeWidth@ - for stroke drawing type, strokeWidth defines the width of the line
+* @bool close@ - when drawing shapes that are not closed (we'll get to that when we'll draw polygonial paths), then the close parameter tells the library to connect the first and last points of the path, if it is not closed.
+
+You can also draw squares, using the following method:
+
+bc. contentContext->DrawSquare(375,640,120,pathFillOptions);
+contentContext->DrawSquare(375,440,120,pathStrokeOptions);
+
+Using @DrawSquare@ is very similar to using @DrawRectangle@, only that it has a single edge parameter, instead of width/height...because they are the same.
+
+Drawing circles is carried out using the @DrawCircle@ method. The following is an example:
+
+bc. contentContext->DrawCircle(149,300,80,pathFillOptions);
+contentContext->DrawCircle(149,90,80,pathStrokeOptions);
+
+The first and second parameters are the position of the center. The 3rd parameter is the radius.
+
+Last but not least, you can draw polygonial paths using the @DrawPath@ method, like this:
+
+bc. DoubleAndDoublePairList pathPoints;
+pathPoints.push_back(DoubleAndDoublePair(75,640));
+pathPoints.push_back(DoubleAndDoublePair(149,800));
+pathPoints.push_back(DoubleAndDoublePair(225,640));
+contentContext->DrawPath(pathPoints,pathFillOptions);
+
+@DrawPath@ first parameter is a list of points, where each point is defined by a pair of doubles. As always, the last parameter is an options structure.
+
+When you are done adding content to the page, just call *EndPageContentContext*. like this:
+@pdfWriter.EndPageContentContext(contentContext);@
+
+After finishing with writing the content, it will be a good idea to now write the page object, although it can be delayed for even later...don't worry, the page content will be maintained.
+
+For a complete example of using the high level methods and context see "here":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/HighLevelContentContext.cpp.
+
+h1. Using PDF operators
+
+Each page defines content in one or more streams, each stream content contains a sequence of calls to PDF operators.
+The library objects allow you to add content to pages objects by calling methods which have the same names as matching PDF operators. you should refer to the PDF reference for guidance of what the operators do (go to the downloads section here, or go to Adobe's site). These commands can be used to draw more sophisiticated graphics than the above defined primitives. 
+
+You place operators using the same object used for the simple primitives drawing - the content context.     
 
 For example, to draw a square in cyan color use the following code:
 
@@ -20,8 +83,6 @@ this sequence of commands saves the current graphic state, then sets the color t
 
 When you are done adding content to the page, just call *EndPageContentContext*. like this:
 @pdfWriter.EndPageContentContext(contentContext);@
-
-After finishing with writing the content, it will be a good idea to now write the page object, although it can be delayed for even later...don't worry, the page content will be maintained.
 
 let's see all the code together, including the page object creation:
 

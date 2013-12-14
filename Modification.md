@@ -45,6 +45,26 @@ both of these methods should allow you to get handlers to the modified file. The
 PDFDocumentCopyingContext* CreatePDFCopyingContextForModifiedFile();
 ```
 
+**PDFModifiedPage Class**
+
+More than most of the times you will want to modify a document by adding content to one of the pages. For example, a post production process may want to add barcodes to a PDF, or some text on top of a given page. For this there is the helper class [PDFModifiedPage](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFModifiedPage.h). An object of this class is initialized by a pdfwriter that is used in a modified file scenario, and a page index. From that point you can start using it for creating new content contexts (As you would with a regular page) and issue the regular drawing commands. When done call its `WritePage` method to submit the modified page.
+
+You can find a usage example [here](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/PageModifierTest.cpp).
+
+The following block of code shows the essence of using this object:
+
+```cpp
+PDFModifiedPage modifiedPage(&pdfWriter,0);
+AbstractContentContext* contentContext = modifiedPage.StartContentContext();
+AbstractContentContext::TextOptions opt(pdfWriter.GetFontForFile("fonts/arial.ttf"),14,AbstractContentContext::eGray,0);
+contentContext->WriteText(75,805,"Test Text",opt);
+modifiedPage.EndContentContext();
+modifiedPage.WritePage();
+```
+
+Note specifically the usage of `StartContentContext` and `EndContentContext` for starting and ending a content context. 
+
+
 **IndirectObjectsReferenceRegistry and ObjectsContext classes**
 
 The [IndirectObjectsReferenceRegistry](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IndirectObjectsReferenceRegistry.h) available through the PDFWriter ObjectsContext object, can be used to delete objects from the old PDF or modify them. use the following method to carry this out:  

@@ -3,7 +3,7 @@ The main library features are listed here:
 # *Adding Pages* - it is possible to add pages, set their dimensions etc. Pages creation is described here [[Creating PDF Pages]].
 # *Pages Content* - just creating pages is not enough. you can add content to the pages using PDF operators. details, here [[Adding Content to PDF Pages]].
 # *Form XObjects* - PDF files define reusable content via Form XObjects. Form XObjects creation is explained in [[Using Form XObjects]].
-# *Images Support* - you can use the library to embed JPG and TIFF images in the PDF stream. Read about it here [[Images Support]].
+# *Images Support* - you can use the library to embed JPG and TIFF images, as well as PDF pages, in the PDF stream. Read about it here [[Images Support]].
 ## *JPG Images support details*- support of JPG Images is through the native DCT decoder.  see [[JPG Images Support]].
 ## *TIFF Image support details* - support of TIFF Images is through encoding/decoding with the assistance of LibTiff. see [[TIFF Images Support]].
 # *PDF Document embedding* - You can use existing PDFs pages. You can either append them as pages to the PDF, or use them as parts to include in the graphics of a newly created page. see [[PDF Embedding]] for details.

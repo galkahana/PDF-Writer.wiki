@@ -3,9 +3,9 @@ There are high level methods, that are generic for any image type. In addition t
 
 The method of using the embedding capability is by generating either an Image or Form XObject with the PDFWriter object, and later place it in a content stream, either of a page or a Form XObject, by using the content stream Do command. It is also possible to first use the image, and only later embed its content with [[Forward Referencing]] capability.
 
-h1. Usage Example
+# Usage Example
 
-The basic placement of images is done by using the *ContentContext* (of either page of form) DrawImage method. The following shows an example:    
+The basic placement of images is done by using the `ContentContext` (of either page of form) DrawImage method. The following shows an example:    
 
 The following is a typical usage of the image embedding infrastracture (status checks removed for faster reading):
 
@@ -20,12 +20,12 @@ pdfWriter.WritePageAndRelease(page);
 pdfWriter.EndPDF();
 ```
 
-The @DrawImage@ method is called to place the image at soundcloud_logo.jpg at 10,10.
+The `DrawImage` method is called to place the image at soundcloud_logo.jpg at 10,10.
 The same can be done with tiff images and pdf pages.
 
 h1. Image placement options
 
-The @DrawImage@ method has an optional 4th parameter. This parameter is a struct of type *ImageOptions*. The following code shows some usages of this struct:    
+The `DrawImage` method has an optional 4th parameter. This parameter is a struct of type `ImageOptions`. The following code shows some usages of this struct:    
 
 ```cpp
 //usage 1
@@ -48,27 +48,27 @@ opt3.fitProportional = true;
 cxt->DrawImage(100,100,"XObjectContent.PDF",opt3);
 ```
 
-The first usage places the 3rd image in the multipage.tiff file at 10,10. It does so by setting the @imageIndex@ property of the options structure.   
+The first usage places the 3rd image in the multipage.tiff file at 10,10. It does so by setting the `imageIndex` property of the options structure.   
 The second usage places soundcloud_logo.jpg at 10,10, but at quarter of its size. It does so by setting a transfromation on the image, using a matrix that is [0.25,0,0,0.25,0,0]. It achieves that by setting 
-the @transformationMethod@ property to @eMatrix@, and setting the @matrix@ property to the desired matrix.
-The third usage shows the constraining abilities of @DrawImage@. This time the options structure is instructed to constrain the image to a 100X100 rectangle. It does so by setting the @transformationMethod@ to @eFit@, and setting the @boundingBoxHeight@ and @boundingBoxWidth@ to the desired measurements.
-The fourth usage shows how the constraining ability may be used while respecting the image aspect ratio. To fit the image propertionally simply set the @fitProportional@ property to true.
+the `transformationMethod` property to `eMatrix`, and setting the `matrix` property to the desired matrix.
+The third usage shows the constraining abilities of `DrawImage`. This time the options structure is instructed to constrain the image to a 100X100 rectangle. It does so by setting the `transformationMethod` to `eFit`, and setting the `boundingBoxHeight` and `boundingBoxWidth` to the desired measurements.
+The fourth usage shows how the constraining ability may be used while respecting the image aspect ratio. To fit the image propertionally simply set the `fitProportional` property to true.
 
-You can see more sample code using this method "here.":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/HighLevelImages.cpp
+You can see more sample code using this method [here](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/HighLevelImages.cpp).
 
-h1. Getting images measurements
+# Getting images measurements
 
-Sometimes you may require the image measurements. For images supported by the library you can use the @GetImageDimensions@ method of @PDFWriter@. For example:    
+Sometimes you may require the image measurements. For images supported by the library you can use the `GetImageDimensions` method of `PDFWriter`. For example:    
 
 ```cpp
 DoubleAndDoublePair jpgDimensions = pdfWriter.GetImageDimensions("soundcloud_logo.jpg");
 ```
 
-@jpgDimensions@ will now have a pair. The first of the pair is the width, the second is the height.
+`jpgDimensions` will now have a pair. The first of the pair is the width, the second is the height.
 
 
-You can see more sample code using this method "here.":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/HighLevelImages.cpp
+You can see more sample code using this method [here](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/HighLevelImages.cpp).
 
-h1. Further Reading
+# Further Reading
 
 in [[TIFF Images Support]] and [[JPG Images Support]] you can find details on how to use the more advanced options around image embedding. for PDF embedded look in here -  [[PDF Embedding]]

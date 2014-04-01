@@ -52,7 +52,7 @@ If you are a windows user, with Visual Studio 2010, like me, here is what you sh
 # Extract both zips to some folder (same folder). You should see now a root folder with 5 folders, 2 solutions and someotherfiles:
 ## PDFWriter - folder with sources and project for the PDF writer library.
 ## PDFWriterTestPlayground - folder with sources and project for the PDF Writer test application.
-## FreeType - folder with includes and binaries for free type. Binaries came from compiling the FreeType download VisualStudio project.
+## FreeType - folder with includes and binaries for free type. Binaries came from compiling the FreeType download VisualStudio project. FreeType 2.4.11 including projects for Visual Studio can be found "here.":http://code.google.com/p/library-prebuilt-for-windows/downloads/detail?name=freetype-2.4.11-mingw-x64.7z&can=2&q=
 ## LibTiff - folder with relevant sources and project for compiling LibTiff.
 ## Zlib - folder with relevant sources and projec t for compiling Zlib.
 ## LibJpeg - foler with relevant sources and project for compiling LibJpeg.

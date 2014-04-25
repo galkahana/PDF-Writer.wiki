@@ -100,7 +100,7 @@ page->SetMediaBox(PDFRectangle(0,0,595,842));
 PageContentContext* contentContext = pdfWriter.StartPageContentContext(page);
 PDFUsedFont* font = pdfWriter.GetFontForFile("C:\\BrushScriptStd.otf");
 contentContext->BT();
-contentContext->g(0);
+contentContext->k(0,0,0,1);
 contentContext->Tf(font,14);
 contentContext->Tm(1,0,0,1,10,100);
 contentContext->Tj("Hello World");

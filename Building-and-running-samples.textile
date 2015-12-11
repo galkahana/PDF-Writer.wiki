@@ -2,7 +2,7 @@ This page includes build instructions for the library.
 
 h1. Building and Using
 
-The library source code should be built with a C++ compiler [dah].  I tried it with Windows Visual Studio and Mac XCode, for regular OSX applications as well as iOS (iPhones, iPads).  There are no special compiler flags to include, so just compile all sources. For Visual Studio and XCode users I created solution/projects for compiling both the library, and the test application - PDFWriterTestPlayground.
+The library source code should be built with a C++ compiler [dah].  I tried it with Windows Visual Studio and Mac XCode, for regular OSX applications as well as iOS (iPhones, iPads).  There are no special compiler flags to include, so just compile all sources. 
 
 The library is dependent on "Zlib":http://www.zlib.net/, "LibTiff":http://www.libtiff.org/, "LibJpeg":http://www.ijg.org/ and "FreeType":http://freetype.sourceforge.net/. This means that you should compile them too, before using the PDF library in a linked context. FreeType download comes with multiple build environments, including solution/project files for Visual Studio. So it should be fairly easy to build. As for Zlib, LibJpeg and LibTiff, they are too quite trivial, however since they don't come with a VisualStudio project I created solution/projects to compile them too. For Xcode compilation i relied more on the libraries ready materials, it being more simple to use.
 
@@ -15,12 +15,12 @@ So here is what you have to do (checked on PC and Mac. ppl who came for IOS (iPh
 
 # Download cmake and install. you can get it from "CMake web site":http://www.cmake.org/cmake/resources/software.html . 
 When installing make sure to get also the command line tools, so we can do everything from command line (shorter).
-# When done, download the smaller PDFHummus package from the box download page "here":https://www.box.com/s/uqipd06nrawk2vjw2knb . You should download PDFWriterForCMakeXXX.zip (where XXX is the version number. (you can also use the PDFWriterFullXXX.zip, but it'll just take more time to download). The package that you download contains PDFWriter and PDFWriterTestingPlayground (A test application) and also snapshots for all referenced libraries - FreeType,LibJpeg,LibTiff, ZLib. So you should have a hassle free build. Of course you can use your own versions.
+# When done, download the PDFHummus package from the box download page "here":https://www.box.com/s/uqipd06nrawk2vjw2knb . You should download PDFWriterXXX.zip (where XXX is the version number. The package that you download contains PDFWriter and PDFWriterTestingPlayground (A test application) and also snapshots for all referenced libraries - FreeType,LibJpeg,LibTiff, ZLib. So you should have a hassle free build. Of course you can use your own versions.
 # Unpack the zip file
 # Go to the zip folder where all the libraries are (you'll see at least PDFWriter and PDFWriterTestPlayground )
 # Create a folder named "Build". cd to it.
-# write "cmake .." and press enter. This will cause build objects to be built. On your Visual Studio PC it will generate a Visual Studio solutions (for the latest version you have installed). On your OSx it will create a makefile.
-# if you are on a mac you can now write "make" and press enter. this will build all necessary libraries and dependencies. if you are on a PC you can open the "PDFHummus.sln" which you should now have, and build it via the "build all" project.
+# write "cmake .." and press enter. This will cause build objects to be built. On your Visual Studio PC it will generate a Visual Studio solutions (for the latest version you have installed). On your OSx/Unix it will create a makefile.
+# if you are on a mac/unix you can now write "make" and press enter. this will build all necessary libraries and dependencies. if you are on a PC you can open the "PDFHummus.sln" which you should now have, and build it via the "build all" project.
 # That's it, you are ready. the PDFWriter library should be in the build/PDFWriter (depending on the particular configuration it will be someplace under that folder)
 # If you want to test the library you can use the PDFWriterTestPlayground command line executable (you should have it in the build/PDFWriterTestPlayground folder). 
 To use it first copy the "TestMaterials" folder to some folder that's safe for writing.
@@ -39,51 +39,14 @@ You can read most of the extras in the CMake documentation. some highlights:
 So - to build without LibTiff, just do "cmake .. -DPDFHUMMUS_NO_TIFF=1". If you don't want LibJpeg go "cmake .. -DPDFHUMMUS_NO_DCT=1".
 3. You can choose to create shared libraries instead of static libraries and do some other magical stuff. go read the cmake documentation. If you have a particular question RE build options - ask.
 
-h1. What you need for integrating the library
-
-If you want to build stuff the old way (say if you are a developer, and want to use the more organized project files), use the following instructions. To work with it, you should be downloading PDFWriterFullXXX.zip from the box download site "here":https://www.box.com/s/uqipd06nrawk2vjw2knb .
-
-The library is built into a library. It is dependent on Zlib, LibTiff, LibJpeg and FreeType, so when linking against the library you should also have them available. So - Have the 5 libraries, and you are ready. Note that you can compile with LibTiff or LibJpeg (or both). You will need to define a compiler pre-processor instructions for that. For no LibTiff define "PDFHUMMUS_NO_TIFF". This will (obviously) remove support for Tiff images. For no DCT decoding (for the parser) and having to link with LibJpeg, define "PDFHUMMUS_NO_DCT". Note that removing LibJpeg does not mean that the library does not support Jpeg images - for this i'm taking a different route and don't use LibJpeg.
-
-h2. Visual Studio users build instructions
-
-If you are a windows user, with Visual Studio 2010, like me, here is what you should do:
-# Download PDFWriterReferencesLibraries and PDFWriter packages from the "Downloads":https://www.box.com/s/uqipd06nrawk2vjw2knb page. The packages contain solutions and projects for building the PDFWriter library, PDFWriterTestPlayground and the referenced libraries.
-# Extract both zips to some folder (same folder). You should see now a root folder with 5 folders, 2 solutions and someotherfiles:
-## PDFWriter - folder with sources and project for the PDF writer library.
-## PDFWriterTestPlayground - folder with sources and project for the PDF Writer test application.
-## FreeType - folder with includes and binaries for free type. Binaries came from compiling the FreeType download VisualStudio project. FreeType 2.4.11 including projects for Visual Studio can be found "here.":http://code.google.com/p/library-prebuilt-for-windows/downloads/detail?name=freetype-2.4.11-mingw-x64.7z&can=2&q
-## LibTiff - folder with relevant sources and project for compiling LibTiff.
-## Zlib - folder with relevant sources and projec t for compiling Zlib.
-## LibJpeg - foler with relevant sources and project for compiling LibJpeg.
-# Open the PDFWriterReferencedLibraries.sln solution file, run build of all environments. This should build LibTiff, LibJpeg and Zlib (if you don't need them, because you are integrating with a project that already has them, you don't have to run this build).
-# Open the PDFWriter.sln solution file, run build of all. This should build the library and test application. Now you should be ready. 	
-	
-h2. OSX XCode users build instructions
-
-Anyone with OSX Lion or OSX Mountain Lion and XCode 4 can use the XCode projects available in the PDFWriter package that may be downloaded from the library the "Downloads":https://www.box.com/s/uqipd06nrawk2vjw2knb page.
-
-# Extract the package to a folder. You should see now a root folder with all the PDFWriter materials. the interesting folder for XCode is the one named "XCode". it has the relevant 3 projects for compiling. compile them in the following order:
-## LibTiff.xcodeproj - XCode project for LibTiff. 
-## PDFWriter.xcodeproj - XCode project for the PDFWriter itself. creates a static lib of it.
-## PDFWriterTestPlayground.xcodeproject - for testing and verifying that build works. creates a console app that runs tests on the PDFWriter. don't have to compile it if you are just using the lib.
-
-In addition to to compiling the 3 libs you should also have Zlib, LibJpeg and FreeType in order to be able to link to the library. Well, if you are using PDFWriterTestPlayground you should already have them to compile it.
-
-Zlib is available with Lion and Mountain Lion. So just take it from the OS
-FreeType is available with Lion, but not with Mountain Lion. You can download the FreeType project and use it to compile the required library files. do it from "FreeType":http://freetype.sourceforge.net/
-LibJpeg, similarly, should be download from the "LibJpeg":http://www.ijg.org/ site and it has simple makefiles to produce the required lib. (In addition i did build xcode projects for freetype and libjpeg. you can use them too).
-
-Should be ready now.
-
 h2. iOS
 
 I wrote a post about how to compile and use the library for the iPhone and iPad environments. you can read it "here":http://pdfhummus.com/post/45501609236/how-to-build-iphone-apps-that-use-pdfhummus
  
 
-h2. Build insturctions for others
+h2. Build insturctions for other scenraios
 
-Well. I don't really know. I could use help here. Here are some pointers:
+It should be quite simple to construct project files in the various building environments (say VS and Xcode) if you want them. Here are some pointers:
 # All the PDFWriter sources are in PDFWriter folder (you can get it by downloading the git project or from the Downloads section). If you want to compile also the test running applications, to verify that all is well, you need to turn to PDFWriterTestPlaygdound folder. To compile it you will also need includes of Zlib, LibTiff, LibJpeg and FreeType. make sure they are available. 
 # The library is dependent on the dlls/shared libraries of Zlib, LibTiff, LibJpeg and FreeType. When linking - make sure they are available.
 # The library should support well both 32 bit and 64 bit environments. It's using standard C++ libraries.
@@ -91,4 +54,4 @@ Well. I don't really know. I could use help here. Here are some pointers:
 h2. Running PDFWriterTestPlayground with sample files
 
 The PDFWriterTestPlayground is a test application for the library. i'm not doing the best unit-testing there, but it's quite decent for my purposes. anyways. for running instructions you can go to [[PDFWriterTestPlayground Project]].
-The test application uses some test materials. mainly images and fonts. you can download them from the dowonload page (PDFWriterFull2_6.zip or PDFWriterForCMake2_6.zip) "here":https://www.box.com/s/uqipd06nrawk2vjw2knb
+The test application uses some test materials which are available in the library download package.

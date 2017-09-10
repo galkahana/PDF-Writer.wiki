@@ -6,6 +6,7 @@ The main library features are listed here:
 # *Images Support* - you can use the library to embed JPG and TIFF images, as well as PDF pages, in the PDF stream. Read about it here [[Images Support]].
 ## *JPG Images support details*- support of JPG Images is through the native DCT decoder.  see [[JPG Images Support]].
 ## *TIFF Image support details* - support of TIFF Images is through encoding/decoding with the assistance of LibTiff. see [[TIFF Images Support]].
+## *PNG Images support details*- support of PNG is through decoding with LibPng. Transparent images are supported. See [[PNG Images Support]].
 # *PDF Document embedding* - You can use existing PDFs pages. You can either append them as pages to the PDF, or use them as parts to include in the graphics of a newly created page. see [[PDF Embedding]] for details.
 # *Modification* - you can modify existing PDFs. This is carried out in a similar manner to writing new PDFs. You simply have additional methods for modifying the PDF file. red about it in [[Modification]].
 # *Text* - It is possible to display text using the library. Supported font types are TrueType, OpenType, Type 1, DFont (mac font package and TTC (true type containers). see [[Text Support]].

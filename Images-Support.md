@@ -1,4 +1,4 @@
-The PDFWriter library supports embedding TIFF and JPG Images as well as PDF pages.
+The PDFWriter library supports embedding TIFF, PNG and JPG Images as well as PDF pages.
 There are high level methods, that are generic for any image type. In addition there are lower level methods, allow more advanced usages of the images (or PDF document). In this section we will look into the high level method
 
 The method of using the embedding capability is by generating either an Image or Form XObject with the PDFWriter object, and later place it in a content stream, either of a page or a Form XObject, by using the content stream Do command. It is also possible to first use the image, and only later embed its content with [[Forward Referencing]] capability.
@@ -71,4 +71,4 @@ You can see more sample code using this method [here](https://github.com/galkaha
 
 # Further Reading
 
-in [[TIFF Images Support]] and [[JPG Images Support]] you can find details on how to use the more advanced options around image embedding. for PDF embedded look in here -  [[PDF Embedding]]
+in [[TIFF Images Support]], [[PNG Images Support]] and [[JPG Images Support]] you can find details on how to use the more advanced options around image embedding. for PDF embedded look in here -  [[PDF Embedding]]

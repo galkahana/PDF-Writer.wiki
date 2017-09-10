@@ -4,7 +4,7 @@ h1. Building and Using
 
 The library source code should be built with a C++ compiler [dah].  I tried it with Windows Visual Studio and Mac XCode, for regular OSX applications as well as iOS (iPhones, iPads).  There are no special compiler flags to include, so just compile all sources. 
 
-The library is dependent on "Zlib":http://www.zlib.net/, "LibTiff":http://www.libtiff.org/, "LibJpeg":http://www.ijg.org/ and "FreeType":http://freetype.sourceforge.net/. This means that you should compile them too, before using the PDF library in a linked context. FreeType download comes with multiple build environments, including solution/project files for Visual Studio. So it should be fairly easy to build. As for Zlib, LibJpeg and LibTiff, they are too quite trivial, however since they don't come with a VisualStudio project I created solution/projects to compile them too. For Xcode compilation i relied more on the libraries ready materials, it being more simple to use.
+The library is dependent on "Zlib":http://www.zlib.net/, "LibTiff":http://www.libtiff.org/, "LibJpeg":http://www.ijg.org/, "FreeType":http://freetype.sourceforge.net/ and "LibPng":libpng.org/pub/png/. This means that you should compile them too, before using the PDF library in a linked context. FreeType download comes with multiple build environments, including solution/project files for Visual Studio. So it should be fairly easy to build. As for Zlib, LibJpeg and LibTiff, LibPng they are too quite trivial.
 
 h1. Building with CMake
 
@@ -15,7 +15,7 @@ So here is what you have to do (checked on PC and Mac. ppl who came for IOS (iPh
 
 # Download cmake and install. you can get it from "CMake web site":http://www.cmake.org/cmake/resources/software.html . 
 When installing make sure to get also the command line tools, so we can do everything from command line (shorter).
-# When done, download the PDFHummus package from the box download page "here":https://www.box.com/s/uqipd06nrawk2vjw2knb . You should download PDFWriterXXX.zip (where XXX is the version number. The package that you download contains PDFWriter and PDFWriterTestingPlayground (A test application) and also snapshots for all referenced libraries - FreeType,LibJpeg,LibTiff, ZLib. So you should have a hassle free build. Of course you can use your own versions.
+# When done, download the PDFHummus package from the box download page "here":https://www.box.com/s/uqipd06nrawk2vjw2knb . You should download PDFWriterXXX.zip (where XXX is the version number. The package that you download contains PDFWriter and PDFWriterTestingPlayground (A test application) and also snapshots for all referenced libraries - FreeType,LibJpeg,LibTiff, ZLib, LibPng. So you should have a hassle free build. Of course you can use your own versions.
 # Unpack the zip file
 # Go to the zip folder where all the libraries are (you'll see at least PDFWriter and PDFWriterTestPlayground )
 # Create a folder named "Build". cd to it.
@@ -36,7 +36,7 @@ You can read most of the extras in the CMake documentation. some highlights:
 
 # You can determine a specific target for the cmake process. for instance running "cmake .. -GXcode" will create xcode projects in Mac. running "cmake .. -GUnix Makefiles" will force generating makefiles on PC/Mac. This should come in handy if you want to create actual project files, or target a particular Visual Studio version, or 64 bit instead of 32. For a list of what you can pass for the -G flag type "cmake --help". At the bottom you will see a list of the supported generators
 # If you want to avoid using LibTiff or LibJpeg you can use special flags. why would you want that? You can run without LibTiff if you don't care for not supporting tiff image. Also, if you don't care about DCT decoding when parsing a PDF, you can avoid having to include LibJpeg. 
-So - to build without LibTiff, just do "cmake .. -DPDFHUMMUS_NO_TIFF=1". If you don't want LibJpeg go "cmake .. -DPDFHUMMUS_NO_DCT=1".
+So - to build without LibTiff, just do "cmake .. -DPDFHUMMUS_NO_TIFF=1". If you don't want LibJpeg go "cmake .. -DPDFHUMMUS_NO_DCT=1", for no LibPng "cmake .. -DPDFHUMMUS_NO_PNG=1"
 3. You can choose to create shared libraries instead of static libraries and do some other magical stuff. go read the cmake documentation. If you have a particular question RE build options - ask.
 
 h2. iOS
@@ -48,7 +48,7 @@ h2. Build insturctions for other scenraios
 
 It should be quite simple to construct project files in the various building environments (say VS and Xcode) if you want them. Here are some pointers:
 # All the PDFWriter sources are in PDFWriter folder (you can get it by downloading the git project or from the Downloads section). If you want to compile also the test running applications, to verify that all is well, you need to turn to PDFWriterTestPlaygdound folder. To compile it you will also need includes of Zlib, LibTiff, LibJpeg and FreeType. make sure they are available. 
-# The library is dependent on the dlls/shared libraries of Zlib, LibTiff, LibJpeg and FreeType. When linking - make sure they are available.
+# The library is dependent on the dlls/shared libraries of Zlib, LibTiff, LibJpeg, LibPng and FreeType. When linking - make sure they are available.
 # The library should support well both 32 bit and 64 bit environments. It's using standard C++ libraries.
 
 h2. Running PDFWriterTestPlayground with sample files

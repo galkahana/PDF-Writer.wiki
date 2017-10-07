@@ -22,11 +22,6 @@
 - [[JPG Images Support]]
 - [[TIFF Images Support]]
 - [[PNG Images support]]
-# Miscellaneous Capabilities
-- [[Logging and Tracing]]
-- [[Timers]]
-- [[State Saving]]
-- [[Compression]]
 # Extensibility
 - [[Extensibility]]
 - [[PDF Primitive Objects]]
@@ -34,6 +29,11 @@
 - [[The DocumentContext Object]]
 - [[The ObjectsContext Object]]
 - [[IO]]
+# Miscellaneous Capabilities
+- [[Logging and Tracing]]
+- [[Timers]]
+- [[State Saving]]
+- [[Compression]]
 # Legal
 - [[Licensing]]
 - [[Open Source Source Code and Libraries Usage]]

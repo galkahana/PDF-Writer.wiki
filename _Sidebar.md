@@ -22,7 +22,7 @@
 - [[JPG Images Support]]
 - [[TIFF Images Support]]
 - [[PNG Images support]]
-# Miscelaneous Capabilities
+# Miscellaneous Capabilities
 - [[Logging and Tracing]]
 - [[Timers]]
 - [[State Saving]]

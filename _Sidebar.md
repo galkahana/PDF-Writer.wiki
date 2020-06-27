@@ -34,6 +34,7 @@
 - [[Timers]]
 - [[State Saving]]
 - [[Compression]]
+- [[CMake Extended Instructions]]
 # Legal
 - [[Licensing]]
 - [[Open Source Source Code and Libraries Usage]]

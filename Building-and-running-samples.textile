@@ -42,7 +42,7 @@ I wrote a post about how to compile and use the library for the iPhone and iPad 
 h2. Build insturctions for other scenraios
 
 It should be quite simple to construct project files in the various building environments (say VS and Xcode) if you want them. Here are some pointers:
-# All the PDFWriter sources are in PDFWriter folder (you can get it by downloading the git project or from the Downloads section). If you want to compile also the test running applications, to verify that all is well, you need to turn to PDFWriterTestPlaygdound folder. To compile it you will also need includes of Zlib, LibTiff, LibJpeg and FreeType. make sure they are available. 
+# All the PDFWriter sources are in PDFWriter folder (you can get it by downloading the git project or from the Downloads section).
 # The library is dependent on the dlls/shared libraries of Zlib, LibTiff, LibJpeg, LibPng and FreeType. When linking - make sure they are available.
 # The library should support well both 32 bit and 64 bit environments. It's using standard C++ libraries.
 

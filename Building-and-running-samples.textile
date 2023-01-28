@@ -17,18 +17,11 @@ So here is what you have to do (checked on PC and Mac. ppl who came for IOS (iPh
 When installing make sure to get also the command line tools, so we can do everything from command line (shorter).
 # When done, download the PDFHummus package from the box download page "here":https://www.box.com/s/uqipd06nrawk2vjw2knb . You should download PDFWriterXXX.zip (where XXX is the version number. The package that you download contains PDFWriter and PDFWriterTestingPlayground (A test application) and also snapshots for all referenced libraries - FreeType,LibJpeg,LibTiff, ZLib, LibPng. So you should have a hassle free build. Of course you can use your own versions.
 # Unpack the zip file
-# Go to the zip folder where all the libraries are (you'll see at least PDFWriter and PDFWriterTestPlayground )
+# Go to the zip folder where all the libraries are (you'll see at least PDFWriter)
 # Create a folder named "Build". cd to it.
 # write "cmake .." and press enter. This will cause build objects to be built. On your Visual Studio PC it will generate a Visual Studio solutions (for the latest version you have installed). On your OSx/Unix it will create a makefile.
 # if you are on a mac/unix you can now write "make" and press enter. this will build all necessary libraries and dependencies. if you are on a PC you can open the "PDFHummus.sln" which you should now have, and build it via the "build all" project.
 # That's it, you are ready. the PDFWriter library should be in the build/PDFWriter (depending on the particular configuration it will be someplace under that folder)
-# If you want to test the library you can use the PDFWriterTestPlayground command line executable (you should have it in the build/PDFWriterTestPlayground folder). 
-To use it first copy the "TestMaterials" folder to some folder that's safe for writing.
-Now run PDFWriterTestPlayground providing it the path to where you put TestMaterials. For Instance:
-
-PDFWriterTestPlayground -b c:\PDFLibTesting
-
-This is if you put the materials in PDFLibTesting (note the -b flag that denotes where the target folder is). If all goes well many files will be created in this lib, and the command line, after a while will state that all tests have passed OK. (for more instructions about the test app options go to [[PDFWriterTestPlayground Project]])
 
 h2. Special options with CMake
 
@@ -53,7 +46,3 @@ It should be quite simple to construct project files in the various building env
 # The library is dependent on the dlls/shared libraries of Zlib, LibTiff, LibJpeg, LibPng and FreeType. When linking - make sure they are available.
 # The library should support well both 32 bit and 64 bit environments. It's using standard C++ libraries.
 
-h2. Running PDFWriterTestPlayground with sample files
-
-The PDFWriterTestPlayground is a test application for the library. i'm not doing the best unit-testing there, but it's quite decent for my purposes. anyways. for running instructions you can go to [[PDFWriterTestPlayground Project]].
-The test application uses some test materials which are available in the library download package.

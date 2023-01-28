@@ -42,7 +42,6 @@
 # Technical
 - [[PDFHummus namespace]]
 - [[PDFWriter Project]]
-- [[PDFWriterTestPlayground Project]]
 # Random notes
 - [[Project principles]]
 - [[Note on Linearized PDF]]

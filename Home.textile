@@ -37,9 +37,7 @@ Now for some pointers to the rest of the documentation, with help and samples:
 
 The project has a blog, with some useful how-tos. You can find a list of them here: "http://pdfhummus.com/How-To":http://pdfhummus.com/How-To
 
-The solution includes two projects:
-1. PDFWriter - The library. go to [[PDFWriter Project]], for discussion of classes, and sort of reference for the high level objects.
-2. PDFWriterTestPlayground - Test playground for various classes. i'm doing my unit testing here. created a simple testing mechanism which may be interesting on it's own. but in any case, it's a good source for usage samples [[PDFWriterTestPlayground Project]].
+Go to [[PDFWriter Project]], for discussion of classes, and sort of reference for the high level objects.
 
 Something of note is that the library is using a namespace called *PDFHummus* for some of its classes, for details on classes defined under this namespace, go here - [[PDFHummus namespace]]
 

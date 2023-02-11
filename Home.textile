@@ -28,9 +28,7 @@ Now for Some technical details:
 * It is cross platform
 * The library is thread safe, in that you can use multiple instances of it to generate multiple files. 
 
-If you want to start using the library , you will find useful build and running instructions here - [[Building And Running Samples]]
-
-All relevant project downloads, with the latest release of the library sources, are "here":https://www.box.com/s/uqipd06nrawk2vjw2knb
+You can grab the project downloadables from the releases section of this repo.
 
 ***
 Now for some pointers to the rest of the documentation, with help and samples:

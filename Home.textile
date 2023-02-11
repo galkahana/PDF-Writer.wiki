@@ -28,7 +28,7 @@ Now for Some technical details:
 * It is cross platform
 * The library is thread safe, in that you can use multiple instances of it to generate multiple files. 
 
-You can grab the project downloadables from the releases section of this repo.
+You can grab the project downloadables from the "releases":https://github.com/galkahana/PDF-Writer/releases section of this repo.
 
 ***
 Now for some pointers to the rest of the documentation, with help and samples:

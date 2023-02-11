@@ -1,7 +1,6 @@
 # Intros
 - [[Home]]
 - [[Features]]
-- [[Building and running Samples]]
 # Writing PDFs, The Basics
 - [[First Steps In Creating a PDF file]]
 - [[Creating PDF Pages]]

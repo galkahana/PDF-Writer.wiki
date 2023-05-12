@@ -27,5 +27,5 @@ This call attached the URL [www.soundcloud.com](http://www.soundcloud.com), to t
 * If you are looking to a attach a link to a certain area of text, you may want to be able to measure that text. For this use the [text measurement](https://github.com/galkahana/PDF-Writer/wiki/Text-support#measuring-text) capabilities of the library.
 * If it is an image that you are looking to attach a link to, then it will be useful to know the measures of that image. The library has [something](https://github.com/galkahana/PDF-Writer/wiki/Images-Support#getting-images-measurements) for that as well.
 
-For a complete code example see [Links Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/LinksTest.cpp)
+For a complete code example see [Links Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/LinksTest.cpp)
 

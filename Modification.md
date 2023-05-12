@@ -49,7 +49,7 @@ PDFDocumentCopyingContext* CreatePDFCopyingContextForModifiedFile();
 
 More than most of the times you will want to modify a document by adding content to one of the pages. For example, a post production process may want to add barcodes to a PDF, or some text on top of a given page. For this there is the helper class [PDFModifiedPage](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/PDFModifiedPage.h). An object of this class is initialized by a pdfwriter that is used in a modified file scenario, and a page index. From that point you can start using it for creating new content contexts (As you would with a regular page) and issue the regular drawing commands. When done call its `WritePage` method to submit the modified page.
 
-You can find a usage example [here](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/PageModifierTest.cpp).
+You can find a usage example [here](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/PageModifierTest.cpp).
 
 The following block of code shows the essence of using this object:
 
@@ -85,4 +85,4 @@ void StartModifiedIndirectObject(ObjectIDType inObjectID);
 
 Which is to be used instead of `StartNewInDirectObject` in case you want to start a new object instead of replacing an existing one. Just pass the ID of the object to replace.
 
-For a good example on how to modify existing file to add comments check out [ModifyingExistingFileContent](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/ModifyingExistingFileContent.cpp)
+For a good example on how to modify existing file to add comments check out [ModifyingExistingFileContent](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/ModifyingExistingFileContent.cpp)

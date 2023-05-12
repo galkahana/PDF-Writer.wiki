@@ -35,4 +35,4 @@ Image XObject creation from a JPG file.
 # @PDFFormXObject* StartFormXObject(const PDFRectangle& inBoundingBox,ObjectIDType inFormXObjectID,const double* inMatrix)@
 Start Form XObject creation.
 
-For a complete example of how to use forward referencing see "ImagesAndFormsForwardReferenceTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/ImagesAndFormsForwardReferenceTest.cpp.
+For a complete example of how to use forward referencing see "ImagesAndFormsForwardReferenceTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/ImagesAndFormsForwardReferenceTest.cpp.

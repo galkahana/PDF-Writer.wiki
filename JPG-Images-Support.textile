@@ -16,7 +16,7 @@ Make sure to use this method before writing your content stream, or pause writin
 
 This method writes the JPG image as a form XObject, sizing the image in accordance to it's JFIF,Exif or Photoshop BIM physical information. The sizing algorithm first looks for JFIF header and uses its physcial dimensions information, otherwise EXIF is looked for with the same purpose in mind, and if not found Photoshop header is looked for. If none exists or holds physical information the image is sized according to pixel width and height.
 
-See "JPGImageTest.cpp":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/JPGImageTest.cpp for a usage sample 
+See "JPGImageTest.cpp":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/JPGImageTest.cpp for a usage sample 
 
 Note that both image and form creation methods have overrides receiving ObjectIDType as input. These variants are to be used when forward referencing is sought after (first usage of image/form, then creation of them). consult [[Forward Referencing]] for information.
 

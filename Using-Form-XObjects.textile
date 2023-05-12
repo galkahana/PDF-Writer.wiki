@@ -50,4 +50,4 @@ The cool things about a form, of course, is that you can use it multiple times i
 
 *Important!* When writing a form XObject, note that a form xobject content context cannot be paused, as it is possible with a page context. Therefore, if you wish to use other objects in the form content you will either have to define them before the form or use forward referencing. You can read about forward referencing in [[Forward Referencing]].
 
-For a complete example of how to use reusable form XObject see "FormXObjectTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/FormXObjectTest.cpp
+For a complete example of how to use reusable form XObject see "FormXObjectTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/FormXObjectTest.cpp

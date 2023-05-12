@@ -61,7 +61,7 @@ When you are done adding content to the page, just call *EndPageContentContext*.
 
 After finishing with writing the content, it will be a good idea to now write the page object, although it can be delayed for even later...don't worry, the page content will be maintained.
 
-For a complete example of using the high level methods and context see "here":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/HighLevelContentContext.cpp.
+For a complete example of using the high level methods and context see "here":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/HighLevelContentContext.cpp.
 
 h1. Using PDF operators
 
@@ -118,7 +118,7 @@ contentContext->Q();
 // finally end the content
 pdfWriter.EndPageContentContext(contentContext);
 
-For a complete code sample of creating simple content for a page, check "SimpleContentPageTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/SimpleContentPageTest.cpp
+For a complete code sample of creating simple content for a page, check "SimpleContentPageTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/SimpleContentPageTest.cpp
 
 Note that advanced users can inject code directly to the content context. Use the @WriteFreeCode@ method (2 overloads) of "AbstractContentContext":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/AbstractContentContext.h :
 

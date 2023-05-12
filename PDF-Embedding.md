@@ -41,7 +41,7 @@ EStatusCodeAndObjectIDTypeList AppendPDFPagesFromPDF(
 We discussed the first and second parameters. Note in addition, that as is the cases with all text input, the path should be encoded using UTF8. The 3rd parameter is intended for extensibility, for copying non-page related objects from the source PDF. We'll discuss it later. It has a default value, so you can ignore it for now.  
 The return value is a pair of a status code and a list of Object IDs (in essence `pair<EStatusCode, List<ObjectIDType> >`). Status code is whether appending succeeded or not. The list is of the created pages object IDs. This is useful when you wish to reference the pages from other objects. Yeah...Extensibility.
 
-for a complete code example (more complete than this one, that is) you can check [Append Pages Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/AppendPagesTest.cpp)
+for a complete code example (more complete than this one, that is) you can check [Append Pages Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/AppendPagesTest.cpp)
 
 # Using pages as form XObjects
 
@@ -122,7 +122,7 @@ EStatusCodeAndObjectIDTypeList CreateFormXObjectsFromPDF(
 
 This overload is very similar, but in one parameter - `inCropBox` - which is the rectangle describing the crop box for this page. It will be used as the form xobject box. Using this overload is fitting when the page is known to describe graphic in only a particular area, but the PDF does not contain this information as any of the bounding boxes common to a PDF page.
 
-For a complete code example check [PDF Embedding Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/PDFEmbedTest.cpp)
+For a complete code example check [PDF Embedding Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/PDFEmbedTest.cpp)
 
 # Merging pages content
 
@@ -166,7 +166,7 @@ Something to notice about using this function, is that it is very good for embed
 * Call to `MergePDFPagesToPage` multiple times, one for each page. This is the easiest method, though requires multiple calls...however it is very inefficient, as multiple calls will allow less sharing of elements of importing PDFs. You see, each separate call for embedding PDF content (unless the copying context is used) requires parsing of the PDF header and directory content. Also - multiple calls for embedding don't share objects, while multiple additions of content in the same call do.
 * The best method is to create a copying context (as is explained in the next section), and use its merging functionality. Using this method will allow you multiple calls, with elements sharing. In addition it will allow you to merge some pages as immediate, unique content, some as reusable content through form XObjects, and some as complete pages - with a single parsing move. _amazing_
 
-For a complete code example go to - [PDF Merging Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/MergePDFPages.cpp)
+For a complete code example go to - [PDF Merging Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/MergePDFPages.cpp)
 
 ## Merging helper class
 
@@ -316,7 +316,7 @@ When done with the context, just delete it. (you can also call its `End` method 
 
 *something of note* - know that you can create a PDF copying context (one or more) before starting to actually write the PDF with the `StartPDF` method call. This should allow you to consider the input PDF details already when starting the file (for even the PDF level passed to `StartPDF`).
 
-For a code example see here - [PDF Copying Context Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/PDFCopyingContextTest.cpp)
+For a code example see here - [PDF Copying Context Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/PDFCopyingContextTest.cpp)
 
 # Events and Copying individual objects
 

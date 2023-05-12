@@ -26,6 +26,6 @@ pdfWriter.EndPDF();
 Note that a PDF Page has more boxes definition than just a Media Box.  
 PDF defines a Crop Box, a Bleed Box, A Trim Box and an Art Box. you can set these boxes up by using @SetCropBox@, @SetBleedBox@, @SetTrimBox@ and @SetArtBox@ respectively.
 
-For a complete code example of how to create pages, check "EmptyPagesTest":http://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/EmptyPagesPDF.cpp
+For a complete code example of how to create pages, check "EmptyPagesTest":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/EmptyPagesPDF.cpp
 
 You would normally like to add content to the PDF pages. read about adding content here - [[Adding Content to PDF Pages]]

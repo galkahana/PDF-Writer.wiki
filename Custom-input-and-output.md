@@ -118,4 +118,4 @@ Note that all methods are simple overloads of the file based input methods, simp
 # Summary
 
 we saw that you can use streams for input and output, instead of regular file operations.
-You can see some examples for such usages in the library tests, [log output](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/CustomLogTest.cpp), [image and pdf input](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/InputImagesAsStreamsTest.cpp) and [pdf output](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/OutputFileStreamTest.cpp)
+You can see some examples for such usages in the library tests, [log output](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/CustomLogTest.cpp), [image and pdf input](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/InputImagesAsStreamsTest.cpp) and [pdf output](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/OutputFileStreamTest.cpp)

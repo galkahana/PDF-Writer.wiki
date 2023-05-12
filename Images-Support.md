@@ -54,7 +54,7 @@ the `transformationMethod` property to `eMatrix`, and setting the `matrix` prope
 The third usage shows the constraining abilities of `DrawImage`. This time the options structure is instructed to constrain the image to a 100X100 rectangle. It does so by setting the `transformationMethod` to `eFit`, and setting the `boundingBoxHeight` and `boundingBoxWidth` to the desired measurements.
 The fourth usage shows how the constraining ability may be used while respecting the image aspect ratio. To fit the image propertionally simply set the `fitProportional` property to true.
 
-You can see more sample code using this method [here](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/HighLevelImages.cpp).
+You can see more sample code using this method [here](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/HighLevelImages.cpp).
 
 # Getting images measurements
 
@@ -67,7 +67,7 @@ DoubleAndDoublePair jpgDimensions = pdfWriter.GetImageDimensions("soundcloud_log
 `jpgDimensions` will now have a pair. The first of the pair is the width, the second is the height.
 
 
-You can see more sample code using this method [here](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/HighLevelImages.cpp).
+You can see more sample code using this method [here](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/HighLevelImages.cpp).
 
 # Further Reading
 

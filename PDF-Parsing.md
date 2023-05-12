@@ -12,7 +12,7 @@ For parsed objects the parser returns an object that is always derived from [PDF
 
 # Sample Usage
 
-A usage example can be found in [PDF Parser Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/PDFParserTest.cpp), we'll review some of it here.
+A usage example can be found in [PDF Parser Test](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/PDFParserTest.cpp), we'll review some of it here.
 
 To initialize the parser with a file do the following:
 

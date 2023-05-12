@@ -66,7 +66,7 @@ pdfWriter.EndPageContentContext(contentContext);
 pdfWriter.WritePageAndRelease(page);
 pdfWriter.EndPDF();
 
-You can see more sample code using this method "here.":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/TestMeasurementsTest.cpp 
+You can see more sample code using this method "here.":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/TestMeasurementsTest.cpp 
 
 h1. Measuring text
 
@@ -86,7 +86,7 @@ the textDimensions variable will now hold a structure of *TextMeasures*. This st
 * height - text height
                 
 These measurements can now be used to create a frame for the text or to arrange text in a frame, for example.   
-To see and example of how this can be used go to "here.":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/TestMeasurementsTest.cpp            
+To see and example of how this can be used go to "here.":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/TestMeasurementsTest.cpp            
 
 h1. Writing text with the PDF operators
 
@@ -117,7 +117,7 @@ Then the one command we all got here for - @Tj("Hello World")@ - will show the t
 so in other words, what we did was to place the string "Hello World" in 10,100 using the font Brush Script Standard in black at the size of 14 points.    
 Note that the text is provided in UTF-8 encoding. This means that Latin characters normally go with no special encoding. Other languages characters need to be normally encoded. You can either do it with your own encoding system, or use the library helper class. Read about it here - [[Unicode and UnicodeString class]].
 
-Note that for brevity i didn't place any checking of return values whatsoever - you shouldn't avoid this. To see a complete example of this usage of text go to "here":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTestPlayground/SimpleTextUsage.cpp
+Note that for brevity i didn't place any checking of return values whatsoever - you shouldn't avoid this. To see a complete example of this usage of text go to "here":https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/SimpleTextUsage.cpp
 
 h1. Text placement operators
 

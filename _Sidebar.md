@@ -13,6 +13,7 @@
 - [[Modification]]
 # Parsing
 - [[PDF Parsing]]
+- [[Fuzz Testing Of PDFParser]]
 # More on Writing PDFs
 - [[PDF Embedding]]
 - [[Custom input and output]]

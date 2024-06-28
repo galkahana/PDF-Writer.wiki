@@ -1,4 +1,4 @@
-This project includes a simple libFuzzer fuzzing harness for `PDFParser`: [PDFWriterTesting/PDFParserFuzzingHarness.cpp](PDFWriterTesting/PDFParserFuzzingHarness.cpp).
+This project includes a simple libFuzzer fuzzing harness for `PDFParser`: [PDFWriterTesting/PDFParserFuzzingHarness.cpp](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriterTesting/PDFParserFuzzingHarness.cpp).
 Building it requires clang and setting `-DBUILD_FUZZING_HARNESS=ON`.
 
 You can use [libFuzzer](https://llvm.org/docs/LibFuzzer.html) or another compatible fuzzer such as [AFL++](https://github.com/AFLplusplus/AFLplusplus).
@@ -16,7 +16,7 @@ cmake --build . -- -j$(nproc)
 
 Afterward, fuzzing can start:
 ```bash
-./PDFParserFuzzingHarness ../PDFWriterTesting/MinimalFuzzingCorpus
+./PDFWriterTesting/PDFParserFuzzingHarness ../PDFWriterTesting/Materials/fuzzing/MinimalFuzzingCorpus
 ```
 
 This starts libFuzzer. When a crash is found, fuzzing is stopped and the crash is saved.
@@ -33,7 +33,7 @@ cmake --build . -- -j$(nproc)
 
 To run AFL++:
 ```bash
-afl-fuzz -i ../PDFWriterTesting/MinimalFuzzingCorpus -o fuzzing-out -x ../PDFWriterTesting/Materials/pdf.dict -t 50 -- ./PDFParserFuzzingHarness
+afl-fuzz -i ../PDFWriterTesting/Materials/fuzzing/MinimalFuzzingCorpus -o fuzzing-out -x ../PDFWriterTesting/Materials/fuzzing/pdf.dict -t 50 -- ./PDFParserFuzzingHarness
 ```
 
 AFL++ continues to run until stopped. Crashes and more information is found in `fuzzing-out`.

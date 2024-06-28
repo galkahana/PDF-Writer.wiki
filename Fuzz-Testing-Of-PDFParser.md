@@ -12,6 +12,8 @@ cmake -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DBUILD_FUZZING_HARN
 cmake --build . -- -j$(nproc)
 ```
 
+(Note: depending on your platform `-- -j$(nproc)` option might not be recognized, it's ok to run without it)
+
 Afterward, fuzzing can start:
 ```bash
 ./PDFParserFuzzingHarness ../PDFWriterTesting/MinimalFuzzingCorpus

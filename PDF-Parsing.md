@@ -202,7 +202,7 @@ all methods look for inherited values from the PDF page tree in case there's no 
 The [IPDFParserExtender](https://github.com/galkahana/PDF-Writer/blob/master/PDFWriter/IPDFParserExtender.h) class allows users to extend the parser capabilities in two areas:
 
 1. Support for more filters. The library supports currently Asci85, DCT and Flate filters for stream decoding. 
-2. Support encrypted PDFs.
+2. Support encrypted PDFs, outside of the library support (which should be sufficient, but still).
 
 To add capabilities in these areas implement the interface, and set it on the parser using its `SetParserExtender` method.
 Note that parsers may also be used in the context of embedding PDFs. To set an extender to all copying activities, use the 'SetParserExtender' of the 'DocumentContext' object of the 'PDFWriter' instance that you use.
@@ -230,7 +230,7 @@ This method accepts 3 parameters:
 If you support the filter, return a new `IByteReader` object that implements this filter, with `inStream` as source (owned!) stream for the filter stream. If you don't support the filter return simply `inStream`.
 
 Important Note!
-a slight inconvenience if you don't also support encryption. you have to implement the following methods, as well:
+a slight inconvenience if you don't also extend support for encryption. you have to implement the following methods, as well:
 
 ```cpp
 virtual bool DoesSupportEncryption()
@@ -253,7 +253,7 @@ If you don't support encryption, implement it to return `inStringToDecrypt`.
 
 ## Encryption extension
 
-For those of you who really must implement encrypted PDFs support, either for parsing or embedding, the 'IPDFParserExtender' provides the ability to support this. The following methods should be implements:
+For those of you who really must implement extension to the library internal encrypted PDFs support, either for parsing or embedding, the 'IPDFParserExtender' provides the ability to support this. The following methods should be implements:
 
 ```cpp	
 virtual bool DoesSupportEncryption();

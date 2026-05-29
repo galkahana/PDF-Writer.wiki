@@ -14,7 +14,7 @@
 # Parsing
 - [[PDF Parsing]]
 # Vulnerabilities Research
-- [[Fuzz Testing Of PDFParser]]
+- [[Fuzz Testing]]
 - [[Sanitizer Builds Of PDFWriter]]
 # More on Writing PDFs
 - [[PDF Embedding]]
